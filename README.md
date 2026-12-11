@@ -7,16 +7,17 @@
 ## 一、仓库目标与核心结论速览
 
 1. **核心目标**：在保留 Astribot S1 原生 `'safe'` 安全模式的前提下，实现跨左右双臂的多技能连续切换（抓取 → 放置 → 跨臂切换 → 故障恢复 → 避让），并精确度量多技能切换的 **TTS（Time-To-Switch）P50 / P95** 构成（云端思考 vs 中途本地调度）。
-2. **最新实测结果**（[`artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)，模型 `Qwen/Qwen3-VL-8B-Instruct`，`--fast-local-align --single-view --skip-ready-return --held-max 90.0`）：
-   - **预期技能路由准确率**：`5/5 (100.0%)`，云端/解析错误 `0/5`
-   - **单帧上行均值**：`34.29 KB`（25 s 周期相比 1 Hz 持续轮询减少约 `5.0×` 请求与带宽）
-   - **Total TTS（全部 5 次决策）**：**P50 = `1561.02 ms`**，**P95 = `1844.72 ms`**，Mean = `1565.95 ms`
-   - **Total TTS（仅任务切换 `step>=2`，4 次）**：**P50 = `1439.59 ms`**，**P95 = `1785.07 ms`**，Mean = `1494.99 ms`
-   - **延迟结构拆解**：
-     - **云端思考 (`t_cloud_rtt_ms`)**：P50 = `1506.36 ms`，P95 = `1753.11 ms`，Mean = `1493.34 ms`（占总 TTS **95.4%**）
-     - **中途本地调度 (`t_local_sched_ms`)**：P50 = `71.79 ms`，P95 = `91.27 ms`，Mean = `72.30 ms`（仅占总 TTS **4.6%**）
-   - **全流程头部相机录像**：[`artifacts/runs/videos/20261212_014452_full_switch.mp4`](artifacts/runs/videos/20261212_014452_full_switch.mp4)（`1280×720`，`15.0 fps`，`668` 帧，`15 MB`）
-   - **事后最新补充**：已完成双臂防碰撞主动避让守卫 `_ensure_other_arm_clear` 与放篮后侧移让位改造（已通过 `py_compile`，待下次实机复测）。
+2. **V8 最新实机验证（双臂防碰撞守卫 + 自动录像 + TTS）**（[`artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl)，模型 `Qwen/Qwen3-VL-8B-Instruct`，`--left-item banana --fast-local-align --single-view --skip-ready-return --held-max 90.0`）：
+   - **预期技能路由准确率**：`4/4 (100.0%)`，云端/解析错误 `0/4`；单帧上行均值 `33.26 KB`（相对 1 Hz 轮询减少 `6.2×`）
+   - **双臂防碰撞守卫实机触发**：`S7_place_right_bread` 执行前检测到左臂停于篮边（`y=0.1964 m`, `dist_xy=0.2364 m`），触发 `[DUAL-ARM GUARD]` 于 `1494.31 ms` 内将左臂撤回 `ready_joints` 后再放圆面包入篮；事后照片 [`head_rgbd_after_full_switch_v3_guard.jpg`](artifacts/runs/scene_snap/head_rgbd_after_full_switch_v3_guard.jpg) 确认双臂已分开停于左右两侧
+   - **V8 TTS 实测（含 `S7` 单次云端 `14.14 s` 抖动）**：
+     - **Total TTS（全部 4 步）**：P50 = `4004.24 ms`，P95 = `12759.83 ms`，Mean = `6337.85 ms`
+     - **Total TTS（仅切换 `step>=2`）**：P50 = `4498.23 ms`，P95 = `13245.81 ms`，Mean = `7280.38 ms`
+     - **云端思考 (`t_cloud_rtt_ms`)**：P50 = `3948.52 ms`，P95 = `12688.31 ms`，Mean = `6278.74 ms`（占 **99.1%**）
+     - **中途本地调度 (`t_local_sched_ms`)**：**P50 = `55.36 ms`**，**P95 = `71.60 ms`**，Mean = **`58.79 ms`**（仅占 **0.9%**）
+   - **V8 全流程录像**：[`artifacts/runs/videos/20261212_020014_full_switch.mp4`](artifacts/runs/videos/20261212_020014_full_switch.mp4)（`1280×720`，`15.0 fps`，`865` 帧，`20 MB`）
+3. **V7 低抖动参考基线**（[`artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)，玉米 + 圆面包全入篮，`5/5` 命中，`0/5` 错）：
+   - **Total TTS**：P50 = `1561.02 ms`，P95 = `1844.72 ms`（仅切换 P50 = `1439.59 ms` / P95 = `1785.07 ms`）；云端思考 Mean = `1493.34 ms`（95.4%），中途本地调度 P50 = `71.79 ms` / P95 = `91.27 ms`（4.6%）；录像 [`20261212_014452_full_switch.mp4`](artifacts/runs/videos/20261212_014452_full_switch.mp4)（`668` 帧，`15 MB`）。
 
 ---
 

@@ -51,10 +51,11 @@
 - 每次 `--mode execute` 运行默认自动订阅 `/astribot_camera/head_rgbd/color_compress/compressed`，以 `15.0 fps`（`1280×720` `mp4v`）写入带时间戳和当前步骤 HUD 叠字的 `.mp4` 视频，并在 `try ... finally` 中确保异常退出也能正确封尾保存。
 
 ### 9. 双臂防碰撞主动避让与放篮后侧移（[`_ensure_other_arm_clear`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/qwen_rua_sdk/tabletop_demo_bench.py#L606)）
-- **问题动机**：实测中发现开启 `--skip-ready-return` 后，左臂放完物品若一直停在中央编织篮悬停位（`|y| < 0.20 m`），右臂随后靠近共享篮筐时存在与左臂碰撞及遮挡头部视角的风险。
-- **有效做法**（本轮实机测试后已完成代码接入，待实机复测）：
+- **问题动机**：V7 实测中发现开启 `--skip-ready-return` 后，左臂放完物品若一直停在中央编织篮悬停位（`|y| < 0.20 m`），右臂随后靠近共享篮筐时存在与左臂碰撞及遮挡头部视角的风险。
+- **有效做法（V8 已实机验证通过）**：
   1. **动作前主动避让检查**：执行任意 `pick_*` 或 `place_*_basket` 前调用 `_ensure_other_arm_clear` 检查对侧手臂的末端坐标与夹爪状态；若进入中央共享区（`|y| < CENTER_ZONE_Y_MARGIN = 0.20 m`）或双臂水平距离 `< DUAL_ARM_MIN_XY_DIST = 0.24 m`，立即打印 `[DUAL-ARM GUARD]` 并先将对侧臂让开：空爪时直接平滑回 `tabletop_ready`（`duration=1.5 s`），持物时则平移侧撤至安全侧位（`|y| = SIDE_CLEAR_Y = 0.24 m`、`z >= 1.12 m`）。
   2. **放篮后侧移让出篮口**：在 `--skip-ready-return` 模式下，放篮抬升回 `hover_pose` 后不再原地滞留于篮筐正上方，而是快速平移侧让至 `y = ±0.24 m`、`z = 1.12 m`（`duration=1.2 s`），既避免回全套 `ready` 的冗余耗时，又把中央篮筐与头部相机视野彻底让出。
+  3. **实机触发实证（`real_full_switch_v3_guard_8b.jsonl`）**：在 `S7_place_right_bread` 执行前，系统精确捕获左臂停在 `other_y_m = 0.1964`（`dist_xy_m = 0.2364 m`），自动触发 `[DUAL-ARM GUARD] Retreating astribot_arm_left` 并在 `1494.31 ms` 内通过 `ready_joints` 安全撤回左臂，随后右臂无碰撞完成圆面包入篮，事后照片证实双臂已干净归位至左右两侧。
 
 ---
 
@@ -81,7 +82,32 @@
 
 ---
 
-## 四、任务切换延迟（TTS）：思考耗时 vs 中途调度耗时
+## 三之续：V8 双臂防碰撞实机复测表现（`real_full_switch_v3_guard_8b.jsonl`）
+
+执行命令关键参数：`--mode execute --confirm-real-robot --run-full-switch-demo --left-item banana --fast-local-align --single-view --skip-ready-return --vlm-width 480 --timeout 15 --held-min 10.0 --held-max 90.0 --max-grasp-retries 2`，模型 `Qwen/Qwen3-VL-8B-Instruct`。
+
+### 1. 逐步骤执行、避让与故障恢复情况
+
+| 步骤 | 路由指令 / 技能 | 初始爪位 `(左, 右)` | TTS (`tts_ms`) | 云端思考 (`t_cloud_rtt_ms`) | 本地调度 (`t_local_sched_ms`) | 双臂防碰撞 / 重试 | 最终结果与说明 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| `S1_pick_right_can` | 右臂抓红罐 (`pick_right_can`) | `(-0.06, -0.14)` | `3510.26 ms` | `3453.07 ms` | `56.76 ms` | `dist_xy=0.3174` (无避让) / 重试 2 次 (`9613.87 ms`) | 空爪 (`97.762`)，触发 `[FAILURE-DETECTED]` 跳过 `S2`/`S3` |
+| `S4_switch_left_banana` | **跨臂切左臂抓香蕉** (`pick_left_banana`) | `(-0.06, 97.75)` | `3125.14 ms` | `3074.74 ms` | `50.21 ms` | `dist_xy=0.5298` (无避让) / 重试 2 次 (`9602.06 ms`) | 空爪 (`96.779`)，触发 `[FAILURE-DETECTED]` 跳过 `S5` |
+| `S6_switch_right_bread` | **切回右臂抓圆面包** (`pick_right_bread`) | `(97.55, 97.74)` | `4498.23 ms` | `4443.96 ms` | `53.97 ms` | `dist_xy=0.4037` (无避让) / 第 1 次重试 (`5907.06 ms`) | 成功抓起圆面包 (`61.576 -> 68.610`) |
+| `S7_place_right_bread` | 右臂放圆面包入篮 (`place_right_basket`) | `(97.56, 68.62)` | `14217.76 ms` | `14143.20 ms` | `74.22 ms` | **触发避让 (`ready_joints`, `1494.31 ms`)** | `astribot_arm_left` (`y=0.1964, dist=0.2364m`) 先安全退避，右臂后顺利放篮 (`after=-0.114`) |
+
+- **预期技能匹配率**：`4/4 (100.0%)`；**云端/解析错误**：`0/4`；**单帧平均上行**：`33.26 KB`（25 s 周期较 1 Hz 轮询减少 `6.2×`）。
+- **V8 TTS 与思考 / 调度分项统计（单位：`ms`）**：
+  - `Total TTS（全部 4 次决策）`：**P50 = `4004.24`**，**P95 = `12759.83`**，Mean = `6337.85`（Min `3125.14` / Max `14217.76`，受 `S7` 单步云端 `14143.20 ms` 波动影响）
+  - `Total TTS（仅任务切换 step>=2，3 次）`：**P50 = `4498.23`**，**P95 = `13245.81`**，Mean = `7280.38`
+  - `云端思考 (t_cloud_rtt_ms，全部)`：P50 = `3948.52`，P95 = `12688.31`，Mean = `6278.74`（占总 TTS **99.1%**）
+  - `中途本地调度 (t_local_sched_ms，全部)`：**P50 = `55.36`**，**P95 = `71.60`**，Mean = **`58.79`**（仅占总 TTS **0.9%**，其中 `t_state_ms=26.79`、`t_cam_ms=17.82`、`t_trigger_ms=13.67`、`t_inter_step_ms=0.45`、`t_parse_guard_ms=0.04`、`t_encode_ms=0.01`）
+- **录像与拍照校验**：
+  - 全程录像 [`20261212_020014_full_switch.mp4`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/videos/20261212_020014_full_switch.mp4) 校验可读：`opened=True`、`865` 帧、`15.0 fps`（约 57.7 s）、`1280×720`、`20M`。
+  - 事后照片 [`head_rgbd_after_full_switch_v3_guard.jpg`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/scene_snap/head_rgbd_after_full_switch_v3_guard.jpg) 显示：双臂已完全撤回左右两侧，无 Basket 遮挡，圆面包稳妥位于中央编织篮内。
+
+---
+
+## 四、V7 基线：任务切换延迟（TTS）拆解（`real_full_switch_v2_8b.jsonl`）
 
 在本次测试口径下：
 $$\text{TTS} = \text{t\_local\_sched\_ms} + \text{t\_cloud\_rtt\_ms}$$
@@ -122,12 +148,11 @@ $$\text{t\_local\_sched\_ms} = \text{t\_inter\_step\_ms} + \text{t\_cam\_ms} + \
 ### 相关文件索引
 - 核心脚本：[`tabletop_demo_bench.py`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/qwen_rua_sdk/tabletop_demo_bench.py)
 - 示教路点：[`tabletop_waypoints.json`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/qwen_rua_sdk/tabletop_waypoints.json)
-- 最新全流程日志：[`real_full_switch_v2_8b.jsonl`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)
-- 最新全流程录像：[`20261212_014452_full_switch.mp4`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/videos/20261212_014452_full_switch.mp4)
-- 最新事后现场图：[`head_rgbd_after_full_switch_v2.jpg`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/scene_snap/head_rgbd_after_full_switch_v2.jpg)
+- V8 最新实机复测（双臂避让）：[`real_full_switch_v3_guard_8b.jsonl`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl) · [`20261212_020014_full_switch.mp4`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/videos/20261212_020014_full_switch.mp4) · [`head_rgbd_after_full_switch_v3_guard.jpg`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/scene_snap/head_rgbd_after_full_switch_v3_guard.jpg)
+- V7 全流程基线（含玉米+圆面包入篮）：[`real_full_switch_v2_8b.jsonl`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl) · [`20261212_014452_full_switch.mp4`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/videos/20261212_014452_full_switch.mp4) · [`head_rgbd_after_full_switch_v2.jpg`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/scene_snap/head_rgbd_after_full_switch_v2.jpg)
 - 前序单步香蕉入篮验证日志 / 视频 / 现场图：[`real_banana_fast_place_8b.jsonl`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl) · [`20261212_013923_single_shot.mp4`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/videos/20261212_013923_single_shot.mp4) · [`head_rgbd_after_banana_place.jpg`](file:///home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/scene_snap/head_rgbd_after_banana_place.jpg)
 
 ### 下一步可优先改进的 3 个点
-1. **重标定 `pick_right_can` 抓握路点**：本轮 `S1_pick_right_can` 两次原地重抓均测得空爪 `97.75–97.76`，用 `--record-waypoint pick_right_can` 对齐桌面红罐位置后，即可实现红罐、玉米、圆面包三件全成功率入篮。
-2. **实机复测双臂防碰撞避让守卫**：上述 `_ensure_other_arm_clear` 与放篮侧移让位已完成接入并通过语法校验，可重新实机跑一轮验证双臂交接避让轨迹与遮挡改善效果。
-3. **继续下探 TTS 思考瓶颈**：当前本地调度已压缩到 `~72 ms`，主要耗时在云端 `~1.49 s` RTT；若将 Qwen3-VL 推理部署至本地 RTX 3090（局域网/本地 vLLM），有望将切换 TTS 从 `~1.5 s` 压进百毫秒级。
+1. **重标定 `pick_right_can` 与 `pick_left_banana` 抓握路点**：V8 中两处路点相对当前桌面摆放均有轻度偏移，用 `--record-waypoint` 重录后可实现多物品满命中入篮。
+2. **抑制云端长尾抖动**：本地调度（`55–72 ms`）已极度稳定，但云端偶发长尾从 `1.2 s` 跳至 `14.1 s`（直接拉高 V8 的 TTS P95 至 `12.76 s`）；后续可考虑本地 RTX 3090 部署 vLLM 或设置云端重试超时降级。
+3. **补充定型数据流图**：待双臂避让与重标定稳定收尾后，在文档中补齐端到端控制与监控数据流图。

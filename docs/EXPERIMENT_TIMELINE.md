@@ -16,7 +16,7 @@
 | **V5** | `01:25–01:29` | [`real_corn_fast_place.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place.jsonl)<br>[`real_corn_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place_8b.jsonl) | `32B` (`2/2` err) → **`Qwen3-VL-8B`** 快平面 | `22699.2 ms` → **`1773.1 ms`** (`0/1` err) | 切 `8B` + `--fast-local-align --single-view` 一举消除超时，放玉米 `sdk_exec=8991.35 ms` 落地入篮 |
 | **V6** | `01:34` | [`real_full_switch_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl) | `Qwen3-VL-8B` / 7 步全切换 | `1701.9 / 1886.3 ms` (`0/4` err) | 首跑 7 步快切换+抬臂前重试+`depends_on_pick` 跳过，暴露 `--held-max 78.0` 误杀软香蕉 (`82.138`)、红罐偏移、无录像 |
 | **V7** | `01:39–01:45` | [`real_banana_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl)<br>[`real_full_switch_v2_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl) | `Qwen3-VL-8B` / `--held-max 90` + 录像 + TTS | `3258.0 ms`<br>**`1493.3 / 1754.1 ms`** (`0/5` err) | 香蕉成功入篮；全流程玉米+圆面包入篮 (`5/5` 命中)；**Total TTS P50 `1561.02 ms` / P95 `1844.72 ms`**，产出 `668` 帧 MP4；暴露左臂停篮上防碰撞风险 |
-| **V8** | `01:47` | 代码已更新（待实机复测） | 接入双臂防碰撞主动避让守卫 | — | 加入 `_ensure_other_arm_clear` 与放篮后侧移让位，`py_compile` 通过 |
+| **V8** | `01:47–02:01` | [`real_full_switch_v3_guard_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl) | `Qwen3-VL-8B` / 双臂防碰撞实机复测 | `6278.7 / 14143.2 ms` (`0/4` err) | 实机触发 `[DUAL-ARM GUARD]` 在 `1494.31 ms` 内主动撤回停于篮边的左臂（`y=0.196, dist=0.236m`），双臂零碰撞完成圆面包入篮与双侧安全停放；TTS P50 `4004.24 ms` / P95 `12759.83 ms`（本地调度仅 `58.79 ms` / `0.9%`），产出 `865` 帧 MP4 |
 
 ---
 
@@ -84,12 +84,22 @@
 - **暴露问题**：
   - 从 [`head_rgbd_after_full_switch_v2.jpg`](../artifacts/runs/scene_snap/head_rgbd_after_full_switch_v2.jpg) 发现：开启 `--skip-ready-return` 后，左臂放完玉米留在编织篮正上方未撤离，后续对侧手近篮存在**双臂碰撞与相机遮挡风险**；另外红罐路点仍待重标定。
 
-### V8（2026-12-12 01:47）：双臂防碰撞主动避让守卫与放篮后侧移让位
+### V8（2026-12-12 01:47–02:01）：双臂防碰撞主动避让守卫、放篮后侧移让位与实机全流程复测
 - **具体改动**：
   - 在 [`tabletop_demo_bench.py`](../qwen_rua_sdk/tabletop_demo_bench.py) 中添加安全常量 `DUAL_ARM_MIN_XY_DIST = 0.24`、`CENTER_ZONE_Y_MARGIN = 0.20`、`SIDE_CLEAR_Y = 0.24`。
   - 实现 [`TabletopExecutor._ensure_other_arm_clear`](../qwen_rua_sdk/tabletop_demo_bench.py#L606)：每次 `pick_*` / `place_*_basket` 运动前检查对侧手臂位置；若进入共享中央区或 XY 间距不足 `0.24 m`，空爪直接回 `tabletop_ready`（`1.5 s`），持物则于安全高度横移至侧方 `±0.24 m`（`1.5 s`）。
   - `--skip-ready-return` 模式下放篮抬升后，不再滞留篮上，用 `1.2 s` 横向侧移到 `y = ±0.24 m, z = 1.12 m`。
-- **当前状态**：已通过 `py_compile` 语法检查，待用户恢复桌面物品后开展实机复测验证。
+- **实机复测结果（[`real_full_switch_v3_guard_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl)，`--left-item banana`）**：
+  - **预期技能命中率**：`4/4 (100.0%)`，云端/解析错误 `0/4`，单帧上行均值 `33.26 KB`（25 s 周期较 1 Hz 轮询降低 `6.2×`）。
+  - **双臂防碰撞守卫现场触发成功**：`S7_place_right_bread` 执行前检测到左臂停在 `other_y_m = 0.1964`（`< 0.20`）、水平间距 `dist_xy_m = 0.2364 m`（`< 0.24`），立即打印 `[DUAL-ARM GUARD] Retreating astribot_arm_left (y=0.196, dist_xy=0.236m) to avoid collision...` 并于 `1494.31 ms` 内将空爪左臂撤回 `ready_joints`，随后右臂平稳将圆面包放入中央编织篮（`61.576 -> 68.610` 抓起，释放后 `-0.114`）。
+  - **故障安全跳过验证**：`S1_pick_right_can`（`97.762`）与 `S4_switch_left_banana`（`96.779`）在 2 次原地微抬重试未中后触发 `[FAILURE-DETECTED]`，安全跳过 `S2`/`S3`/`S5` 并切到 `S6_switch_right_bread` 第 1 次重试抓起圆面包。
+  - **TTS 指标（P50 / P95 / Mean）**：
+    - `Total TTS (all 4 steps)`：**P50 = `4004.24 ms`**，**P95 = `12759.83 ms`**，Mean = `6337.85 ms`（`S7` 单步云端耗时飙至 `14143.20 ms` 拉高 P95）；
+    - `Total TTS (switches only, step>=2)`：**P50 = `4498.23 ms`**，**P95 = `13245.81 ms`**，Mean = `7280.38 ms`；
+    - `Cloud Thinking (t_cloud_rtt_ms)`：P50 = `3948.52 ms`，P95 = `12688.31 ms`，Mean = `6278.74 ms`（占总 TTS **99.1%**）；
+    - `Mid-Switch Scheduling (t_local_sched_ms)`：P50 = **`55.36 ms`**，P95 = **`71.60 ms`**，Mean = **`58.79 ms`**（仅占总 TTS **0.9%**）。
+  - **录像与照片校验**：视频 [`20261212_020014_full_switch.mp4`](../artifacts/runs/videos/20261212_020014_full_switch.mp4) 校验可读（`865` 帧、`15.0 fps`、`1280×720`、`20M`）；事后照片 [`head_rgbd_after_full_switch_v3_guard.jpg`](../artifacts/runs/scene_snap/head_rgbd_after_full_switch_v3_guard.jpg) 确认双臂均干净停于左右两侧、无篮筐遮挡、圆面包已入篮。
+- **残余问题**：`pick_right_can` 与 `pick_left_banana` 的示教抓点相对当前桌面摆放位置有轻度偏移，待按 `--record-waypoint` 重标定即可提高抓取一次性命中率；云端接口在夜间仍存在单次长尾抖动（`14.1 s`）。
 
 ---
 
