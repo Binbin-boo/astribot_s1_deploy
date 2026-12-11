@@ -1,6 +1,6 @@
-# 实验与演进时间线（V0 → V11）
+# 实验与演进时间线（V0 → V12）
 
-> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化、移动底盘 Wi-Fi 链路抖动与弱信号跨远端 Agent 横向对照** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
+> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化、移动底盘 Wi-Fi 链路抖动、弱信号跨远端 Agent 横向对照与 `B1 vs. Ours` 轮询消融** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
 
 ---
 
@@ -20,6 +20,7 @@
 | **V9** | `02:06–02:15` | [`real_v9_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9_cleanup_8b.jsonl)<br>[`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl) | `Qwen3-VL-8B` / 防夹桌布高程 + 本地视觉 XY | `1547.0 / 3093.5 ms` (`0/6` err) | 强制 `GRASP_MIN_Z=0.825`（彻底消除夹桌布）+ `<5 ms` OpenCV XY 定位：`C5` 圆面包与 `C7` 香蕉（0 次重试命中）均顺利入篮，实机触发 `[DUAL-ARM GUARD]`；Total TTS P50 `1385.97 ms` / P95 `2757.58 ms`，产出精选录像 [`20261212_020815_cleanup.mp4`](../artifacts/runs/videos/20261212_020815_cleanup.mp4)（`892` 帧）；并基于 V9b 诊断还原精确 4 点实测仿射矩阵 |
 | **V10** | `02:39–03:45` | [`summary.md`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/summary.md)<br>[`M0..M3_merged.jsonl`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/M2_merged.jsonl) | `Qwen3-VL-8B` / 方案 1 移动 Wi-Fi 抖动（M0–M3） | `1986.7–2895.5 / 4154.4 ms` (`0/26` err) | 新增 [`mobility_jitter/`](../mobility_jitter/MOBILITY_JITTER_SUMMARY.md) 4 路同步采集与 SDK `'safe'` 底盘摆动/直行工具链；实测 M2 直线往返移动切片 1 跳 Wi-Fi 抖动 P95 从 `2.8 ms` 飙至 `55.3 ms`（max `264.0 ms`、丢包 `0.89%`）、HTTPS P95 翻倍至 `493.1 ms`，M3 弱信号 (`-70 dBm`) TX 塌缩至 `29.3 / 6.0 Mbps`、公网 P99 飙至 `684.2 ms`（max `1298 ms`） |
 | **V11** | `04:08–04:16` | [`summary.md`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.md)<br>[`summary.json`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.json) | 4 个远端 Agent × 20 步 Shadow（Orin `wlan0` 弱信号） | `30B-A3B` **`1278.0 / 1819.7 ms`** (`0/20`)<br>`8B-Inst` `1884.2 / 5028.9 ms` (`0/20`)<br>`32B-Inst` `5928.7 / 8483.4 ms` (`0/20`)<br>`8B-Think` `11065.9 / 45002.1 ms` (`1/20`) | 在 `-65 dBm`（min `-91 dBm`）弱信号 `wlan0` 上固定 480px JPEG (`33.31 KB`) 与 20 步 Shadow 集横向测 4 模型：3 个 `Instruct` 模型均 `20/20 (100%)` **PASS** Phase 1 门槛；`30B-A3B` MoE 最快最稳（P95 `1299.3 ms`、`0` 次 `>5 s`）；`8B-Thinking` 输出膨胀 `11.8×` 致 `45 s` 超时 **FAIL** |
+| **V12** | `04:23–04:27` | [`summary.md`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.md)<br>[`summary.json`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.json) | `8B-Inst` & `30B-A3B` / `B1` (1 Hz) vs. `Ours`（60 s 弱信号 `wlan0`） | `B1` `1046.5 / 4407.8 ms` (`8B`), `1008.4 / 2641.3 ms` (`30B-A3B`)<br>`Ours` `2805.8 / 4609.7 ms` (`8B`), `2879.9 / 3792.1 ms` (`30B-A3B`) | 同用 `480px` JPEG 实测 60 s 对照：`Ours` 将调用数 `60 -> 6`（**`10.0×`**）、上行流量 `1964 -> 209.9 KB`（**`9.36×`**），`0` 错误、并发峰值 `5/3 -> 1`、陈旧 `3/2 -> 0`、乱序 `4/0 -> 0`、OOD `100% -> 0%`（**PASS** 第 5 节门槛）；同时捕获 10 s 稀疏冷请求下热点 DNS 唤醒 `~0.8 s` 现象 |
 
 ---
 
@@ -142,6 +143,16 @@
   - **`Qwen/Qwen3-VL-8B-Thinking`**：`19/20 (95.0%)`、`1` 错误（`S16_cleanup_remaining_can` 触发 `45002.13 ms` curl 超时）、**FAIL**；RTT P50 `5377.38 ms` / P95 `31419.70 ms` / Mean `11065.85 ms`，均值生成 `638.2` token（`2309.4` 思考字符），`12/20 > 5 s`、`4/20 > 15 s`。
 - **发现与启示**：
   - 证实控制平面在弱信号无线条件下具备 **Model-Agnostic** 通用性；同时发现 **`30B-A3B` MoE** 的 P95 延迟仅为 `8B-Instruct` 的 `43.7%`、`32B-Instruct` 的 `16.5%`，而显式思维链 `Thinking` 模型会导致输出膨胀 `11.8×` 并击穿 `45 s` 超时线，不适合作为高层快切路由器。
+
+### V12（2026-12-12 04:23–04:27）：弱信号 `wlan0` 下 `B1`（1 Hz 公平轮询）vs. `Ours`（事件触发 + 单槽合并）实测对照
+- **具体改动**：
+  - 新增 [`orin_b1_vs_ours.py`](../remote_agent_bench/orin_b1_vs_ours.py) 与 [`run_b1_vs_ours.py`](../remote_agent_bench/run_b1_vs_ours.py)：零运动下在 Orin `wlan0` 上对 `Qwen/Qwen3-VL-8B-Instruct` 与 `Qwen/Qwen3-VL-30B-A3B-Instruct` 各跑两组 `60 s`（6 事件：`0, 10, 20, 30, 40, 50 s`）对齐窗口对照，统一使用 `480px` JPEG（杜绝未压缩图稻草人）。
+- **实测成果（[`summary.md`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.md)，`n=495` PHY 样本：RSSI P50 `-65.0 dBm` / min `-91.0 dBm`，TX P50 `58.5 Mbps`，Orin CPU `8.19%` / 功耗 `17128.9 mW`）**：
+  - **流量与调用降幅**：`Ours` 在两个模型上均将调用从 `60` 次降至 `6` 次（**`10.0×`**），总上行从 `1964.0 / 1964.2 KB` 降至 `209.88 / 209.90 KB`（**`9.36×`**），均 `0` 错误，远超 GATE-2 第 5 节 `≥ 3×` 门槛。
+  - **队列积压、陈旧与乱序消除**：`B1` 并发峰值分别堆积至 `5`（`8B`）和 `3`（`30B-A3B`），产生 `3 / 2` 条跨事件陈旧回复（`stale`）与 `4 / 0` 条乱序回复；`Ours` 峰值并发 `1`、陈旧 `0`、乱序 `0`。
+  - **自由文本 OOD 与持物安全对比**：`B1` 出现 `60/60 (100%)` 非规范自由文本（且在 `E4` 持物急停时 `8B` 直接输出让夹爪释放物体的指令），`Ours` 均 `6/6 (100%)` 命中可执行 Skill-ID 并在 `E4` 准确触发 `move_to_home -> right_arm_safe_lift`。
+- **发现与启示**：
+  - 稀疏（10 s 间隔）短连接请求在手机热点弱信号下会触发 DNS/链路冷唤醒（`dns_ms` 从热连接 `29.3 ms` 抬升至 `396–673 ms`，握手 P50 `862–981 ms` vs. `B1` 热连接 `152 ms`）；后续生产部署若启用 HTTP keep-alive 长连接或本地 DNS 缓存，可进一步压缩这 ~`0.8 s` 稀疏冷启动开销。
 
 ---
 
