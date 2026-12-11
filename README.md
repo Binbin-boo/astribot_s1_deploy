@@ -1,4 +1,4 @@
-# binbinz — Astribot S1 × Qwen VLM 多技能闭环切换实验仓
+# astribot_s1_deploy — Astribot S1 × Qwen VLM 多技能闭环切换实验仓
 
 > 本仓库整理并归档 **Astribot S1 双臂机器人** 结合 **Qwen VLM 云端高层路由 + 本地快平面闭环控制** 的全部工程代码、调优经验、实验日志、现场图/视频产物，以及面向**人类研究者**与 **AI Agent** 的双套协作规范文档。
 

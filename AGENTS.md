@@ -1,6 +1,6 @@
 # AGENTS.md — AI Agent 协作上下文、安全红线与实验更新规范
 
-> 本文件专为接入本仓库 (`binbinz`) 的 AI Coding / Robot Control Agent 编写。开始任何编码、实机调试或文档任务前，必须先完整阅读并严格遵守本规范。
+> 本文件专为接入本仓库 (`astribot_s1_deploy`) 的 AI Coding / Robot Control Agent 编写。开始任何编码、实机调试或文档任务前，必须先完整阅读并严格遵守本规范。
 
 ---
 
@@ -71,4 +71,4 @@ source /home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/qwen_rua_sdk
    - 更新 [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md) 中的最新指标表（尤其 P50/P95 TTS、思考 vs 调度占比、故障恢复与产物链接）。
    - 同步刷新 [`README.md`](README.md) 首页的核心指标速览与数据流图状态（若架构定型，再行绘制数据流图）。
 5. **Git 安全自检与提交推送**：
-   - 检查 `git status`，确保 `.env` 未被跟踪、无敏感密钥泄露，再提交规范 commit message 并推送到私有仓库 `origin main` (`Binbin-boo/binbinz`)。
+   - 检查 `git status`，确保 `.env` 未被跟踪、无敏感密钥泄露，再提交规范 commit message 并推送到私有仓库 `origin main` (`Binbin-boo/astribot_s1_deploy`)。
