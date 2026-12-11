@@ -1,0 +1,83 @@
+================================================================================
+GATE-2 Stage 0 Site Survey Report (Read-Only, Zero Motion)
+Timestamp: 2026-12-11 23:17 (Asia/Shanghai)
+================================================================================
+
+1. LOCAL WORKSTATION (PC260724010)
+--------------------------------------------------------------------------------
+- OS / Kernel: Ubuntu 20.04 (5.15.0-139-generic x86_64), 20 CPU threads, 31 GiB RAM
+- GPU: NVIDIA GeForce RTX 3090 (24576 MiB VRAM, 23321 MiB free), Driver 570.133.20, CUDA 12.8
+- libcuda.so.1 Green Context APIs:
+  - cuGreenCtxCreate: True
+  - cuDevSmResourceSplitByCount: True
+- Conda PyTorch Environments (/home/astribot/miniforge3/envs):
+  - env_isaaclab: PyTorch 2.7.0+cu128 (CUDA 12.8, available=True)
+  - motus_robotwin_eval / RoboTwin / RoboTwin_motus_compat: PyTorch 2.4.1+cu121 (CUDA 12.1, available=True)
+  - real: PyTorch 1.10.0+cu113 (CUDA 11.3, available=True)
+  - astribot / env_mujoco: no-torch
+- Network Interfaces:
+  - enp5s0 (有线连接 1): UP, 10.11.12.108/22 (office/lab LAN)
+  - enx00e04c2b2158 (astribot_s1): UP, 192.168.0.67/24 (direct wired to robot)
+  - wlp0s20f3 (Wi-Fi): DOWN (disconnected)
+
+2. ROBOT X86 CONTROLLER (192.168.0.10)
+--------------------------------------------------------------------------------
+- Hostname: x86
+- OS / Kernel: Ubuntu 20.04 (5.15.0-139-generic x86_64), 20 CPU threads, 15 GiB RAM
+- GPU: None (nvidia-smi not present)
+- Python / ROS: Python 3.8.10, ROS Noetic (/opt/ros/noetic)
+- Network Interfaces: enp2s0 192.168.0.10/24 (UP), eno1 (UP, link-local)
+- Active Services:
+  - roscore, system_monitor.py, web_control_client.py, web_server_main.py (:5141 HTTP 200 OK)
+  - Robot state topics online: arm_left/right, gripper_left/right, head, chassis, torso
+- Workspace (/home/astribot/astribot_workspace/VERSION.yaml):
+  - astribot_sdk: develop-bab05819 (ros2_v1.0.5)
+  - astribot_deployment: develop-7b3f51d16 (ros2_v1.0.0)
+  - astribot_common: develop-f8755029 (ros2_v1.1.1)
+  - astribot_driver_install: develop-0b8864fd (v1.3.18)
+  - hardware_connect: develop-d8f7f57 (ros2_v1.0.0)
+  - astribot_bt_xml: develop-a41be25
+  - Note: /home/astribot/autodeploy is NOT present on x86.
+
+3. ROBOT ONBOARD ORIN (192.168.0.11)
+--------------------------------------------------------------------------------
+- Hardware Model: Jetson AGX Orin Developer Kit (NOT Jetson Nano 4GB / Orin Nano 8GB)
+- CPU / RAM: 12 ARM cores, 61 GiB unified memory (58 GiB available)
+- OS / L4T: Linux 5.10.216-tegra aarch64, L4T R35.6.0 (t186ref, 2024-08-28)
+- Python / ROS / Tools: Python 3.8.10, ROS Noetic, /usr/bin/tegrastats present
+- Network Interfaces: eth0 192.168.0.11/24 (UP), wlan0 (DOWN), docker0 (DOWN)
+- Camera Driver Status (STARTED & LEFT RUNNING):
+  - Processes: astribot_camera_main camera, astribot_camera_sub compress_camera
+  - Measured Compressed Camera Topics (4.5s rospy sample on 192.168.0.10):
+    * /astribot_camera/head_rgbd/color_compress/compressed:        30.13 fps, jpeg, avg 67.1 KB (68455..69055 B)
+    * /astribot_camera/left_wrist_rgbd/color_compress/compressed:  30.00 fps, jpeg, avg 23.0 KB (23233..23976 B)
+    * /astribot_camera/right_wrist_rgbd/color_compress/compressed: 30.01 fps, jpeg, avg 23.9 KB (24122..24964 B)
+    * /astribot_camera/torso_rgbd/color_compress/compressed:       10.00 fps, jpeg, avg 126.7 KB (129093..130062 B)
+    * /astribot_camera/head_stereo/color_compress/compressed:      30.04 fps, jpeg, avg 112.2 KB (114528..115332 B)
+
+4. NETWORK BASELINE (WIRED)
+--------------------------------------------------------------------------------
+- Local -> Robot x86 (192.168.0.10, 20 pings @0.2s): 0% loss, rtt min/avg/max/mdev = 0.093/0.112/0.136/0.012 ms
+- Local -> Robot Orin (192.168.0.11, 20 pings @0.2s): 0% loss, rtt min/avg/max/mdev = 0.619/0.644/0.672/0.014 ms
+- Historical LAN Hosts:
+  - 10.11.12.166 (PDF vla_host): UNREACHABLE
+  - 10.11.12.39: REACHABLE (10 pings: 0% loss, rtt min/avg/max/mdev = 0.106/0.141/0.216/0.039 ms)
+  - 10.11.12.176: REACHABLE (10 pings: 0% loss, rtt min/avg/max/mdev = 0.190/0.201/0.223/0.010 ms)
+
+5. PENDING ITEMS REQUIRING USER INPUT
+--------------------------------------------------------------------------------
+- Inference GPU host IP / VLA server location & number of stable canonical prompts (determines Branch A / B / C)
+- Cloud VLM black-box API endpoint, model name, and API key (for 10x HTTP RTT measurement & Shadow Mode)
+- Whether to connect Orin wlan0 or PC wlp0s20f3 to real Wi-Fi for wireless link measurements
+- Access to astribot_eval / pi0_jax / Dual-Plane Runtime repository
+- Physical calibration & safety supervision for Stage 1 gripper threshold and Stage 2/3 motion trials
+
+6. CLOUD BLACK-BOX VLM API BENCHMARK
+--------------------------------------------------------------------------------
+- Endpoint / Model: https://api.siliconflow.cn/v1/chat/completions | Qwen/Qwen3-VL-32B-Instruct
+- Timestamp: 2026-12-11T23:34:35+08:00
+- Total Runs: 10 | cloud_error_count: 0 | JSON Parse Rate: 10/10 (100.0%)
+- RTT (ms): min=2415.4, P50=3588.4, mean=6899.7, P95=18695.4, max=24962.4
+- Mean Uplink Payload: 97.19 KB (from 74058 B live head_rgbd JPEG)
+- Sample Output: skill_id=idle_no_target | scene=A desk with a monitor, a potted plant, and a computer case, with cardboard boxes and a white wall in the background.
+- Raw JSONL: /home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/gate2_vlm_api_bench.jsonl

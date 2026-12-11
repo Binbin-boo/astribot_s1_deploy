@@ -1,0 +1,92 @@
+# binbinz — Astribot S1 × Qwen VLM 多技能闭环切换实验仓
+
+> 本仓库整理并归档 **Astribot S1 双臂机器人** 结合 **Qwen VLM 云端高层路由 + 本地快平面闭环控制** 的全部工程代码、调优经验、实验日志、现场图/视频产物，以及面向**人类研究者**与 **AI Agent** 的双套协作规范文档。
+
+---
+
+## 一、仓库目标与核心结论速览
+
+1. **核心目标**：在保留 Astribot S1 原生 `'safe'` 安全模式的前提下，实现跨左右双臂的多技能连续切换（抓取 → 放置 → 跨臂切换 → 故障恢复 → 避让），并精确度量多技能切换的 **TTS（Time-To-Switch）P50 / P95** 构成（云端思考 vs 中途本地调度）。
+2. **最新实测结果**（[`artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)，模型 `Qwen/Qwen3-VL-8B-Instruct`，`--fast-local-align --single-view --skip-ready-return --held-max 90.0`）：
+   - **预期技能路由准确率**：`5/5 (100.0%)`，云端/解析错误 `0/5`
+   - **单帧上行均值**：`34.29 KB`（25 s 周期相比 1 Hz 持续轮询减少约 `5.0×` 请求与带宽）
+   - **Total TTS（全部 5 次决策）**：**P50 = `1561.02 ms`**，**P95 = `1844.72 ms`**，Mean = `1565.95 ms`
+   - **Total TTS（仅任务切换 `step>=2`，4 次）**：**P50 = `1439.59 ms`**，**P95 = `1785.07 ms`**，Mean = `1494.99 ms`
+   - **延迟结构拆解**：
+     - **云端思考 (`t_cloud_rtt_ms`)**：P50 = `1506.36 ms`，P95 = `1753.11 ms`，Mean = `1493.34 ms`（占总 TTS **95.4%**）
+     - **中途本地调度 (`t_local_sched_ms`)**：P50 = `71.79 ms`，P95 = `91.27 ms`，Mean = `72.30 ms`（仅占总 TTS **4.6%**）
+   - **全流程头部相机录像**：[`artifacts/runs/videos/20261212_014452_full_switch.mp4`](artifacts/runs/videos/20261212_014452_full_switch.mp4)（`1280×720`，`15.0 fps`，`668` 帧，`15 MB`）
+   - **事后最新补充**：已完成双臂防碰撞主动避让守卫 `_ensure_other_arm_clear` 与放篮后侧移让位改造（已通过 `py_compile`，待下次实机复测）。
+
+---
+
+## 二、文件结构与目录职责
+
+| 路径 | 面向读者 | 目标与职责说明 |
+| :--- | :--- | :--- |
+| [`README.md`](README.md) | **给人看** | 仓库总览、文件导航、环境部署与快速复现命令手册 |
+| [`AGENTS.md`](AGENTS.md) | **给 Agent 看** | 硬件/网络拓扑、安全红线、关键代码入口与“每次实验必更新文档+代码”强制规范 |
+| [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md) | 人 / Agent | 从 V0 到 V8 的完整时间线：每次具体改了什么、真实数据对比及每版暴露的问题 |
+| [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md) | 人 / Agent | 多技能切换、快平面恢复、TTS P50/P95 拆解与双臂防碰撞专项总结 |
+| [`qwen_rua_sdk/tabletop_demo_bench.py`](qwen_rua_sdk/tabletop_demo_bench.py) | 核心代码 | 桌面多技能闭环主程序（快平面调度、本地抓握重抓、依赖跳过、MP4 录像、TTS P50/P95、双臂防碰撞守卫） |
+| [`qwen_rua_sdk/sdk_primitives.py`](qwen_rua_sdk/sdk_primitives.py) | 核心代码 | Astribot S1 安全原语封装、工作空间限幅、只读 ROS 快照与 `is_object_held` 判定 |
+| [`qwen_rua_sdk/qwen_rua_runner.py`](qwen_rua_sdk/qwen_rua_runner.py) | 核心代码 | 早期 Qwen RUA → SDK 运动原语执行器与 Shadow 路由基线脚本 |
+| [`qwen_rua_sdk/arm_teach_mode.py`](qwen_rua_sdk/arm_teach_mode.py) | 工具脚本 | 双臂零力示教工具（250 Hz `torque=0` + 安全限位） |
+| [`qwen_rua_sdk/tabletop_waypoints.json`](qwen_rua_sdk/tabletop_waypoints.json) | 标定数据 | 实机示教录制的桌面抓取/放置/ready 关节与笛卡尔路点 |
+| [`qwen_rua_sdk/env_qwen_sdk.sh`](qwen_rua_sdk/env_qwen_sdk.sh) | 环境脚本 | 一键激活 ROS1 Noetic、`.venv`、`ROS_MASTER_URI` 与 `.env` 中的 VLM 凭据 |
+| [`start_s1_web.sh`](start_s1_web.sh) | 运维脚本 | 一键配置直连网卡并拉起 `192.168.0.10:5141` S1 Web 服务 |
+| [`start_s1_camera.sh`](start_s1_camera.sh) | 运维脚本 | 一键启动并守护 Orin (`192.168.0.11`) 头部/腕部压缩相机推流 |
+| [`test_cloud_vlm_api.py`](test_cloud_vlm_api.py) | 基准脚本 | 直连云端 OpenAI 兼容 VLM 接口做实机相机图 10 次 RTT 基准测试 |
+| [`audit_gate2_jsonl.py`](audit_gate2_jsonl.py) | 审计工具 | 只读校验 Gate-2 JSONL 日志完整性与 SHA-256 摘要 |
+| [`artifacts/runs/`](artifacts/runs/) | 实验产物 | 全部实验 JSONL 日志（`qwen_rua_demo/`、`qwen_rua_shadow/`）、现场拍照（`scene_snap/`）与 MP4 录像（`videos/`） |
+| [`.env.example`](.env.example) / [`.gitignore`](.gitignore) | 仓库安全 | VLM 凭据模板与密钥隔离规则（真实 `.env` 已被严格忽略，禁止入库） |
+
+---
+
+## 三、快速复现指南
+
+### 1. 环境准备（仅需首次或重启后执行）
+```bash
+# 1) 如需重启机器人 Web 服务 / 相机驱动
+bash start_s1_web.sh
+bash start_s1_camera.sh
+
+# 2) 配置 API 密钥（切勿提交 .env）
+cp .env.example .env
+# 编辑 .env 填入真实 VLM_API_KEY
+
+# 3) 激活环境（Python 3.8.10 .venv + ROS1 + astribot_sdk + .env）
+source qwen_rua_sdk/env_qwen_sdk.sh
+```
+
+### 2. 0 动作 Shadow 验证 / 路点录点
+```bash
+# 只读录制某个抓握/放置路点（如重标定右臂红罐）
+python qwen_rua_sdk/tabletop_demo_bench.py --record-waypoint pick_right_can
+
+# Shadow 模式干跑基准（不动真机）
+VLM_MODEL="Qwen/Qwen3-VL-8B-Instruct" python qwen_rua_sdk/tabletop_demo_bench.py --mode shadow --run-suite
+```
+
+### 3. 实机 7 步跨臂全流程切换（含自动 MP4 录像与 TTS 统计）
+```bash
+VLM_MODEL="Qwen/Qwen3-VL-8B-Instruct" python qwen_rua_sdk/tabletop_demo_bench.py \
+  --mode execute --confirm-real-robot --run-full-switch-demo --left-item corn \
+  --fast-local-align --single-view --skip-ready-return \
+  --cam-topic /astribot_camera/head_rgbd/color_compress/compressed \
+  --vlm-width 480 --timeout 15 --held-min 10.0 --held-max 90.0 --max-grasp-retries 2 \
+  --snapshot-out artifacts/runs/scene_snap/head_rgbd_after_full_switch.jpg \
+  --out artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl
+```
+
+---
+
+## 四、系统数据流图（占位）
+
+> **当前状态（占位）**：由于双臂防碰撞避让与红罐路点重标定仍在迭代中，系统控制架构与最终多模态闭环方案定型后，再于此处补充正式的数据流图（Mermaid / 架构图）；当前阶段各版链路变化见 [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md)。
+
+---
+
+## 五、推荐阅读顺序
+1. **人类协作者**：先看本 [`README.md`](README.md) → 再看 [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md)（了解每轮改动与踩坑）→ 深入指标看 [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md)。
+2. **AI Agent 协作者**：务必优先读取 [`AGENTS.md`](AGENTS.md)，严格遵守安全红线与每次实验后的文档/代码同步更新协议。

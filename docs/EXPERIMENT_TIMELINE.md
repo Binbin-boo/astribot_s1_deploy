@@ -1,0 +1,98 @@
+# 实验与演进时间线（V0 → V8）
+
+> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换与系统延迟优化** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
+
+---
+
+## 总览对比表
+
+| 阶段 | 时间 (Asia/Shanghai) | 关键日志 | 模型 / 模式 | 云端 RTT (Mean / Max) | 核心变化与解决/暴露的问题 |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **V0** | `23:03–23:18` | [`gate2_s1_site_survey.txt`](../artifacts/runs/gate2_s1_site_survey.txt) | 运维摸底 | — | 拉起 WebUI (`:5141`) 与 Orin 相机推流；确认本地 RTX 3090 与 30 fps 相机带宽 |
+| **V1** | `23:34–23:35` | [`gate2_vlm_api_bench.jsonl`](../artifacts/runs/gate2_vlm_api_bench.jsonl) | `Qwen3-VL-32B` / 纯 API | `6899.7 / 24962.4 ms` (`0/10` err) | 暴露 32B 模型长尾延迟高达 `25 s` |
+| **V2** | `23:45–00:47` | [`shadow_decisions.jsonl`](../artifacts/runs/qwen_rua_shadow/shadow_decisions.jsonl)<br>[`real_closed_loop_bench.jsonl`](../artifacts/runs/qwen_rua_demo/real_closed_loop_bench.jsonl) | `Qwen3-VL-32B` / 示教闭环 | `3736.9 / 6814.0 ms` (`0/5` err) | 首次实机 5 步全跑通，但暴露硬编码碰撞、抓玉米空抓无自恢复问题 |
+| **V3** | `00:56–01:11` | [`real_closed_loop_v2_aligned.jsonl`](../artifacts/runs/qwen_rua_demo/real_closed_loop_v2_aligned.jsonl)<br>[`real_corn_recovery.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_recovery.jsonl)<br>[`real_corn_wrist_recovery.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_wrist_recovery.jsonl) | `Qwen3-VL-32B` / 多视角微调 | `28903.2 / 45129.4 ms` (`3/5` err)<br>`4839.6 ms` / `2356.8 ms` | 加入高空视觉对齐与自动重抓，但暴露 VLM 输出 `[dx, dy]` 坐标导致持续后退、32B 超时、`sdk_exec` 达 `30–53 s` |
+| **V4** | `01:20` | [`real_corn_discrete_dir.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_discrete_dir.jsonl) | `Qwen3-VL-32B` / 离散方向词 | `3045.0 / 5586.0 ms` (`1/2` err) | 禁掉 `[dx, dy]` 改离散方向词，成功抓起玉米（`65.645 -> 66.304`），但高空对齐+重抓共耗时 `171.2 s` 且第 2 步 API 报错 |
+| **V5** | `01:25–01:29` | [`real_corn_fast_place.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place.jsonl)<br>[`real_corn_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place_8b.jsonl) | `32B` (`2/2` err) → **`Qwen3-VL-8B`** 快平面 | `22699.2 ms` → **`1773.1 ms`** (`0/1` err) | 切 `8B` + `--fast-local-align --single-view` 一举消除超时，放玉米 `sdk_exec=8991.35 ms` 落地入篮 |
+| **V6** | `01:34` | [`real_full_switch_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl) | `Qwen3-VL-8B` / 7 步全切换 | `1701.9 / 1886.3 ms` (`0/4` err) | 首跑 7 步快切换+抬臂前重试+`depends_on_pick` 跳过，暴露 `--held-max 78.0` 误杀软香蕉 (`82.138`)、红罐偏移、无录像 |
+| **V7** | `01:39–01:45` | [`real_banana_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl)<br>[`real_full_switch_v2_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl) | `Qwen3-VL-8B` / `--held-max 90` + 录像 + TTS | `3258.0 ms`<br>**`1493.3 / 1754.1 ms`** (`0/5` err) | 香蕉成功入篮；全流程玉米+圆面包入篮 (`5/5` 命中)；**Total TTS P50 `1561.02 ms` / P95 `1844.72 ms`**，产出 `668` 帧 MP4；暴露左臂停篮上防碰撞风险 |
+| **V8** | `01:47` | 代码已更新（待实机复测） | 接入双臂防碰撞主动避让守卫 | — | 加入 `_ensure_other_arm_clear` 与放篮后侧移让位，`py_compile` 通过 |
+
+---
+
+## 详细迭代复盘（具体改了什么 + 遇到什么问题）
+
+### V0（2026-12-11 23:03–23:18）：机器人通信与 Orin 相机基础设施拉起
+- **具体改动**：
+  - 编写一键脚本 [`start_s1_web.sh`](../start_s1_web.sh) 与 [`start_s1_camera.sh`](../start_s1_camera.sh)，打通直连网卡 `enx00e04c2b2158`（`192.168.0.67` ↔ `192.168.0.10`）并确认 `:5141` WebUI 返回 `HTTP 200 OK`。
+  - 在 `192.168.0.11`（实为 **Jetson AGX Orin Developer Kit, 61 GiB RAM**，而非 Nano）拉起并常驻 `astribot_camera_main` / `astribot_camera_sub`，生成 [`gate2_s1_site_survey.txt`](../artifacts/runs/gate2_s1_site_survey.txt)。
+- **发现与问题**：
+  - 原 PDF 提及的 GPU 推理机 `10.11.12.166` 不可达；控制机与机器人 `x86` 有线直连 RTT 仅 `0.112 ms`，至 `Orin` 仅 `0.644 ms`，为后续高频本地闭环奠定硬件基础。
+
+### V1（2026-12-11 23:34–23:35）：硅基流动云端 VLM 基准测试
+- **具体改动**：
+  - 编写 [`test_cloud_vlm_api.py`](../test_cloud_vlm_api.py) 与只读校验脚本 [`audit_gate2_jsonl.py`](../audit_gate2_jsonl.py)，使用现场相机图像连续请求 `Qwen/Qwen3-VL-32B-Instruct` 10 次（[`gate2_vlm_api_bench.jsonl`](../artifacts/runs/gate2_vlm_api_bench.jsonl)）。
+- **暴露问题**：
+  - 虽然 10/10 返回合法，但云端 RTT 均值达 `6899.7 ms`，最高单次飙升到 `24962.4 ms`，远超高频轮询（1 Hz）承载能力。
+
+### V2（2026-12-11 23:45–00:47）：Qwen RUA 原子技能、Shadow 路由与首次实机示教闭环
+- **具体改动**：
+  - 创建 [`qwen_rua_sdk/`](../qwen_rua_sdk/) 目录：封装 [`sdk_primitives.py`](../qwen_rua_sdk/sdk_primitives.py)、[`qwen_rua_runner.py`](../qwen_rua_sdk/qwen_rua_runner.py)、零力示教脚本 [`arm_teach_mode.py`](../qwen_rua_sdk/arm_teach_mode.py) 及多技能评测框架 [`tabletop_demo_bench.py`](../qwen_rua_sdk/tabletop_demo_bench.py)。
+  - 将安全模式下的 `head_look_down` 俯视桌面后，在真机录制示教点 [`tabletop_waypoints.json`](../qwen_rua_sdk/tabletop_waypoints.json)，跑通 5 步 [`real_closed_loop_bench.jsonl`](../artifacts/runs/qwen_rua_demo/real_closed_loop_bench.jsonl)（含中途紧急停止被安全守卫重写为 `right_arm_safe_lift`）。
+- **暴露问题**：
+  - 最初无示教的硬编码高点曾出现碰撞篮筐边缘的风险，因此引入用户零力示教 + `CLEARANCE_Z=1.12 m` 高位平移。
+  - 若物体位置偏离示教点少许（例如玉米未夹中），机械臂不会主动纠错重抓，直接继续执行后续动作。
+
+### V3（2026-12-12 00:56–01:11）：加入视觉末端微调与双视角抓取纠错
+- **具体改动**：
+  - 在 `tabletop_demo_bench.py` 增加 `make_visual_align_fn`（放篮前对齐）、`make_pick_wrist_align_fn`（头部+左右腕部多相机联合对齐）、`make_grasp_retry_fn`（夹爪闭合阈值 `is_object_held` 判定未夹实后自动重抓），先后验证 [`real_closed_loop_v2_aligned.jsonl`](../artifacts/runs/qwen_rua_demo/real_closed_loop_v2_aligned.jsonl)、[`real_corn_recovery.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_recovery.jsonl) 和 [`real_corn_wrist_recovery.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_wrist_recovery.jsonl)。
+- **暴露问题（关键转折点）**：
+  1. **系统性坐标发散**：允许 VLM 直接输出连续数值 `[dx, dy]` 时，VLM 对腕部/头部视角的几何坐标朝向理解偏差导致机械臂不断往后退。
+  2. **耗时与超时灾难**：多视角高清图 + `32B` 模型在深夜并发下频繁触发 `15–45 s` 超时（`v2_aligned` 中 `3/5` 报错、RTT 高达 `45129.4 ms`；`wrist_recovery` 单步耗时高达 `53369.7 ms`）。
+
+### V4（2026-12-12 01:20）：禁用 VLM 原始坐标输出，改离散方向词
+- **具体改动**：
+  - 彻底禁止 VLM 输出 `[dx, dy]` 偏移，改为输出离散方向词并由本地映射为限幅安全增量；跑通 [`real_corn_discrete_dir.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_discrete_dir.jsonl) 的第 1 步。
+- **成果与遗留问题**：
+  - 第 1 步 `CL_step1_pick_corn` 成功纠偏并抓牢玉米（`before_lift=65.645 -> after=66.304`），证明方向词消除了“后退发散”。
+  - **但整体仍过慢**：因高空多轮云端视觉对齐 + 每轮回原位 + `32B` 请求排队，仅第 1 步就花了 `t_sdk_exec_ms = 171233.57 ms`（接近 3 分钟），且第 2 步 `CL_step2_place_corn` 直接云端异常报错。
+
+### V5（2026-12-12 01:25–01:29）：切换 `Qwen3-VL-8B` + Fast-Plane 快平面架构
+- **具体改动**：
+  - 对比验证 [`real_corn_fast_place.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place.jsonl)（`32B` 两次全超时：`15.3 s` / `30.1 s` 报错）后，正式启用 **`Qwen/Qwen3-VL-8B-Instruct`**（[`real_corn_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place_8b.jsonl)）。
+  - 上线快平面开关组合：`--fast-local-align`（云端只做高层技能路由，关闭高空多轮对齐）+ `--single-view` + `--vlm-width 480` + `--skip-ready-return`。
+  - 下位机层面增加 **抬臂前抓握检测 (`gripper_before_lift`)** + **原地微抬 `0.07 m` (`duration=1.0 s`) 快重试 (`fast_inplace_retry`)**，并收紧安全模式下的短行程轨迹 `duration`（`1.6–1.8 s`、开闭爪 `0.8–0.9 s`）。
+- **成果**：
+  - 单步决策云端 RTT 暴降至 **`1773.12 ms`**（0 错误），左臂玉米 `8991.35 ms` 干净入篮释放（`after=-0.05`）。
+
+### V6（2026-12-12 01:34）：7 步跨臂多技能切换全流程 + 失败依赖安全跳过
+- **具体改动**：
+  - 新增 [`FULL_SWITCH_DEMO_SUITE`](../qwen_rua_sdk/tabletop_demo_bench.py#L178-L246) 与 `depends_on_pick` 依赖跳过逻辑，在 [`real_full_switch_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl) 一次跑完右抓红罐 → 跨左臂抓香蕉 → 切右臂抓圆面包放置（`0/4` 错误，`mean RTT = 1701.9 ms`，`S6` 初抓空爪后第 1 次原地重抓仅 `5898.6 ms` 即抓起圆面包放入篮中）。
+- **暴露问题**：
+  1. **软质物体阈值误杀**：香蕉实际在第 2 次重试时已被抓在空中（`82.138`），但当时传入 `--held-max 78.0`，被误判未抓牢并触发 `depends_on_pick` 跳过 `S5_place_left_banana`，导致香蕉滞留左手。
+  2. **红罐路点偏移**：`S1_pick_right_can` 两次原地重抓均为空爪（`97.72 -> 97.635`）。
+  3. **缺少过程视频**：仅有事后单帧照片，不便回顾切换动态过程。
+
+### V7（2026-12-12 01:39–01:45）：软硬阈值调优（`--held-max 90`）+ 自动 MP4 录像 + P50/P95 TTS 统计
+- **具体改动**：
+  - 将默认 `--held-max` 从 `78.0` 提升至 `90.0`；先跑单步 [`real_banana_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl) 将滞留香蕉放入篮中（录制首条 MP4 [`20261212_013923_single_shot.mp4`](../artifacts/runs/videos/20261212_013923_single_shot.mp4)，`140` 帧）。
+  - 新增 [`HeadCameraVideoRecorder`](../qwen_rua_sdk/tabletop_demo_bench.py#L1521)（执行模式默认后台录制 `15 fps` 带 HUD MP4）、`--left-item {corn,banana}`、以及 `t_inter_step_ms` / `t_local_sched_ms` / `tts_ms` **P50 / P95** 拆解，跑通 [`real_full_switch_v2_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)。
+- **实测成果**：
+  - `5/5` 预期命中、`0/5` 错；`S4` 玉米经 1 次微抬重试抓起入篮，`S6` 圆面包（`81.787 -> 86.386`）受益于 `held-max=90.0` 一次性正常放篮。
+  - **Total TTS（全步）P50 = `1561.02 ms` / P95 = `1844.72 ms`**，其中 **云端思考占 `95.4%`**（Mean `1493.34 ms`），**中途本地调度仅占 `4.6%`**（P50 `71.79 ms` / P95 `91.27 ms`）。
+  - 录像 [`20261212_014452_full_switch.mp4`](../artifacts/runs/videos/20261212_014452_full_switch.mp4) 完整落盘（`668` 帧，`1280×720`）。
+- **暴露问题**：
+  - 从 [`head_rgbd_after_full_switch_v2.jpg`](../artifacts/runs/scene_snap/head_rgbd_after_full_switch_v2.jpg) 发现：开启 `--skip-ready-return` 后，左臂放完玉米留在编织篮正上方未撤离，后续对侧手近篮存在**双臂碰撞与相机遮挡风险**；另外红罐路点仍待重标定。
+
+### V8（2026-12-12 01:47）：双臂防碰撞主动避让守卫与放篮后侧移让位
+- **具体改动**：
+  - 在 [`tabletop_demo_bench.py`](../qwen_rua_sdk/tabletop_demo_bench.py) 中添加安全常量 `DUAL_ARM_MIN_XY_DIST = 0.24`、`CENTER_ZONE_Y_MARGIN = 0.20`、`SIDE_CLEAR_Y = 0.24`。
+  - 实现 [`TabletopExecutor._ensure_other_arm_clear`](../qwen_rua_sdk/tabletop_demo_bench.py#L606)：每次 `pick_*` / `place_*_basket` 运动前检查对侧手臂位置；若进入共享中央区或 XY 间距不足 `0.24 m`，空爪直接回 `tabletop_ready`（`1.5 s`），持物则于安全高度横移至侧方 `±0.24 m`（`1.5 s`）。
+  - `--skip-ready-return` 模式下放篮抬升后，不再滞留篮上，用 `1.2 s` 横向侧移到 `y = ±0.24 m, z = 1.12 m`。
+- **当前状态**：已通过 `py_compile` 语法检查，待用户恢复桌面物品后开展实机复测验证。
+
+---
+
+## 数据流图（待定型后补充）
+
+> 说明：按当前开发约定，系统链路与避让/重标定方案最终定型后再补充正式端到端数据流图（Mermaid / 架构框图），当前阶段暂保留此占位节。
