@@ -1,6 +1,6 @@
-# 实验与演进时间线（V0 → V10）
+# 实验与演进时间线（V0 → V11）
 
-> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化与移动底盘 Wi-Fi 链路抖动实测** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
+> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化、移动底盘 Wi-Fi 链路抖动与弱信号跨远端 Agent 横向对照** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
 
 ---
 
@@ -19,6 +19,7 @@
 | **V8** | `01:47–02:01` | [`real_full_switch_v3_guard_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl) | `Qwen3-VL-8B` / 双臂防碰撞实机复测 | `6278.7 / 14143.2 ms` (`0/4` err) | 实机触发 `[DUAL-ARM GUARD]` 在 `1494.31 ms` 内主动撤回停于篮边的左臂（`y=0.196, dist=0.236m`），双臂零碰撞完成圆面包入篮与双侧安全停放；TTS P50 `4004.24 ms` / P95 `12759.83 ms`（本地调度仅 `58.79 ms` / `0.9%`），产出 `865` 帧 MP4 |
 | **V9** | `02:06–02:15` | [`real_v9_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9_cleanup_8b.jsonl)<br>[`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl) | `Qwen3-VL-8B` / 防夹桌布高程 + 本地视觉 XY | `1547.0 / 3093.5 ms` (`0/6` err) | 强制 `GRASP_MIN_Z=0.825`（彻底消除夹桌布）+ `<5 ms` OpenCV XY 定位：`C5` 圆面包与 `C7` 香蕉（0 次重试命中）均顺利入篮，实机触发 `[DUAL-ARM GUARD]`；Total TTS P50 `1385.97 ms` / P95 `2757.58 ms`，产出精选录像 [`20261212_020815_cleanup.mp4`](../artifacts/runs/videos/20261212_020815_cleanup.mp4)（`892` 帧）；并基于 V9b 诊断还原精确 4 点实测仿射矩阵 |
 | **V10** | `02:39–03:45` | [`summary.md`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/summary.md)<br>[`M0..M3_merged.jsonl`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/M2_merged.jsonl) | `Qwen3-VL-8B` / 方案 1 移动 Wi-Fi 抖动（M0–M3） | `1986.7–2895.5 / 4154.4 ms` (`0/26` err) | 新增 [`mobility_jitter/`](../mobility_jitter/MOBILITY_JITTER_SUMMARY.md) 4 路同步采集与 SDK `'safe'` 底盘摆动/直行工具链；实测 M2 直线往返移动切片 1 跳 Wi-Fi 抖动 P95 从 `2.8 ms` 飙至 `55.3 ms`（max `264.0 ms`、丢包 `0.89%`）、HTTPS P95 翻倍至 `493.1 ms`，M3 弱信号 (`-70 dBm`) TX 塌缩至 `29.3 / 6.0 Mbps`、公网 P99 飙至 `684.2 ms`（max `1298 ms`） |
+| **V11** | `04:08–04:16` | [`summary.md`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.md)<br>[`summary.json`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.json) | 4 个远端 Agent × 20 步 Shadow（Orin `wlan0` 弱信号） | `30B-A3B` **`1278.0 / 1819.7 ms`** (`0/20`)<br>`8B-Inst` `1884.2 / 5028.9 ms` (`0/20`)<br>`32B-Inst` `5928.7 / 8483.4 ms` (`0/20`)<br>`8B-Think` `11065.9 / 45002.1 ms` (`1/20`) | 在 `-65 dBm`（min `-91 dBm`）弱信号 `wlan0` 上固定 480px JPEG (`33.31 KB`) 与 20 步 Shadow 集横向测 4 模型：3 个 `Instruct` 模型均 `20/20 (100%)` **PASS** Phase 1 门槛；`30B-A3B` MoE 最快最稳（P95 `1299.3 ms`、`0` 次 `>5 s`）；`8B-Thinking` 输出膨胀 `11.8×` 致 `45 s` 超时 **FAIL** |
 
 ---
 
@@ -130,6 +131,17 @@
 - **发现与启示**：
   - `97 KB` 级别高层 VLM 路由在 M0–M3 共 `26/26`（`100%`）成功，真正敏感的是无线平动瞬间的 `100–264 ms` 长尾尖刺（足以击穿单步高频控制周期），证明双平面架构必须在本地保留 Action Chunking 与超时安全兜底。
   - 开环 250 Hz `set_joints_velocity` 8 段直线往返会累计 `+10.62°` 偏航漂移；后续长距移动若需高航向精度，应接入里程计闭环偏航校正。
+
+### V11（2026-12-12 04:08–04:16）：弱信号 `wlan0` 下跨远端 Agent 横向对照 + 20 步 Phase 1 Shadow 退出门槛
+- **具体改动**：
+  - 新增 [`remote_agent_bench/`](../remote_agent_bench/REMOTE_AGENT_BENCH_SUMMARY.md)（[`orin_agent_bench.py`](../remote_agent_bench/orin_agent_bench.py) + [`run_remote_agent_bench.py`](../remote_agent_bench/run_remote_agent_bench.py)）：零运动固定 5 张实机 `480px` JPEG（`33.31 KB` JSON 上行）、相同 `_build_system_prompt()` 与 `apply_tabletop_guard()`，将全部请求强制绑定 Orin `wlan0`（弱信号热点 `荣耀X50`），并行 2 Hz 采集 `iw dev wlan0 link` 与 `tegrastats`，横向替换评测 4 个远端 Agent × 20 步标准 Shadow 集（涵盖正常抓放、意图切换、持物保护拦截、B2 盲切消融、多阶段视觉状态与抬头静默）。
+- **实测成果（[`summary.md`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.md)，`n=901` PHY 样本：RSSI P50 `-65.0 dBm` / min `-91.0 dBm`，TX P50 `58.5 Mbps`，Orin CPU `8.43%` / 功耗 `17097.2 mW`）**：
+  - **`Qwen/Qwen3-VL-30B-A3B-Instruct`（MoE）**：`20/20 (100.0%)`、`0` 错误、**PASS**；RTT **P50 `1265.99 ms` / P95 `1299.29 ms` / Mean `1277.99 ms` / Max `1819.67 ms`**（握手 P50 `135.24 ms`，`0/20` 超过 `5 s`），综合表现居首。
+  - **`Qwen/Qwen3-VL-8B-Instruct`**：`20/20 (100.0%)`、`0` 错误、**PASS**；RTT P50 `1587.79 ms` / P95 `2975.86 ms` / Mean `1884.17 ms` / Max `5028.93 ms`（握手 P50 `141.53 ms`，`1/20` 超过 `5 s`）。
+  - **`Qwen/Qwen3-VL-32B-Instruct`**：`20/20 (100.0%)`、`0` 错误、**PASS**；RTT P50 `6030.87 ms` / P95 `7890.74 ms` / Mean `5928.74 ms` / Max `8483.36 ms`（握手 P50 `383.95 ms`，`14/20` 超过 `5 s`）。
+  - **`Qwen/Qwen3-VL-8B-Thinking`**：`19/20 (95.0%)`、`1` 错误（`S16_cleanup_remaining_can` 触发 `45002.13 ms` curl 超时）、**FAIL**；RTT P50 `5377.38 ms` / P95 `31419.70 ms` / Mean `11065.85 ms`，均值生成 `638.2` token（`2309.4` 思考字符），`12/20 > 5 s`、`4/20 > 15 s`。
+- **发现与启示**：
+  - 证实控制平面在弱信号无线条件下具备 **Model-Agnostic** 通用性；同时发现 **`30B-A3B` MoE** 的 P95 延迟仅为 `8B-Instruct` 的 `43.7%`、`32B-Instruct` 的 `16.5%`，而显式思维链 `Thinking` 模型会导致输出膨胀 `11.8×` 并击穿 `45 s` 超时线，不适合作为高层快切路由器。
 
 ---
 

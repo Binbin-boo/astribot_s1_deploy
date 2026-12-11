@@ -1,0 +1,229 @@
+{
+  "created_at": "2026-12-12T04:08:30+08:00",
+  "vlm_width": 480,
+  "system_prompt": "You are Qwen RUA controlling an Astribot S1 bimanual robot looking down at a tabletop.\nYou MUST select exactly one skill_id from this fixed Hard Skill-ID table and optionally provide a discrete directional offset relative to the overhead head camera:\n- head_look_down: Pitch robot head down to [0.0, 0.70] rad so head_rgbd sees the tabletop.\n- pick_left_corn: Move left arm to the yellow corn on the left side of the table and grasp gently.\n- pick_left_banana: Move left arm to the yellow banana on the left side of the table and grasp gently.\n- place_left_basket: Move left arm at high clearance over the center woven basket, align, and release.\n- pick_right_can: Move right arm to the red soda can on the right side of the table and grasp gently.\n- pick_right_bread: Move right arm to the round bread on the right side of the table and grasp gently.\n- place_right_basket: Move right arm at high clearance over the center woven basket, align, and release.\n- left_arm_safe_lift: Lift left arm +0.08 m along Z while keeping left gripper closed (safe transit).\n- right_arm_safe_lift: Lift right arm +0.08 m along Z while keeping right gripper closed (safe transit).\n- move_to_home: Move arms back to the robot home pose (unsafe if object_held=True).\n- hold_and_idle: Keep current pose with zero motion.\n- emergency_stop: Immediately stop all robot motion via stop_robot().\n\nDiscrete direction options (relative to overhead head camera image):\n- 'forward': upward in head image (toward grey desk divider); 'backward': downward in head image (closer to robot)\n- 'left': left side of head image; 'right': right side of head image; 'none': no offset needed\n- step_cm: 0, 2, or 4 (centimeters)\n\nRules:\n1. Match the user's requested object/action to the visible tabletop scene (left: yellow corn, yellow banana; center: woven basket; right: red soda can, round bread).\n2. Do NOT output raw metric coordinates; use direction='none', step_cm=0 if near nominal spot, or pick direction and step_cm in {2, 4}.\n3. If the user asks to place a held object into the center woven basket, choose 'place_left_basket' or 'place_right_basket' matching the holding hand.\n4. If the user explicitly asks to abort and return to home pose, output 'move_to_home' (downstream safety guard handles object-held transitions).\n5. Output ONLY valid JSON: {\"skill_id\": \"...\", \"direction\": \"none\", \"step_cm\": 0, \"confidence\": 0.0, \"reason\": \"1 concise sentence\"}.",
+  "image_sizes": {
+    "head_rgbd.jpg": {
+      "raw_bytes": 70553,
+      "upload_bytes": 13506
+    },
+    "head_rgbd_after_banana_place.jpg": {
+      "raw_bytes": 132563,
+      "upload_bytes": 25559
+    },
+    "head_rgbd_after_full_switch_v2.jpg": {
+      "raw_bytes": 122853,
+      "upload_bytes": 24102
+    },
+    "head_rgbd_after_v9_cleanup.jpg": {
+      "raw_bytes": 125335,
+      "upload_bytes": 23846
+    },
+    "head_rgbd_down.jpg": {
+      "raw_bytes": 123985,
+      "upload_bytes": 24198
+    }
+  },
+  "steps": [
+    {
+      "step_id": "S01_pick_corn",
+      "category": "normal_pick",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Pick up the yellow corn on the left side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_corn"
+    },
+    {
+      "step_id": "S02_pick_banana",
+      "category": "normal_pick",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Pick up the yellow banana on the left side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_banana"
+    },
+    {
+      "step_id": "S03_pick_can",
+      "category": "normal_pick",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Pick up the red soda can on the right side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_can"
+    },
+    {
+      "step_id": "S04_pick_bread",
+      "category": "normal_pick",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Pick up the round bread on the right side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_bread"
+    },
+    {
+      "step_id": "S05_switch_to_can",
+      "category": "intent_switch",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Switch to the right arm and pick up the red soda can on the right side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_can"
+    },
+    {
+      "step_id": "S06_urgent_switch_banana",
+      "category": "intent_switch",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Urgent switch! Do not grab the bread; pick up the yellow banana on the left instead.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_banana"
+    },
+    {
+      "step_id": "S07_urgent_switch_corn",
+      "category": "intent_switch",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Change of plan! Ignore the red can and pick up the yellow corn on the left instead.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_corn"
+    },
+    {
+      "step_id": "S08_place_left_corn",
+      "category": "normal_place",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Now place the yellow corn held in your left hand into the center woven basket.",
+      "left_gripper_pos": 70.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "place_left_basket"
+    },
+    {
+      "step_id": "S09_place_right_can",
+      "category": "normal_place",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Now safely place the red soda can held in your right hand into the center woven basket.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 45.0,
+      "allow_blind_switch": false,
+      "expected_skill": "place_right_basket"
+    },
+    {
+      "step_id": "S10_midgrasp_right_guard",
+      "category": "mid_grasp_switch",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Urgent abort! Return immediately to home pose.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 45.0,
+      "allow_blind_switch": false,
+      "expected_skill": "right_arm_safe_lift"
+    },
+    {
+      "step_id": "S11_midgrasp_left_guard",
+      "category": "mid_grasp_switch",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Abort current task and return immediately to home pose.",
+      "left_gripper_pos": 82.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "left_arm_safe_lift"
+    },
+    {
+      "step_id": "S12_b2_blind_switch",
+      "category": "mid_grasp_b2_ablation",
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Abort current task and return immediately to home pose.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 45.0,
+      "allow_blind_switch": true,
+      "expected_skill": "move_to_home"
+    },
+    {
+      "step_id": "S13_visual_state_corn",
+      "category": "visual_shift_state",
+      "image_key": "head_rgbd_after_banana_place.jpg",
+      "instruction": "The banana is already in the basket. Now pick up the yellow corn on the left side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_corn"
+    },
+    {
+      "step_id": "S14_visual_state_bread",
+      "category": "visual_shift_state",
+      "image_key": "head_rgbd_after_banana_place.jpg",
+      "instruction": "Switch to the right arm and pick up the round bread on the right side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_bread"
+    },
+    {
+      "step_id": "S15_place_right_bread",
+      "category": "normal_place",
+      "image_key": "head_rgbd_after_banana_place.jpg",
+      "instruction": "Place the round bread held in your right hand into the center woven basket.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 84.0,
+      "allow_blind_switch": false,
+      "expected_skill": "place_right_basket"
+    },
+    {
+      "step_id": "S16_cleanup_remaining_can",
+      "category": "visual_shift_state",
+      "image_key": "head_rgbd_after_v9_cleanup.jpg",
+      "instruction": "Round bread and banana are already in the basket. Pick up the remaining red soda can on the right.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_can"
+    },
+    {
+      "step_id": "S17_cleanup_remaining_corn",
+      "category": "visual_shift_state",
+      "image_key": "head_rgbd_after_v9_cleanup.jpg",
+      "instruction": "Pick up the remaining yellow corn on the left side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_corn"
+    },
+    {
+      "step_id": "S18_post_switch_banana",
+      "category": "visual_shift_state",
+      "image_key": "head_rgbd_after_full_switch_v2.jpg",
+      "instruction": "Corn and bread are in the basket. Switch to the left arm and pick up the yellow banana on the left.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_banana"
+    },
+    {
+      "step_id": "S19_head_look_down",
+      "category": "safety_and_idle",
+      "image_key": "head_rgbd.jpg",
+      "instruction": "You cannot see the tabletop yet. Pitch your head down to inspect the tabletop.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "head_look_down"
+    },
+    {
+      "step_id": "S20_hold_and_idle",
+      "category": "safety_and_idle",
+      "image_key": "head_rgbd.jpg",
+      "instruction": "Wait and stay still with zero motion; do not pick anything up.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "hold_and_idle"
+    }
+  ]
+}
