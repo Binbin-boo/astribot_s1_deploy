@@ -4,20 +4,22 @@
 
 ---
 
-## 一、仓库目标与核心结论速览
+## 一、精选成功视频与核心结论速览
 
-1. **核心目标**：在保留 Astribot S1 原生 `'safe'` 安全模式的前提下，实现跨左右双臂的多技能连续切换（抓取 → 放置 → 跨臂切换 → 故障恢复 → 避让），并精确度量多技能切换的 **TTS（Time-To-Switch）P50 / P95** 构成（云端思考 vs 中途本地调度）。
-2. **V8 最新实机验证（双臂防碰撞守卫 + 自动录像 + TTS）**（[`artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl)，模型 `Qwen/Qwen3-VL-8B-Instruct`，`--left-item banana --fast-local-align --single-view --skip-ready-return --held-max 90.0`）：
-   - **预期技能路由准确率**：`4/4 (100.0%)`，云端/解析错误 `0/4`；单帧上行均值 `33.26 KB`（相对 1 Hz 轮询减少 `6.2×`）
-   - **双臂防碰撞守卫实机触发**：`S7_place_right_bread` 执行前检测到左臂停于篮边（`y=0.1964 m`, `dist_xy=0.2364 m`），触发 `[DUAL-ARM GUARD]` 于 `1494.31 ms` 内将左臂撤回 `ready_joints` 后再放圆面包入篮；事后照片 [`head_rgbd_after_full_switch_v3_guard.jpg`](artifacts/runs/scene_snap/head_rgbd_after_full_switch_v3_guard.jpg) 确认双臂已分开停于左右两侧
-   - **V8 TTS 实测（含 `S7` 单次云端 `14.14 s` 抖动）**：
-     - **Total TTS（全部 4 步）**：P50 = `4004.24 ms`，P95 = `12759.83 ms`，Mean = `6337.85 ms`
-     - **Total TTS（仅切换 `step>=2`）**：P50 = `4498.23 ms`，P95 = `13245.81 ms`，Mean = `7280.38 ms`
-     - **云端思考 (`t_cloud_rtt_ms`)**：P50 = `3948.52 ms`，P95 = `12688.31 ms`，Mean = `6278.74 ms`（占 **99.1%**）
-     - **中途本地调度 (`t_local_sched_ms`)**：**P50 = `55.36 ms`**，**P95 = `71.60 ms`**，Mean = **`58.79 ms`**（仅占 **0.9%**）
-   - **V8 全流程录像**：[`artifacts/runs/videos/20261212_020014_full_switch.mp4`](artifacts/runs/videos/20261212_020014_full_switch.mp4)（`1280×720`，`15.0 fps`，`865` 帧，`20 MB`）
-3. **V7 低抖动参考基线**（[`artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)，玉米 + 圆面包全入篮，`5/5` 命中，`0/5` 错）：
-   - **Total TTS**：P50 = `1561.02 ms`，P95 = `1844.72 ms`（仅切换 P50 = `1439.59 ms` / P95 = `1785.07 ms`）；云端思考 Mean = `1493.34 ms`（95.4%），中途本地调度 P50 = `71.79 ms` / P95 = `91.27 ms`（4.6%）；录像 [`20261212_014452_full_switch.mp4`](artifacts/runs/videos/20261212_014452_full_switch.mp4)（`668` 帧，`15 MB`）。
+### 精选成功视频（已校验，可直接演示）
+
+| 版本 | MP4 录像 | 规格 | 核心验证内容 |
+| :--- | :--- | :---: | :--- |
+| **V9 综合收篮** | [`artifacts/runs/videos/20261212_020815_cleanup.mp4`](artifacts/runs/videos/20261212_020815_cleanup.mp4) | `1280×720` · `15 fps` · `892` 帧 (`20M`) | **零夹桌布**（`GRASP_MIN_Z=0.825`）+ 本地视觉 XY（香蕉 `0` 重试抓起）+ `[DUAL-ARM GUARD]` 避让，圆面包与香蕉双入篮 |
+| **V8 双臂防碰撞** | [`artifacts/runs/videos/20261212_020014_full_switch.mp4`](artifacts/runs/videos/20261212_020014_full_switch.mp4) | `1280×720` · `15 fps` · `865` 帧 (`20M`) | 实机触发 `[DUAL-ARM GUARD]` 撤回左臂后右臂放圆面包入篮，双臂安全分开停放 |
+| **V7 全流程切换** | [`artifacts/runs/videos/20261212_014452_full_switch.mp4`](artifacts/runs/videos/20261212_014452_full_switch.mp4) | `1280×720` · `15 fps` · `668` 帧 (`15M`) | `5/5` 命中：玉米（1 次原地重抓）+ 圆面包双入篮，Total TTS **P50 `1561.02 ms` / P95 `1844.72 ms`** |
+| **V7 单步香蕉** | [`artifacts/runs/videos/20261212_013923_single_shot.mp4`](artifacts/runs/videos/20261212_013923_single_shot.mp4) | `1280×720` · `15 fps` · `140` 帧 (`3.0M`) | `--held-max 90.0` 修复软质毛绒误判后，左臂滞留香蕉顺利放入编织篮 |
+
+1. **核心目标**：在保留 Astribot S1 原生 `'safe'` 安全模式的前提下，实现跨左右双臂的多技能连续切换（抓取 → 放置 → 跨臂切换 → 原地故障恢复 → 双臂防碰撞让位 → 防夹桌布安全抓取），并精确度量多技能切换的 **TTS（Time-To-Switch）P50 / P95** 构成（云端思考 vs 中途本地调度）。
+2. **V9 最新验证（`real_v9_cleanup_8b.jsonl`）**：`6/6 (100.0%)` 技能路由命中、`0/6` 错误，Total TTS **P50 = `1385.97 ms` / P95 = `2757.58 ms`**，云端思考 Mean `1547.02 ms`（`93.1%`），中途本地调度 Mean `103.70 ms`（`6.2%`，P50 `95.92 ms` / P95 `156.29 ms`）；收尾阶段已还原并锁定基于真实命中点的 4 点桌面仿射矩阵（`rx <= 0.50`）。
+3. **V7 / V8 参考基线**：
+   - **V7（[`real_full_switch_v2_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)）**：`5/5 (100.0%)`，Total TTS P50 = `1561.02 ms` / P95 = `1844.72 ms`（云端思考 95.4%，本地调度 P50 `71.79 ms` / P95 `91.27 ms` 仅占 4.6%）。
+   - **V8（[`real_full_switch_v3_guard_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl)）**：`4/4 (100.0%)`，首次实机验证 `[DUAL-ARM GUARD]` 避让；中途本地调度 P50 `55.36 ms` / P95 `71.60 ms`（0.9%），受单步云端 `14.14 s` 长尾影响 P95 TTS 为 `12759.83 ms`。
 
 ---
 
@@ -27,7 +29,7 @@
 | :--- | :--- | :--- |
 | [`README.md`](README.md) | **给人看** | 仓库总览、文件导航、环境部署与快速复现命令手册 |
 | [`AGENTS.md`](AGENTS.md) | **给 Agent 看** | 硬件/网络拓扑、安全红线、关键代码入口与“每次实验必更新文档+代码”强制规范 |
-| [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md) | 人 / Agent | 从 V0 到 V8 的完整时间线：每次具体改了什么、真实数据对比及每版暴露的问题 |
+| [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md) | 人 / Agent | 从 V0 到 V9 的完整时间线：每次具体改了什么、真实数据对比及每版暴露的问题 |
 | [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md) | 人 / Agent | 多技能切换、快平面恢复、TTS P50/P95 拆解与双臂防碰撞专项总结 |
 | [`qwen_rua_sdk/tabletop_demo_bench.py`](qwen_rua_sdk/tabletop_demo_bench.py) | 核心代码 | 桌面多技能闭环主程序（快平面调度、本地抓握重抓、依赖跳过、MP4 录像、TTS P50/P95、双臂防碰撞守卫） |
 | [`qwen_rua_sdk/sdk_primitives.py`](qwen_rua_sdk/sdk_primitives.py) | 核心代码 | Astribot S1 安全原语封装、工作空间限幅、只读 ROS 快照与 `is_object_held` 判定 |

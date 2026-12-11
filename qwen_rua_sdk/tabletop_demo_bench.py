@@ -33,7 +33,23 @@ RIGHT_WRIST_CAM_TOPIC = "/astribot_camera/right_wrist_rgbd/color_compress/compre
 # High-clearance tabletop transit parameters (robot chassis frame, meters)
 CLEARANCE_Z = 1.12
 PRE_GRASP_ALIGN_Z = 0.98
-PLACE_DROP_Z = 1.00
+PLACE_DROP_Z = 1.01
+GRASP_MIN_Z = 0.825
+SAFE_GRASP_Z_BY_SKILL: Dict[str, float] = {
+    "pick_right_can": 0.865,
+    "pick_left_corn": 0.835,
+    "pick_left_banana": 0.835,
+    "pick_right_bread": 0.825,
+}
+# Calibrated 4-point real-hit pixel (u, v, 1) -> robot tabletop (x, y) affine matrix at head=[0.0, 0.70] (1280x720)
+HEAD_UV_TO_ROBOT_XY = np.array(
+    [
+        [4.40000e-05, -8.61000e-04],
+        [-5.96000e-04, -7.50000e-05],
+        [5.42184e-01, 5.13874e-01],
+    ],
+    dtype=np.float64,
+)
 DUAL_ARM_MIN_XY_DIST = 0.24
 CENTER_ZONE_Y_MARGIN = 0.20
 SIDE_CLEAR_Y = 0.24
@@ -248,6 +264,85 @@ FULL_SWITCH_DEMO_SUITE: List[Dict[str, Any]] = [
     },
 ]
 
+FULL_CLEANUP_SUITE: List[Dict[str, Any]] = [
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C1_pick_right_can",
+        "instruction": "Pick up the red soda can on the right side of the table.",
+        "expected_skill": "pick_right_can",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "item_group": "can",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C2_place_right_can",
+        "instruction": "Now safely place the red soda can held in your right hand into the center woven basket.",
+        "expected_skill": "place_right_basket",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "depends_on_pick": "C1_pick_right_can",
+        "item_group": "can",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C3_pick_left_corn",
+        "instruction": "Switch to the left arm and pick up the yellow corn on the left side of the table.",
+        "expected_skill": "pick_left_corn",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "item_group": "corn",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C4_place_left_corn",
+        "instruction": "Place the yellow corn held in your left hand into the center woven basket.",
+        "expected_skill": "place_left_basket",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "depends_on_pick": "C3_pick_left_corn",
+        "item_group": "corn",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C5_pick_right_bread",
+        "instruction": "Switch to the right arm and pick up the round bread on the right side of the table.",
+        "expected_skill": "pick_right_bread",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "item_group": "bread",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C6_place_right_bread",
+        "instruction": "Place the round bread held in your right hand into the center woven basket.",
+        "expected_skill": "place_right_basket",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "depends_on_pick": "C5_pick_right_bread",
+        "item_group": "bread",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C7_pick_left_banana",
+        "instruction": "Switch to the left arm and pick up the yellow banana on the left side of the table.",
+        "expected_skill": "pick_left_banana",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "item_group": "banana",
+    },
+    {
+        "task_id": "CLEANUP_all_demo",
+        "step_id": "C8_place_left_banana",
+        "instruction": "Place the yellow banana held in your left hand into the center woven basket.",
+        "expected_skill": "place_left_basket",
+        "sim_grippers": None,
+        "allow_blind_switch": False,
+        "depends_on_pick": "C7_pick_left_banana",
+        "item_group": "banana",
+    },
+]
+
 
 def _clamp(val: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, float(val)))
@@ -266,6 +361,91 @@ def clamp_tabletop_pose(pose: List[float]) -> List[float]:
         float(pose[5]),
         float(pose[6]),
     ]
+
+
+def detect_tabletop_item_xy(bgr_img: Optional[np.ndarray], skill_id: str) -> Optional[Dict[str, Any]]:
+    """Detect tabletop target outside the center basket via HSV + distanceTransform."""
+    if bgr_img is None or bgr_img.size == 0:
+        return None
+    if bgr_img.shape[:2] != (720, 1280):
+        bgr = cv2.resize(bgr_img, (1280, 720))
+    else:
+        bgr = bgr_img
+
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    basket_excl = np.ones((720, 1280), dtype=np.uint8) * 255
+    cv2.ellipse(basket_excl, (570, 290), (175, 165), 0, 0, 360, 0, -1)
+
+    def _find_blobs(
+        mask: np.ndarray, u_lo: int, u_hi: int, v_lo: int, v_hi: int, v_offset: float = 0.0
+    ) -> List[Dict[str, Any]]:
+        roi = np.zeros_like(mask)
+        roi[v_lo:v_hi, u_lo:u_hi] = 255
+        m = cv2.bitwise_and(mask, roi)
+        m = cv2.bitwise_and(m, basket_excl)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+        n, labels, stats, _ = cv2.connectedComponentsWithStats(m)
+        blobs: List[Dict[str, Any]] = []
+        for i in range(1, n):
+            area = int(stats[i, cv2.CC_STAT_AREA])
+            if area < 1500:
+                continue
+            comp = (labels == i).astype(np.uint8)
+            dist = cv2.distanceTransform(comp, cv2.DIST_L2, 5)
+            _, max_val, _, max_loc = cv2.minMaxLoc(dist)
+            u, v = float(max_loc[0]), float(max_loc[1]) + v_offset
+            xy = np.array([u, v, 1.0], dtype=np.float64) @ HEAD_UV_TO_ROBOT_XY
+            blobs.append({
+                "area": area,
+                "radius_px": round(float(max_val), 1),
+                "u": round(u, 1),
+                "v": round(v, 1),
+                "rx": float(xy[0]),
+                "ry": float(xy[1]),
+            })
+        return blobs
+
+    m_red = cv2.bitwise_or(
+        cv2.inRange(hsv, (0, 120, 50), (10, 255, 255)),
+        cv2.inRange(hsv, (165, 120, 50), (180, 255, 255)),
+    )
+    if skill_id == "pick_right_can":
+        blobs = _find_blobs(m_red, 680, 1120, 80, 560, v_offset=15.0)
+        if not blobs:
+            return None
+        chosen = max(blobs, key=lambda b: b["area"])
+        is_left = False
+    elif skill_id == "pick_right_bread":
+        m_brd = cv2.bitwise_and(
+            cv2.inRange(hsv, (8, 90, 75), (20, 235, 230)),
+            cv2.bitwise_not(m_red),
+        )
+        blobs = _find_blobs(m_brd, 680, 1120, 160, 620)
+        if not blobs:
+            return None
+        chosen = max(blobs, key=lambda b: b["area"])
+        is_left = False
+    elif skill_id in ("pick_left_corn", "pick_left_banana"):
+        m_yel = cv2.inRange(hsv, (18, 105, 95), (38, 255, 255))
+        blobs = _find_blobs(m_yel, 100, 480, 80, 640)
+        if not blobs:
+            return None
+        blobs.sort(key=lambda b: b["v"])  # ascending v: back -> front
+        chosen = blobs[0] if (skill_id == "pick_left_corn" or len(blobs) == 1) else blobs[-1]
+        is_left = True
+    else:
+        return None
+
+    rx = _clamp(chosen["rx"], 0.24, 0.50)
+    ry = _clamp(chosen["ry"], 0.14, 0.36) if is_left else _clamp(chosen["ry"], -0.36, -0.14)
+    return {
+        "x": round(rx, 4),
+        "y": round(ry, 4),
+        "u": chosen["u"],
+        "v": chosen["v"],
+        "area": chosen["area"],
+        "radius_px": chosen["radius_px"],
+    }
 
 
 def clamp_delta_xyz(delta: Any) -> List[float]:
@@ -692,6 +872,7 @@ class TabletopExecutor:
         held_min: float = 10.0,
         held_max: float = 78.0,
         return_to_ready: bool = True,
+        visual_target_xy: Optional[List[float]] = None,
     ) -> Dict[str, Any]:
         dxyz = clamp_delta_xyz(delta_xyz or [0.0, 0.0, 0.0])
         t0 = time.perf_counter()
@@ -782,15 +963,23 @@ class TabletopExecutor:
                 base_cart = [float(v) for v in wp[cart_key]]
             else:
                 base_cart = [float(v) for v in wp["grasp"]]
+            min_safe_z = SAFE_GRASP_Z_BY_SKILL.get(skill_id, GRASP_MIN_Z)
+            tx = float(visual_target_xy[0]) if visual_target_xy else base_cart[0]
+            ty = float(visual_target_xy[1]) if visual_target_xy else base_cart[1]
+            tz = max(base_cart[2], min_safe_z)
             target_pose = clamp_tabletop_pose([
-                base_cart[0] + dxyz[0],
-                base_cart[1] + dxyz[1],
-                base_cart[2] + dxyz[2],
+                tx + dxyz[0],
+                ty + dxyz[1],
+                max(tz + dxyz[2], min_safe_z),
                 base_cart[3],
                 base_cart[4],
                 base_cart[5],
                 base_cart[6],
             ])
+            if visual_target_xy:
+                print(
+                    f"  [LOCAL-VISION-XY] {skill_id} -> xy=({target_pose[0]:.4f}, {target_pose[1]:.4f}, z={target_pose[2]:.3f})"
+                )
             clearance_pose = clamp_tabletop_pose([
                 target_pose[0],
                 target_pose[1],
@@ -800,7 +989,6 @@ class TabletopExecutor:
                 target_pose[5],
                 target_pose[6],
             ])
-            use_exact_joints = (dxyz == [0.0, 0.0, 0.0]) and ("joints" in wp) and (arm_key in wp["joints"])
 
             def _run_pick_align_loop(cur_target: List[float], iters: int) -> Tuple[List[float], List[Dict[str, Any]], bool]:
                 trace: List[Dict[str, Any]] = []
@@ -876,10 +1064,7 @@ class TabletopExecutor:
                 target_pose[6],
             ])
 
-            if use_exact_joints and not align_shifted:
-                c.move_joints_position([arm], [wp["joints"][arm_key]], duration=1.6, use_wbc=False, add_default_torso=False)
-            else:
-                c.move_cartesian_pose([arm], [target_pose], duration=1.6, use_wbc=False, add_default_torso=False)
+            c.move_cartesian_pose([arm], [target_pose], duration=1.6, use_wbc=False, add_default_torso=False)
             c.set_effector_max_force([eff], [35.0])
             c.close_effector([eff], duration=0.9)
             gripper_before_lift = float(c.get_current_joints_position([eff])[0][0])
@@ -908,7 +1093,7 @@ class TabletopExecutor:
                 micro_lift = clamp_tabletop_pose([
                     target_pose[0],
                     target_pose[1],
-                    target_pose[2] + 0.07,
+                    target_pose[2] + 0.08,
                     target_pose[3],
                     target_pose[4],
                     target_pose[5],
@@ -921,13 +1106,14 @@ class TabletopExecutor:
                     safe_target = clamp_tabletop_pose([
                         target_pose[0],
                         target_pose[1],
-                        max(0.81, target_pose[2]),
+                        max(min_safe_z, target_pose[2]),
                         target_pose[3],
                         target_pose[4],
                         target_pose[5],
                         target_pose[6],
                     ])
                     target_pose, retry_align_trace, _ = _run_pick_align_loop(safe_target, max(1, max_pick_align_iters))
+                    target_pose[2] = max(target_pose[2], min_safe_z)
                     trace_item: Dict[str, Any] = {
                         "attempt": attempt,
                         "prev_gripper_pos": round(gripper_after, 3),
@@ -955,13 +1141,28 @@ class TabletopExecutor:
                     target_pose = clamp_tabletop_pose([
                         target_pose[0] + corr[0],
                         target_pose[1] + corr[1],
-                        max(0.81, target_pose[2] + corr[2]),
+                        max(min_safe_z, target_pose[2] + corr[2]),
                         target_pose[3],
                         target_pose[4],
                         target_pose[5],
                         target_pose[6],
                     ])
                 else:
+                    if attempt == 1:
+                        dx_r, dy_r = -0.020, 0.0
+                    elif attempt == 2:
+                        dx_r, dy_r = 0.010, (-0.020 if is_left else 0.020)
+                    else:
+                        dx_r, dy_r = 0.0, 0.0
+                    target_pose = clamp_tabletop_pose([
+                        target_pose[0] + dx_r,
+                        target_pose[1] + dy_r,
+                        max(target_pose[2], min_safe_z),
+                        target_pose[3],
+                        target_pose[4],
+                        target_pose[5],
+                        target_pose[6],
+                    ])
                     trace_item = {
                         "attempt": attempt,
                         "prev_gripper_pos": round(gripper_after, 3),
@@ -1011,6 +1212,7 @@ class TabletopExecutor:
                 "gripper_before_lift": round(gripper_before_lift, 3),
                 "gripper_pos_after": round(gripper_after, 3),
                 "grasp_held_ok": held_ok,
+                "visual_target_xy": visual_target_xy,
                 "dual_arm_guard": guard_info,
                 "pick_align_trace": pick_align_trace,
                 "retry_trace": retry_trace,
@@ -1356,6 +1558,7 @@ def run_step(
     max_grasp_retries: int = 2,
     multi_view: bool = True,
     return_to_ready: bool = True,
+    use_visual_xy: bool = True,
 ) -> Tuple[Dict[str, Any], Optional[np.ndarray]]:
     import rospy
     from astribot_msgs.msg import RobotJointState
@@ -1450,6 +1653,13 @@ def run_step(
                 file=sys.stderr,
             )
 
+    visual_target: Optional[Dict[str, Any]] = None
+    visual_target_xy: Optional[List[float]] = None
+    if use_visual_xy and not executor.dry_run and dispatch_skill.startswith("pick_") and cam_topic == HEAD_CAM_TOPIC:
+        visual_target = detect_tabletop_item_xy(bgr, dispatch_skill)
+        if visual_target is not None:
+            visual_target_xy = [float(visual_target["x"]), float(visual_target["y"])]
+
     t_decision_ms = (time.perf_counter() - t_pipe_start) * 1000.0
     dispatch_res = executor.execute(
         dispatch_skill,
@@ -1463,6 +1673,7 @@ def run_step(
         held_min=held_min,
         held_max=held_max,
         return_to_ready=return_to_ready,
+        visual_target_xy=visual_target_xy,
     )
     t_total_pipeline_ms = (time.perf_counter() - t_pipe_start) * 1000.0
 
@@ -1496,6 +1707,7 @@ def run_step(
         "parsed_ok": parsed_ok,
         "error": error,
         "uplink_kb": round(uplink_kb, 2),
+        "visual_target": visual_target,
         "pick_align_trace": dispatch_res.get("pick_align_trace", []),
         "align_trace": dispatch_res.get("align_trace", []),
         "retry_trace": dispatch_res.get("retry_trace", []),
@@ -1615,6 +1827,7 @@ def main() -> int:
     parser.add_argument("--run-closed-loop", action="store_true", help="Run the 5-step real-robot closed-loop multi-skill switching demo")
     parser.add_argument("--run-corn-recovery", action="store_true", help="Run 2-step corn pick (with auto-retry) + basket place recovery demo")
     parser.add_argument("--run-full-switch-demo", action="store_true", help="Run 7-step end-to-end multi-skill switching demo with failure detection")
+    parser.add_argument("--run-cleanup-demo", action="store_true", help="Run 8-step full tabletop cleanup demo across all 4 items with visual XY & anti-tablecloth Z")
     parser.add_argument("--instruction", type=str, default="Pick up the red soda can on the right side of the table.")
     parser.add_argument("--cam-topic", type=str, default=DEFAULT_CAM_TOPIC)
     parser.add_argument("--vlm-width", type=int, default=640, help="Resize width for cloud VLM JPEG upload (0 disables resize)")
@@ -1663,6 +1876,19 @@ def main() -> int:
         default="corn",
         help="Left-side tabletop item for --run-full-switch-demo (default: corn)",
     )
+    parser.add_argument(
+        "--visual-xy",
+        dest="visual_xy",
+        action="store_true",
+        default=True,
+        help="Use fast local OpenCV head-camera XY localization for pick_* skills (default: True)",
+    )
+    parser.add_argument(
+        "--no-visual-xy",
+        dest="visual_xy",
+        action="store_false",
+        help="Disable local OpenCV XY localization for pick_* skills",
+    )
     parser.add_argument("--out", type=Path, default=default_out)
     args = parser.parse_args()
 
@@ -1686,7 +1912,10 @@ def main() -> int:
         if isinstance(loaded, dict):
             waypoints = {**DEFAULT_WAYPOINTS, **loaded}
 
-    if args.run_full_switch_demo:
+    if args.run_cleanup_demo:
+        run_tag = "cleanup"
+        steps = [dict(s) for s in FULL_CLEANUP_SUITE]
+    elif args.run_full_switch_demo:
         run_tag = "full_switch"
         steps = [dict(s) for s in FULL_SWITCH_DEMO_SUITE]
         if args.left_item == "corn":
@@ -1766,7 +1995,7 @@ def main() -> int:
     prev_gray: Optional[np.ndarray] = None
     prev_step_end_perf: Optional[float] = None
     try:
-        if (args.run_closed_loop or args.run_corn_recovery or args.run_full_switch_demo) and not executor.dry_run:
+        if (args.run_closed_loop or args.run_corn_recovery or args.run_full_switch_demo or args.run_cleanup_demo) and not executor.dry_run:
             if recorder is not None:
                 recorder.set_label("PRE-STEP | head_look_down")
             print("[PRE-STEP] Pitching head down to [0.0, 0.70] rad for tabletop view...")
@@ -1786,6 +2015,23 @@ def main() -> int:
                 )
                 continue
 
+            if args.run_cleanup_demo and (not executor.dry_run) and str(spec.get("expected_skill", "")).startswith("pick_"):
+                import rospy
+                from sensor_msgs.msg import CompressedImage
+
+                try:
+                    chk_msg = rospy.wait_for_message(HEAD_CAM_TOPIC, CompressedImage, timeout=3.0)
+                    chk_bgr = cv2.imdecode(np.frombuffer(bytes(chk_msg.data), dtype=np.uint8), cv2.IMREAD_COLOR)
+                    if detect_tabletop_item_xy(chk_bgr, spec["expected_skill"]) is None:
+                        print(
+                            f"[SCENE-CHECK] '{spec['expected_skill']}' not found outside basket "
+                            f"(already cleared); skipping '{spec['step_id']}' & its place."
+                        )
+                        pick_ok_by_step[spec["step_id"]] = False
+                        continue
+                except Exception as exc:
+                    print(f"[WARN] Pre-pick scene check skipped ({exc})", file=sys.stderr)
+
             if recorder is not None:
                 recorder.set_label(f"{spec['step_id']} | {spec['instruction'][:36]}")
             step_start_perf = time.perf_counter()
@@ -1802,7 +2048,9 @@ def main() -> int:
                 held_min=args.held_min,
                 held_max=args.held_max,
                 vlm_width=args.vlm_width,
-                strict_closed_loop_safety=(args.run_closed_loop or args.run_corn_recovery or args.run_full_switch_demo),
+                strict_closed_loop_safety=(
+                    args.run_closed_loop or args.run_corn_recovery or args.run_full_switch_demo or args.run_cleanup_demo
+                ),
                 visual_align_fn=align_fn,
                 max_align_iters=args.max_align_iters,
                 pick_align_fn=pick_align_fn,
@@ -1811,6 +2059,7 @@ def main() -> int:
                 max_grasp_retries=args.max_grasp_retries,
                 multi_view=args.multi_view,
                 return_to_ready=(not args.skip_ready_return or idx == len(steps)),
+                use_visual_xy=args.visual_xy,
             )
             step_end_perf = time.perf_counter()
             if recorder is not None:
@@ -1876,6 +2125,19 @@ def main() -> int:
         if not executor.dry_run:
             import rospy
             from sensor_msgs.msg import CompressedImage
+
+            try:
+                c = executor._client
+                ready_joints = waypoints.get("tabletop_ready", {}).get("joints", {})
+                for arm_key, arm_name in (("arm_left", c.arm_left_name), ("arm_right", c.arm_right_name)):
+                    cur_arm = c.get_current_cartesian_pose(names=[arm_name])[0][:7]
+                    if abs(float(cur_arm[1])) < CENTER_ZONE_Y_MARGIN and arm_key in ready_joints:
+                        print(f"[POST-CLEANUP] Returning {arm_name} (y={cur_arm[1]:.3f}) cleanly to tabletop_ready...")
+                        c.move_joints_position(
+                            [arm_name], [ready_joints[arm_key]], duration=1.5, use_wbc=False, add_default_torso=False
+                        )
+            except Exception as exc:
+                print(f"[WARN] Post-run arm park check skipped: {exc}", file=sys.stderr)
 
             try:
                 snap_msg = rospy.wait_for_message(HEAD_CAM_TOPIC, CompressedImage, timeout=5.0)

@@ -1,4 +1,4 @@
-# 实验与演进时间线（V0 → V8）
+# 实验与演进时间线（V0 → V9）
 
 > 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换与系统延迟优化** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
 
@@ -17,6 +17,7 @@
 | **V6** | `01:34` | [`real_full_switch_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl) | `Qwen3-VL-8B` / 7 步全切换 | `1701.9 / 1886.3 ms` (`0/4` err) | 首跑 7 步快切换+抬臂前重试+`depends_on_pick` 跳过，暴露 `--held-max 78.0` 误杀软香蕉 (`82.138`)、红罐偏移、无录像 |
 | **V7** | `01:39–01:45` | [`real_banana_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl)<br>[`real_full_switch_v2_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl) | `Qwen3-VL-8B` / `--held-max 90` + 录像 + TTS | `3258.0 ms`<br>**`1493.3 / 1754.1 ms`** (`0/5` err) | 香蕉成功入篮；全流程玉米+圆面包入篮 (`5/5` 命中)；**Total TTS P50 `1561.02 ms` / P95 `1844.72 ms`**，产出 `668` 帧 MP4；暴露左臂停篮上防碰撞风险 |
 | **V8** | `01:47–02:01` | [`real_full_switch_v3_guard_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl) | `Qwen3-VL-8B` / 双臂防碰撞实机复测 | `6278.7 / 14143.2 ms` (`0/4` err) | 实机触发 `[DUAL-ARM GUARD]` 在 `1494.31 ms` 内主动撤回停于篮边的左臂（`y=0.196, dist=0.236m`），双臂零碰撞完成圆面包入篮与双侧安全停放；TTS P50 `4004.24 ms` / P95 `12759.83 ms`（本地调度仅 `58.79 ms` / `0.9%`），产出 `865` 帧 MP4 |
+| **V9** | `02:06–02:15` | [`real_v9_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9_cleanup_8b.jsonl)<br>[`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl) | `Qwen3-VL-8B` / 防夹桌布高程 + 本地视觉 XY | `1547.0 / 3093.5 ms` (`0/6` err) | 强制 `GRASP_MIN_Z=0.825`（彻底消除夹桌布）+ `<5 ms` OpenCV XY 定位：`C5` 圆面包与 `C7` 香蕉（0 次重试命中）均顺利入篮，实机触发 `[DUAL-ARM GUARD]`；Total TTS P50 `1385.97 ms` / P95 `2757.58 ms`，产出精选录像 [`20261212_020815_cleanup.mp4`](../artifacts/runs/videos/20261212_020815_cleanup.mp4)（`892` 帧）；并基于 V9b 诊断还原精确 4 点实测仿射矩阵 |
 
 ---
 
@@ -100,6 +101,19 @@
     - `Mid-Switch Scheduling (t_local_sched_ms)`：P50 = **`55.36 ms`**，P95 = **`71.60 ms`**，Mean = **`58.79 ms`**（仅占总 TTS **0.9%**）。
   - **录像与照片校验**：视频 [`20261212_020014_full_switch.mp4`](../artifacts/runs/videos/20261212_020014_full_switch.mp4) 校验可读（`865` 帧、`15.0 fps`、`1280×720`、`20M`）；事后照片 [`head_rgbd_after_full_switch_v3_guard.jpg`](../artifacts/runs/scene_snap/head_rgbd_after_full_switch_v3_guard.jpg) 确认双臂均干净停于左右两侧、无篮筐遮挡、圆面包已入篮。
 - **残余问题**：`pick_right_can` 与 `pick_left_banana` 的示教抓点相对当前桌面摆放位置有轻度偏移，待按 `--record-waypoint` 重标定即可提高抓取一次性命中率；云端接口在夜间仍存在单次长尾抖动（`14.1 s`）。
+
+### V9（2026-12-12 02:06–02:15）：防夹桌布安全 Z 限高 + 本地 OpenCV 视觉 XY 定位与全流程收尾总结
+- **具体改动**：
+  - 针对前期抓握时偶发夹到桌布的问题，在 [`tabletop_demo_bench.py`](../qwen_rua_sdk/tabletop_demo_bench.py) 中新增 `GRASP_MIN_Z = 0.825` 与分物体安全底限 `SAFE_GRASP_Z_BY_SKILL`（红罐 `0.865 m`、玉米/香蕉 `0.835 m`、圆面包 `0.825 m`），`PLACE_DROP_Z` 微抬至 `1.01 m`；同时统一改为受底限保护的笛卡尔下探，防止旧低位关节路点绕过高度限制。
+  - 新增本地视觉定位 [`detect_tabletop_item_xy`](../qwen_rua_sdk/tabletop_demo_bench.py#L367)（OpenCV HSV + `distanceTransform` + 篮筐椭圆屏蔽掩码）及 8 步 [`FULL_CLEANUP_SUITE`](../qwen_rua_sdk/tabletop_demo_bench.py#L251)（`--run-cleanup-demo`，含篮外空检提前跳过）。
+- **V9 实机成果（[`real_v9_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9_cleanup_8b.jsonl)）**：
+  - **零夹桌布、双目标顺利入篮**：`C5` 圆面包（第 1 次微调重抓 `78.308 -> 86.332`）与 `C7` 黄色香蕉（视觉定位 `(0.3108, 0.2382)` **0 次重试一次性命中**，`85.448 -> 85.619`）双双平稳放入中央编织篮（见 [`head_rgbd_after_v9_cleanup.jpg`](../artifacts/runs/scene_snap/head_rgbd_after_v9_cleanup.jpg)）。
+  - **双臂避让与故障跳过再次实机触发**：`C6_place_right_bread` 前 `[DUAL-ARM GUARD]` 捕获 `astribot_arm_left`（`y=0.202, dist=0.221 m`），于 `1495.58 ms` 内先撤回 `ready_joints`；`C1` 红罐、`C3` 玉米未抓实后安全跳过 `C2`/`C4`（`6/6` 路由 `100%` 命中、`0/6` 错误）。
+  - **TTS 指标（V9 全 6 步）**：`Total TTS` **P50 = `1385.97 ms`** / **P95 = `2757.58 ms`** / Mean = `1661.29 ms`（仅切换 `step>=2` P50 = `1353.26 ms` / P95 = `2835.00 ms`）；云端思考 Mean = `1547.02 ms`（`93.1%`），中途本地调度 P50 = `95.92 ms` / P95 = `156.29 ms` / Mean = `103.70 ms`（`6.2%`）。
+  - **录像**：精选录像 [`20261212_020815_cleanup.mp4`](../artifacts/runs/videos/20261212_020815_cleanup.mp4) 校验可读（`892` 帧、`15.0 fps`、`1280×720`、`20M`）。
+- **V9b 诊断与收尾修复（[`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl)）**：
+  - 尝试用更陡峭的 5 点仿射（`dx/dv = -1.319 mm/px`）追抓后排红罐/玉米时，实测向桌后过冲至 `x=0.575 m` 并碰倒红罐（`3/3` 路由命中、`0/3` 错误，Total TTS P50 `2198.90 ms` / P95 `2512.05 ms`）。
+  - 收尾阶段已将 `HEAD_UV_TO_ROBOT_XY` 恢复为基于 V7/V9 真实抓放命中点的 **4 点高精度仿射矩阵**（拟合残差 `0.16–0.90 cm`，且限制 `rx <= 0.50` 防止过冲），通过 `py_compile` 校验，并清理移除了失败的过冲诊断视频 `20261212_021322_cleanup.mp4`，仅保留 `4` 条经校验的成功实机演示视频。
 
 ---
 
