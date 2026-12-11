@@ -51,7 +51,7 @@ source /home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/qwen_rua_sdk
   - `qwen_rua_sdk/sdk_primitives.py`：提供 `is_object_held` 与原子技能定义。
   - `qwen_rua_sdk/qwen_rua_runner.py` / `qwen_rua_sdk/arm_teach_mode.py`：早期 runner 与零力示教辅助工具。
   - `mobility_jitter/`：V10 移动底盘 Wi-Fi 抖动 4 路同步采集工具链（`orin_wifi_probe.py`、`run_mobility_phase.py`、`analyze_mobility_jitter.py`、`sdk_chassis_rotate.py`、`sdk_chassis_linear.py`）；其中底盘运动脚本必须保持 `'safe'` 模式、`--confirm-real-robot` 显式确认与 `[-0.50, +0.50] m` / 对称 `±90°` 防缠线限幅，详见 `mobility_jitter/MOBILITY_JITTER_SUMMARY.md`。
-  - `remote_agent_bench/`：V11 弱信号 `wlan0` 跨远端 Agent 横向对照与 V12 `B1 vs. Ours` 套件（`orin_agent_bench.py`、`run_remote_agent_bench.py`、`REMOTE_AGENT_BENCH_SUMMARY.md`、`orin_b1_vs_ours.py`、`run_b1_vs_ours.py`、`B1_VS_OURS_SUMMARY.md`）。
+  - `remote_agent_bench/`：V11–V14 无线基准与强弱信号对照套件（`orin_agent_bench.py`、`run_remote_agent_bench.py`、`orin_b1_vs_ours.py`、`run_b1_vs_ours.py`、`orin_wlan0_proxy.py`、`run_closed_loop_via_wlan0.py`、`REMOTE_AGENT_BENCH_SUMMARY.md`、`B1_VS_OURS_SUMMARY.md`、`STRONG_VS_WEAK_SUMMARY.md`）。
   - `test_cloud_vlm_api.py` / `audit_gate2_jsonl.py`：纯云端 RTT 基准测试与 JSONL 只读审计。
 
 ---

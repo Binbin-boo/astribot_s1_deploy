@@ -154,6 +154,24 @@
 - **发现与启示**：
   - 稀疏（10 s 间隔）短连接请求在手机热点弱信号下会触发 DNS/链路冷唤醒（`dns_ms` 从热连接 `29.3 ms` 抬升至 `396–673 ms`，握手 P50 `862–981 ms` vs. `B1` 热连接 `152 ms`）；后续生产部署若启用 HTTP keep-alive 长连接或本地 DNS 缓存，可进一步压缩这 ~`0.8 s` 稀疏冷启动开销。
 
+### V13（2026-12-12 04:36–04:55）：弱信号 `wlan0` 代理真机闭环 Task 1 诊断与 3 视角升级
+- **具体改动**：
+  - 新增 [`orin_wlan0_proxy.py`](../remote_agent_bench/orin_wlan0_proxy.py)、[`run_closed_loop_via_wlan0.py`](../remote_agent_bench/run_closed_loop_via_wlan0.py) 与 [`prepare_tabletop_pose.py`](../qwen_rua_sdk/prepare_tabletop_pose.py)，支持通过 Orin `wlan0` 代理实时转发控制机闭环 VLM 流量并 2 Hz 采集 Wi-Fi PHY + `tegrastats`。
+  - 针对 V10 底盘移动后车身后移 ~7–8 cm 及早期路点偏高导致的空抓问题，调整 [`tabletop_demo_bench.py`](../qwen_rua_sdk/tabletop_demo_bench.py)：下调 `GRASP_MIN_Z = 0.808`、`PRE_GRASP_ALIGN_Z = 0.95`、`SAFE_GRASP_Z_BY_SKILL`（红罐 `0.842`、玉米 `0.815`、香蕉 `0.818`、圆面包 `0.810`），放宽 `detect_tabletop_item_xy()` 远端 `rx` 至 `0.56 m` 并加入 `+0.040 m` Y 偏移校正，并将 `make_pick_wrist_align_fn` / `make_visual_align_fn` 改为 VLM 报告离散相对方位 enum + 本地 `obj_pos_to_delta_xy()` 确定性换算。
+- **实测成果（模型 `Qwen/Qwen3-VL-30B-A3B-Instruct`，均保持 `0` 报错与 `100%` 路由命中）**：
+  - **诊断 Run 1（单视角 `36.38 KB`，RSSI P50 `-65.0 dBm` / TX `29.3 Mbps`）**：路由 `2/2 (100%)`、TTS P50 **`3142.80 ms`**（Cloud `3056.49 ms` 占 `97.3%`、Local Sched `65.43 ms` 占 `2.1%`、握手 `806.42 ms`）；因抓手 Z 偏高且 `rx <= 0.50` 不足，玉米/红罐未夹起并安全跳过放篮。
+  - **诊断 Run 2（3 视角 `head + left_wrist + right_wrist` / `73.59 KB`，RSSI P50 `-64.0 dBm` / TX `58.5 Mbps`）**：路由 `2/2 (100%)`、`num_views = 3`、TTS P50 **`3122.31 ms`**（Cloud `2928.15 ms` 占 `93.8%`、Local Sched `169.03 ms` 占 `5.4%`）；调优 Y 补偿后（[`real_v13_task1_30b_a3b_3cam_wlan0.jsonl`](../artifacts/runs/qwen_rua_demo/real_v13_task1_30b_a3b_3cam_wlan0.jsonl)），第 3 次尝试（`73.59 KB`、RSSI P50 `-64.0 dBm`）路由仍 `2/2 (100%)`（TTS P50 **`3122.31 ms`**, Cloud P50 **`2928.15 ms`**），但物理实抓依然空爪，需白天人工复核桌面相对车身距离与玉米/红罐标定坐标。
+- **发现与清理**：按实验约定保留所有 JSONL/照片/JSON 汇总记录，移除 3 条未成功抓取的诊断期 `.mp4` 录像以保持仓库轻量。
+
+### V14（2026-12-12 05:02–05:29）：强信号（`-54 dBm`, `TX 234 Mbps`）无线对照组补全（V11+V12+3 视角 Shadow，0 运动）
+- **具体改动**：
+  - 将手机热点移回近端强信号位（`荣耀X50`, `5745 MHz`, RSSI P50 **`-54.0` 至 `-53.5 dBm`**, TX P50 **`234.0 Mbps`**, RX P50 **`351.0 Mbps`**）；在 [`run_closed_loop_via_wlan0.py`](../remote_agent_bench/run_closed_loop_via_wlan0.py) 中新增 `--mode shadow` 零运动支持，保证全程 `0` 机械臂动作。
+  - 整理完整强弱对照分析报告 [`STRONG_VS_WEAK_SUMMARY.md`](../remote_agent_bench/STRONG_VS_WEAK_SUMMARY.md)。
+- **实测成果**：
+  - **V11-Strong（[`strong_signal_m3/summary.json`](../artifacts/runs/remote_agent_bench/strong_signal_m3/summary.json)，`n=1475` 样本，CPU `8.32%` / 功耗 `17117.8 mW`）**：`8B-Instruct`（`20/20`, RTT P50 `2218.97 ms`, 握手 `173.87 ms`, `0` err, **PASS**）、`30B-A3B`（`20/20`, RTT P50 **`1888.67 ms`**, 握手 `169.55 ms`, `0` err, **PASS**）、`32B-Instruct`（`20/20`, RTT P50 `4705.88 ms`, **PASS**）；`8B-Thinking` 在 `-54 dBm` 强信号下仍超时 `2` 次（`45001 ms`, `18/20`, `703.7` tok, **FAIL**），确证推理链延迟瓶颈在云端生成而非无线信道。
+  - **V12-Strong（[`b1_vs_ours_strong_signal/summary.json`](../artifacts/runs/remote_agent_bench/b1_vs_ours_strong_signal/summary.json)，`n=496` 样本，RSSI P50 `-53.5 dBm`, TX `234.0 Mbps`）**：即便在强信号下，`B1` 1 Hz 周期轮询仍累积 `peak_inflight=3`、产生 `4/2` 条陈旧回复与 `1/2` 条乱序回复、且 `100%` OOD；`Ours` 在双模型上均实现 **`10.0×` 调用降幅**（`60 -> 6`）、**`9.28×` 流量降幅**（`1964 -> 211.7 KB`）、`0` 错误、`0` 陈旧、`0` 乱序、`6/6 (100%)` 命中（**PASS**）。
+  - **V14-3Cam-Shadow-Strong（[`strong_signal_3cam_shadow`](../artifacts/runs/remote_agent_bench/strong_signal_3cam_shadow/)，实时 3 视角 `head + left_wrist + right_wrist` ~`70.6 KB`、`6` 步含 `T3_ours_guarded -> right_arm_safe_lift`）**：`30B-A3B`、`8B-Instruct`、`32B-Instruct` 全部 **`6/6 (100%)` 命中、0 错误**；TTS P50 / P95 分别为 **`1859.85 / 2616.77 ms`**（`30B-A3B`）、`2239.80 / 3309.36 ms`（`8B`）、`5897.19 / 8412.97 ms`（`32B`），Local Sched P50 稳定在 `142.55–146.68 ms`（占比仅 `2.3–7.4%`）。相比弱信号 3 视角（`3122.31 ms`），强信号令 `30B-A3B` 三视角决策提速 **`40.4%`**。
+
 ---
 
 ## 数据流图（待定型后补充）

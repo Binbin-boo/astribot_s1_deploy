@@ -44,5 +44,8 @@
 ## 四、脚本与日志索引
 - 机载执行器：[`orin_b1_vs_ours.py`](orin_b1_vs_ours.py)
 - 控制机编排与分析：[`run_b1_vs_ours.py`](run_b1_vs_ours.py)
-- 汇总结果：[`summary.md`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.md) · [`summary.json`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.json)
+- 汇总结果：
+  - 弱信号 (`-65.0 dBm`, TX `58.5 Mbps`)：[`b1_vs_ours_weak_signal/summary.md`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.md) · [`b1_vs_ours_weak_signal/summary.json`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.json)
+  - 强信号 (`-53.5 dBm`, TX `234.0 Mbps`)：[`b1_vs_ours_strong_signal/summary.md`](../artifacts/runs/remote_agent_bench/b1_vs_ours_strong_signal/summary.md) · [`b1_vs_ours_strong_signal/summary.json`](../artifacts/runs/remote_agent_bench/b1_vs_ours_strong_signal/summary.json)
+  - 强弱对照总表（含 V11–V14）：[`STRONG_VS_WEAK_SUMMARY.md`](STRONG_VS_WEAK_SUMMARY.md)
 - 原始日志：[`Qwen_Qwen3-VL-8B-Instruct_B1.jsonl`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/Qwen_Qwen3-VL-8B-Instruct_B1.jsonl) · [`Qwen_Qwen3-VL-8B-Instruct_Ours.jsonl`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/Qwen_Qwen3-VL-8B-Instruct_Ours.jsonl) · [`Qwen_Qwen3-VL-30B-A3B-Instruct_B1.jsonl`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/Qwen_Qwen3-VL-30B-A3B-Instruct_B1.jsonl) · [`Qwen_Qwen3-VL-30B-A3B-Instruct_Ours.jsonl`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/Qwen_Qwen3-VL-30B-A3B-Instruct_Ours.jsonl) · [`telemetry.jsonl`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/telemetry.jsonl)

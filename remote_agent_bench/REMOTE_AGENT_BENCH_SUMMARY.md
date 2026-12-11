@@ -45,5 +45,8 @@
 ## 四、脚本与日志索引
 - 机载执行器：[`orin_agent_bench.py`](orin_agent_bench.py)
 - 控制机编排与分析：[`run_remote_agent_bench.py`](run_remote_agent_bench.py)
-- 汇总结果：[`summary.md`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.md) · [`summary.json`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.json)
+- 汇总结果：
+  - 弱信号 (`-65.0 dBm`, TX `58.5 Mbps`)：[`weak_signal_m3/summary.md`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.md) · [`weak_signal_m3/summary.json`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.json)
+  - 强信号 (`-54.0 dBm`, TX `234.0 Mbps`)：[`strong_signal_m3/summary.md`](../artifacts/runs/remote_agent_bench/strong_signal_m3/summary.md) · [`strong_signal_m3/summary.json`](../artifacts/runs/remote_agent_bench/strong_signal_m3/summary.json)
+  - 强弱对照总表（含 V11–V14）：[`STRONG_VS_WEAK_SUMMARY.md`](STRONG_VS_WEAK_SUMMARY.md)
 - 原始日志：[`Qwen_Qwen3-VL-8B-Instruct.jsonl`](../artifacts/runs/remote_agent_bench/weak_signal_m3/Qwen_Qwen3-VL-8B-Instruct.jsonl) · [`Qwen_Qwen3-VL-30B-A3B-Instruct.jsonl`](../artifacts/runs/remote_agent_bench/weak_signal_m3/Qwen_Qwen3-VL-30B-A3B-Instruct.jsonl) · [`Qwen_Qwen3-VL-32B-Instruct.jsonl`](../artifacts/runs/remote_agent_bench/weak_signal_m3/Qwen_Qwen3-VL-32B-Instruct.jsonl) · [`Qwen_Qwen3-VL-8B-Thinking.jsonl`](../artifacts/runs/remote_agent_bench/weak_signal_m3/Qwen_Qwen3-VL-8B-Thinking.jsonl) · [`telemetry.jsonl`](../artifacts/runs/remote_agent_bench/weak_signal_m3/telemetry.jsonl)

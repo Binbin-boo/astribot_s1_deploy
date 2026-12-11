@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-12T04:55:15+08:00",
+  "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+  "run_tag": "v13_task1_30b_a3b_3cam_wlan0",
+  "bench_jsonl": "/home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/qwen_rua_demo/real_v13_task1_30b_a3b_3cam_wlan0.jsonl",
+  "video_path": "/home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/videos/20261212_045327_v13_task1_30b_a3b_3cam_wlan0.mp4",
+  "snapshot_path": "/home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/scene_snap/head_rgbd_after_v13_task1_30b_a3b_3cam_wlan0.jpg",
+  "routing": {
+    "steps_executed": 2,
+    "matched_expected": 2,
+    "evaluated": 2,
+    "match_pct": 100.0,
+    "cloud_or_parse_errors": 0,
+    "uplink_kb_mean": 73.59
+  },
+  "tts_ms": {
+    "n": 2,
+    "min": 2496.97,
+    "p50": 3122.31,
+    "p95": 3685.12,
+    "mean": 3122.31,
+    "max": 3747.65
+  },
+  "cloud_thinking_ms": {
+    "n": 2,
+    "min": 2296.22,
+    "p50": 2928.15,
+    "p95": 3496.89,
+    "mean": 2928.15,
+    "max": 3560.08
+  },
+  "local_sched_ms": {
+    "n": 2,
+    "min": 155.5,
+    "p50": 169.03,
+    "p95": 181.21,
+    "mean": 169.03,
+    "max": 182.56
+  },
+  "tts_share_pct": {
+    "thinking_pct": 93.8,
+    "local_sched_pct": 5.4
+  },
+  "orin_wlan0": {
+    "proxy_requests": 9,
+    "proxy_errors": 1,
+    "proxy_rtt_ms": {
+      "n": 9,
+      "min": 2277.89,
+      "p50": 3579.01,
+      "p95": 11974.61,
+      "mean": 5877.84,
+      "max": 13533.93
+    },
+    "handshake_p50_ms": 914.53,
+    "wifi_phy_samples": 211,
+    "rssi_dbm": {
+      "n": 211,
+      "min": -91.0,
+      "p50": -64.0,
+      "p95": -62.0,
+      "mean": -65.06,
+      "max": -61.0
+    },
+    "tx_mbps_p50": 58.5,
+    "rx_mbps_p50": 234.0,
+    "cpu_pct_mean": 8.04,
+    "power_mw_mean": 17151.8
+  },
+  "steps": [
+    {
+      "step_id": "CL_step1_pick_corn",
+      "expected": "pick_left_corn",
+      "raw": "pick_left_corn",
+      "final": "pick_left_corn",
+      "matched": true,
+      "guard_triggered": false,
+      "tts_ms": 3747.65,
+      "t_cloud_rtt_ms": 3560.08,
+      "t_local_sched_ms": 155.5,
+      "t_sdk_exec_ms": 39395.14,
+      "t_pick_align_ms": 5900.45,
+      "t_align_ms": 0.0,
+      "num_views": 3,
+      "uplink_kb": 74.88,
+      "pick_align_steps": 1,
+      "place_align_steps": 0,
+      "grasp_held_ok": false,
+      "gripper_before_lift": 97.656,
+      "gripper_pos_after": 97.656,
+      "dual_arm_guard": {
+        "retreated": false,
+        "other_arm": "astribot_arm_right",
+        "dist_xy_m": 0.5578,
+        "other_y_m": -0.3537,
+        "mode": "none",
+        "t_avoid_ms": 0.2
+      },
+      "visual_target_xy": [
+        0.558,
+        0.2016
+      ],
+      "retry_count": 2,
+      "error": ""
+    },
+    {
+      "step_id": "CL_step3_pick_can",
+      "expected": "pick_right_can",
+      "raw": "pick_right_can",
+      "final": "pick_right_can",
+      "matched": true,
+      "guard_triggered": false,
+      "tts_ms": 2496.97,
+      "t_cloud_rtt_ms": 2296.22,
+      "t_local_sched_ms": 182.56,
+      "t_sdk_exec_ms": 51810.41,
+      "t_pick_align_ms": 5287.92,
+      "t_align_ms": 0.0,
+      "num_views": 3,
+      "uplink_kb": 72.29,
+      "pick_align_steps": 1,
+      "place_align_steps": 0,
+      "grasp_held_ok": false,
+      "gripper_before_lift": 97.772,
+      "gripper_pos_after": 97.772,
+      "dual_arm_guard": {
+        "retreated": false,
+        "other_arm": "astribot_arm_left",
+        "dist_xy_m": 0.457,
+        "other_y_m": 0.2053,
+        "mode": "none",
+        "t_avoid_ms": 0.16
+      },
+      "visual_target_xy": [
+        0.5444,
+        -0.2315
+      ],
+      "retry_count": 2,
+      "error": ""
+    }
+  ]
+}

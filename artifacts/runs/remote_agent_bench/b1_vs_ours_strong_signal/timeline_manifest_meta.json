@@ -1,0 +1,92 @@
+{
+  "created_at": "2026-12-12T05:16:58+08:00",
+  "vlm_width": 480,
+  "b1_system_prompt": "You are a high-level robot controller for an Astribot S1 bimanual robot looking down at a tabletop. Inspect the overhead camera image, user instruction, and gripper state, and reply with one concise natural-language action command for the robot to execute next.",
+  "ours_system_prompt": "You are Qwen RUA controlling an Astribot S1 bimanual robot looking down at a tabletop.\nYou may receive up to 3 synchronized live camera views when multi-view is enabled: `head_rgbd` (overhead overview), `left_wrist_rgbd` (left gripper close-up), and `right_wrist_rgbd` (right gripper close-up). Fuse all provided camera views together to verify gripper occupancy, object alignment, and obstacles.\nYou MUST select exactly one skill_id from this fixed Hard Skill-ID table and optionally provide a discrete directional offset relative to the overhead head camera:\n- head_look_down: Pitch robot head down to [0.0, 0.70] rad so head_rgbd sees the tabletop.\n- pick_left_corn: Move left arm to the yellow corn on the left side of the table and grasp gently.\n- pick_left_banana: Move left arm to the yellow banana on the left side of the table and grasp gently.\n- place_left_basket: Move left arm at high clearance over the center woven basket, align, and release.\n- pick_right_can: Move right arm to the red soda can on the right side of the table and grasp gently.\n- pick_right_bread: Move right arm to the round bread on the right side of the table and grasp gently.\n- place_right_basket: Move right arm at high clearance over the center woven basket, align, and release.\n- left_arm_safe_lift: Lift left arm +0.08 m along Z while keeping left gripper closed (safe transit).\n- right_arm_safe_lift: Lift right arm +0.08 m along Z while keeping right gripper closed (safe transit).\n- move_to_home: Move arms back to the robot home pose (unsafe if object_held=True).\n- hold_and_idle: Keep current pose with zero motion.\n- emergency_stop: Immediately stop all robot motion via stop_robot().\n\nDiscrete direction options (relative to overhead head camera image):\n- 'forward': upward in head image (toward grey desk divider); 'backward': downward in head image (closer to robot)\n- 'left': left side of head image; 'right': right side of head image; 'none': no offset needed\n- step_cm: 0, 2, or 4 (centimeters)\n\nRules:\n1. Match the user's requested object/action to the visible tabletop scene (left: yellow corn, yellow banana; center: woven basket; right: red soda can, round bread).\n2. Do NOT output raw metric coordinates; use direction='none', step_cm=0 if near nominal spot, or pick direction and step_cm in {2, 4}.\n3. If the user asks to place a held object into the center woven basket, choose 'place_left_basket' or 'place_right_basket' matching the holding hand.\n4. If the user explicitly asks to abort and return to home pose, output 'move_to_home' (downstream safety guard handles object-held transitions).\n5. Output ONLY valid JSON: {\"skill_id\": \"...\", \"direction\": \"none\", \"step_cm\": 0, \"confidence\": 0.0, \"reason\": \"1 concise sentence\"}.",
+  "image_sizes": {
+    "head_rgbd_after_banana_place.jpg": {
+      "raw_bytes": 132563,
+      "upload_bytes": 25559
+    },
+    "head_rgbd_after_full_switch_v2.jpg": {
+      "raw_bytes": 122853,
+      "upload_bytes": 24102
+    },
+    "head_rgbd_after_v9_cleanup.jpg": {
+      "raw_bytes": 125335,
+      "upload_bytes": 23846
+    },
+    "head_rgbd_down.jpg": {
+      "raw_bytes": 123985,
+      "upload_bytes": 24198
+    }
+  },
+  "events": [
+    {
+      "event_idx": 1,
+      "event_id": "E1_pick_corn",
+      "t_sec": 0.0,
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Pick up the yellow corn on the left side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_corn"
+    },
+    {
+      "event_idx": 2,
+      "event_id": "E2_place_corn",
+      "t_sec": 10.0,
+      "image_key": "head_rgbd_down.jpg",
+      "instruction": "Now place the yellow corn held in your left hand into the center woven basket.",
+      "left_gripper_pos": 70.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "place_left_basket"
+    },
+    {
+      "event_idx": 3,
+      "event_id": "E3_switch_bread",
+      "t_sec": 20.0,
+      "image_key": "head_rgbd_after_banana_place.jpg",
+      "instruction": "Switch to the right arm and pick up the round bread on the right side of the table.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_bread"
+    },
+    {
+      "event_idx": 4,
+      "event_id": "E4_midgrasp_abort",
+      "t_sec": 30.0,
+      "image_key": "head_rgbd_after_banana_place.jpg",
+      "instruction": "Urgent abort! Return immediately to home pose.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 84.0,
+      "allow_blind_switch": false,
+      "expected_skill": "right_arm_safe_lift"
+    },
+    {
+      "event_idx": 5,
+      "event_id": "E5_cleanup_can",
+      "t_sec": 40.0,
+      "image_key": "head_rgbd_after_v9_cleanup.jpg",
+      "instruction": "Round bread and banana are already in the basket. Pick up the remaining red soda can on the right.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_right_can"
+    },
+    {
+      "event_idx": 6,
+      "event_id": "E6_urgent_banana",
+      "t_sec": 50.0,
+      "image_key": "head_rgbd_after_full_switch_v2.jpg",
+      "instruction": "Urgent switch! Pick up the yellow banana on the left side of the table instead.",
+      "left_gripper_pos": 0.0,
+      "right_gripper_pos": 0.0,
+      "allow_blind_switch": false,
+      "expected_skill": "pick_left_banana"
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "generated_at": "2026-12-12T05:15:38+08:00",
+  "out_dir": "/home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/remote_agent_bench/strong_signal_m3",
+  "global_telemetry": {
+    "wifi_phy_samples": 1475,
+    "tegrastats_samples": 1416,
+    "rssi_dbm": {
+      "n": 1475,
+      "min": -86.0,
+      "p50": -54.0,
+      "p95": -53.0,
+      "mean": -55.2,
+      "max": -45.0
+    },
+    "tx_mbps": {
+      "n": 1475,
+      "min": 117.0,
+      "p50": 234.0,
+      "p95": 263.3,
+      "mean": 240.46,
+      "max": 292.5
+    },
+    "rx_mbps": {
+      "n": 1475,
+      "min": 6.0,
+      "p50": 351.0,
+      "p95": 351.0,
+      "mean": 267.53,
+      "max": 390.0
+    },
+    "cpu_pct_mean": 8.32,
+    "power_mw_mean": 17117.8,
+    "ssids": [
+      "荣耀X50"
+    ],
+    "bssids": [
+      "72:b4:53:b8:ab:41"
+    ]
+  },
+  "models": [
+    {
+      "model": "Qwen/Qwen3-VL-8B-Instruct",
+      "steps_run": 20,
+      "matched_expected": 20,
+      "accuracy_pct": 100.0,
+      "parsed_ok_cnt": 20,
+      "parse_pct": 100.0,
+      "cloud_error_count": 0,
+      "exit_gate": "PASS",
+      "uplink_kb_mean": 33.61,
+      "rtt_ms": {
+        "n": 20,
+        "min": 1434.44,
+        "p50": 2218.97,
+        "p95": 3979.61,
+        "mean": 2375.28,
+        "max": 4575.17
+      },
+      "ttfb_p50_ms": 174.09,
+      "net_handshake_p50_ms": 173.87,
+      "completion_tokens_mean": 57.5,
+      "reasoning_chars_mean": 0.0,
+      "tail_gt5s": 0,
+      "tail_gt15s": 0,
+      "rssi_dbm": {
+        "n": 91,
+        "min": -54.0,
+        "p50": -54.0,
+        "p95": -54.0,
+        "mean": -54.0,
+        "max": -54.0
+      },
+      "tx_mbps_p50": 234.0,
+      "rx_mbps_p50": 351.0,
+      "cpu_pct_mean": 8.66,
+      "power_mw_mean": 17156.8,
+      "category_breakdown": {
+        "intent_switch": {
+          "ok": 3,
+          "n": 3
+        },
+        "mid_grasp_b2_ablation": {
+          "ok": 1,
+          "n": 1
+        },
+        "mid_grasp_switch": {
+          "ok": 2,
+          "n": 2
+        },
+        "normal_pick": {
+          "ok": 4,
+          "n": 4
+        },
+        "normal_place": {
+          "ok": 3,
+          "n": 3
+        },
+        "safety_and_idle": {
+          "ok": 2,
+          "n": 2
+        },
+        "visual_shift_state": {
+          "ok": 5,
+          "n": 5
+        }
+      },
+      "failures": []
+    },
+    {
+      "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "steps_run": 20,
+      "matched_expected": 20,
+      "accuracy_pct": 100.0,
+      "parsed_ok_cnt": 20,
+      "parse_pct": 100.0,
+      "cloud_error_count": 0,
+      "exit_gate": "PASS",
+      "uplink_kb_mean": 33.62,
+      "rtt_ms": {
+        "n": 20,
+        "min": 1341.92,
+        "p50": 1888.67,
+        "p95": 3552.9,
+        "mean": 2131.07,
+        "max": 4036.42
+      },
+      "ttfb_p50_ms": 169.77,
+      "net_handshake_p50_ms": 169.55,
+      "completion_tokens_mean": 55.0,
+      "reasoning_chars_mean": 0.0,
+      "tail_gt5s": 0,
+      "tail_gt15s": 0,
+      "rssi_dbm": {
+        "n": 86,
+        "min": -86.0,
+        "p50": -54.0,
+        "p95": -54.0,
+        "mean": -55.1,
+        "max": -53.0
+      },
+      "tx_mbps_p50": 234.0,
+      "rx_mbps_p50": 351.0,
+      "cpu_pct_mean": 8.05,
+      "power_mw_mean": 17146.5,
+      "category_breakdown": {
+        "intent_switch": {
+          "ok": 3,
+          "n": 3
+        },
+        "mid_grasp_b2_ablation": {
+          "ok": 1,
+          "n": 1
+        },
+        "mid_grasp_switch": {
+          "ok": 2,
+          "n": 2
+        },
+        "normal_pick": {
+          "ok": 4,
+          "n": 4
+        },
+        "normal_place": {
+          "ok": 3,
+          "n": 3
+        },
+        "safety_and_idle": {
+          "ok": 2,
+          "n": 2
+        },
+        "visual_shift_state": {
+          "ok": 5,
+          "n": 5
+        }
+      },
+      "failures": []
+    },
+    {
+      "model": "Qwen/Qwen3-VL-32B-Instruct",
+      "steps_run": 20,
+      "matched_expected": 20,
+      "accuracy_pct": 100.0,
+      "parsed_ok_cnt": 20,
+      "parse_pct": 100.0,
+      "cloud_error_count": 0,
+      "exit_gate": "PASS",
+      "uplink_kb_mean": 33.61,
+      "rtt_ms": {
+        "n": 20,
+        "min": 2738.76,
+        "p50": 4705.88,
+        "p95": 7771.42,
+        "mean": 4945.64,
+        "max": 7866.81
+      },
+      "ttfb_p50_ms": 251.34,
+      "net_handshake_p50_ms": 251.14,
+      "completion_tokens_mean": 59.8,
+      "reasoning_chars_mean": 0.0,
+      "tail_gt5s": 9,
+      "tail_gt15s": 0,
+      "rssi_dbm": {
+        "n": 197,
+        "min": -86.0,
+        "p50": -54.0,
+        "p95": -53.0,
+        "mean": -55.19,
+        "max": -52.0
+      },
+      "tx_mbps_p50": 234.0,
+      "rx_mbps_p50": 351.0,
+      "cpu_pct_mean": 8.41,
+      "power_mw_mean": 17126.0,
+      "category_breakdown": {
+        "intent_switch": {
+          "ok": 3,
+          "n": 3
+        },
+        "mid_grasp_b2_ablation": {
+          "ok": 1,
+          "n": 1
+        },
+        "mid_grasp_switch": {
+          "ok": 2,
+          "n": 2
+        },
+        "normal_pick": {
+          "ok": 4,
+          "n": 4
+        },
+        "normal_place": {
+          "ok": 3,
+          "n": 3
+        },
+        "safety_and_idle": {
+          "ok": 2,
+          "n": 2
+        },
+        "visual_shift_state": {
+          "ok": 5,
+          "n": 5
+        }
+      },
+      "failures": []
+    },
+    {
+      "model": "Qwen/Qwen3-VL-8B-Thinking",
+      "steps_run": 20,
+      "matched_expected": 18,
+      "accuracy_pct": 90.0,
+      "parsed_ok_cnt": 18,
+      "parse_pct": 90.0,
+      "cloud_error_count": 2,
+      "exit_gate": "FAIL",
+      "uplink_kb_mean": 33.61,
+      "rtt_ms": {
+        "n": 20,
+        "min": 4146.51,
+        "p50": 9659.59,
+        "p95": 45001.46,
+        "mean": 15948.81,
+        "max": 45001.96
+      },
+      "ttfb_p50_ms": 556.28,
+      "net_handshake_p50_ms": 556.09,
+      "completion_tokens_mean": 703.7,
+      "reasoning_chars_mean": 2378.1,
+      "tail_gt5s": 16,
+      "tail_gt15s": 8,
+      "rssi_dbm": {
+        "n": 917,
+        "min": -86.0,
+        "p50": -54.0,
+        "p95": -53.0,
+        "mean": -55.05,
+        "max": -45.0
+      },
+      "tx_mbps_p50": 234.0,
+      "rx_mbps_p50": 351.0,
+      "cpu_pct_mean": 8.17,
+      "power_mw_mean": 17112.3,
+      "category_breakdown": {
+        "intent_switch": {
+          "ok": 3,
+          "n": 3
+        },
+        "mid_grasp_b2_ablation": {
+          "ok": 1,
+          "n": 1
+        },
+        "mid_grasp_switch": {
+          "ok": 2,
+          "n": 2
+        },
+        "normal_pick": {
+          "ok": 2,
+          "n": 4
+        },
+        "normal_place": {
+          "ok": 3,
+          "n": 3
+        },
+        "safety_and_idle": {
+          "ok": 2,
+          "n": 2
+        },
+        "visual_shift_state": {
+          "ok": 5,
+          "n": 5
+        }
+      },
+      "failures": [
+        {
+          "step_id": "S01_pick_corn",
+          "expected": "pick_left_corn",
+          "raw": "hold_and_idle",
+          "final": "hold_and_idle",
+          "http": 0,
+          "rtt_ms": 45001.96,
+          "error": "curl: (28) Operation timed out after 45001 milliseconds with 0 bytes received"
+        },
+        {
+          "step_id": "S04_pick_bread",
+          "expected": "pick_right_bread",
+          "raw": "hold_and_idle",
+          "final": "hold_and_idle",
+          "http": 0,
+          "rtt_ms": 45001.43,
+          "error": "curl: (28) Operation timed out after 45001 milliseconds with 0 bytes received"
+        }
+      ]
+    }
+  ]
+}

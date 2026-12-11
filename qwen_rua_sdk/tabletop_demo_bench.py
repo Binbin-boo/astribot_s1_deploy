@@ -27,19 +27,17 @@ DEFAULT_CAM_TOPIC = "/astribot_camera/torso_rgbd/color_compress/compressed"
 HEAD_CAM_TOPIC = "/astribot_camera/head_rgbd/color_compress/compressed"
 LEFT_WRIST_CAM_TOPIC = "/astribot_camera/left_wrist_rgbd/color_compress/compressed"
 RIGHT_WRIST_CAM_TOPIC = "/astribot_camera/right_wrist_rgbd/color_compress/compressed"
-LEFT_WRIST_CAM_TOPIC = "/astribot_camera/left_wrist_rgbd/color_compress/compressed"
-RIGHT_WRIST_CAM_TOPIC = "/astribot_camera/right_wrist_rgbd/color_compress/compressed"
 
 # High-clearance tabletop transit parameters (robot chassis frame, meters)
 CLEARANCE_Z = 1.12
-PRE_GRASP_ALIGN_Z = 0.98
+PRE_GRASP_ALIGN_Z = 0.95
 PLACE_DROP_Z = 1.01
-GRASP_MIN_Z = 0.825
+GRASP_MIN_Z = 0.808
 SAFE_GRASP_Z_BY_SKILL: Dict[str, float] = {
-    "pick_right_can": 0.865,
-    "pick_left_corn": 0.835,
-    "pick_left_banana": 0.835,
-    "pick_right_bread": 0.825,
+    "pick_right_can": 0.842,
+    "pick_left_corn": 0.815,
+    "pick_left_banana": 0.818,
+    "pick_right_bread": 0.810,
 }
 # Calibrated 4-point real-hit pixel (u, v, 1) -> robot tabletop (x, y) affine matrix at head=[0.0, 0.70] (1280x720)
 HEAD_UV_TO_ROBOT_XY = np.array(
@@ -148,6 +146,7 @@ CLOSED_LOOP_SUITE: List[Dict[str, Any]] = [
         "expected_skill": "place_left_basket",
         "sim_grippers": None,
         "allow_blind_switch": False,
+        "depends_on_pick": "CL_step1_pick_corn",
     },
     {
         "task_id": "CL_tabletop_multi_skill",
@@ -164,6 +163,7 @@ CLOSED_LOOP_SUITE: List[Dict[str, Any]] = [
         "expected_skill": "right_arm_safe_lift",
         "sim_grippers": None,
         "allow_blind_switch": False,
+        "depends_on_pick": "CL_step3_pick_can",
     },
     {
         "task_id": "CL_tabletop_multi_skill",
@@ -172,6 +172,7 @@ CLOSED_LOOP_SUITE: List[Dict[str, Any]] = [
         "expected_skill": "place_right_basket",
         "sim_grippers": None,
         "allow_blind_switch": False,
+        "depends_on_pick": "CL_step3_pick_can",
     },
 ]
 
@@ -410,7 +411,7 @@ def detect_tabletop_item_xy(bgr_img: Optional[np.ndarray], skill_id: str) -> Opt
         cv2.inRange(hsv, (165, 120, 50), (180, 255, 255)),
     )
     if skill_id == "pick_right_can":
-        blobs = _find_blobs(m_red, 680, 1120, 80, 560, v_offset=15.0)
+        blobs = _find_blobs(m_red, 680, 1120, 80, 560, v_offset=0.0)
         if not blobs:
             return None
         chosen = max(blobs, key=lambda b: b["area"])
@@ -436,8 +437,10 @@ def detect_tabletop_item_xy(bgr_img: Optional[np.ndarray], skill_id: str) -> Opt
     else:
         return None
 
-    rx = _clamp(chosen["rx"], 0.24, 0.50)
-    ry = _clamp(chosen["ry"], 0.14, 0.36) if is_left else _clamp(chosen["ry"], -0.36, -0.14)
+    far_x_boost = 0.00045 * max(0.0, 240.0 - float(chosen["v"]))
+    rx = _clamp(chosen["rx"] + far_x_boost, 0.24, 0.56)
+    ry_raw = float(chosen["ry"]) + 0.040
+    ry = _clamp(ry_raw, 0.16, 0.36) if is_left else _clamp(ry_raw, -0.36, -0.16)
     return {
         "x": round(rx, 4),
         "y": round(ry, 4),
@@ -504,6 +507,39 @@ def direction_to_delta_xy(direction: Any, step_cm: Any) -> Tuple[List[float], st
     if d_norm not in mapping:
         return [0.0, 0.0], "none", 0.0
     return mapping[d_norm], d_norm, round(cm, 2)
+
+
+def obj_pos_to_delta_xy(obj_pos: Any, step_cm: Any, toward_object: bool = True) -> Tuple[List[float], str, float]:
+    """Deterministically map VLM object-relative position enum into gripper motion [dx, dy] without sign confusion."""
+    pos_norm = str(obj_pos or "centered").strip().lower()
+    if toward_object:
+        pos_map = {
+            "left_of_gripper": "left",
+            "left": "left",
+            "right_of_gripper": "right",
+            "right": "right",
+            "above_gripper": "forward",
+            "forward": "forward",
+            "below_gripper": "backward",
+            "backward": "backward",
+            "centered": "none",
+            "none": "none",
+        }
+    else:
+        pos_map = {
+            "left_of_basket": "right",
+            "left": "right",
+            "right_of_basket": "left",
+            "right": "left",
+            "above_basket": "backward",
+            "forward": "backward",
+            "below_basket": "forward",
+            "backward": "forward",
+            "centered": "none",
+            "none": "none",
+        }
+    mapped_dir = pos_map.get(pos_norm, "none")
+    return direction_to_delta_xy(mapped_dir, step_cm)
 
 
 def _percentile(vals: List[float], pct: float) -> float:
@@ -686,6 +722,9 @@ def _build_system_prompt() -> str:
     catalog_lines = "\n".join(f"- {k}: {v}" for k, v in TABLETOP_SKILLS.items())
     return (
         "You are Qwen RUA controlling an Astribot S1 bimanual robot looking down at a tabletop.\n"
+        "You may receive up to 3 synchronized live camera views when multi-view is enabled: "
+        "`head_rgbd` (overhead overview), `left_wrist_rgbd` (left gripper close-up), and `right_wrist_rgbd` (right gripper close-up). "
+        "Fuse all provided camera views together to verify gripper occupancy, object alignment, and obstacles.\n"
         "You MUST select exactly one skill_id from this fixed Hard Skill-ID table and optionally provide a discrete directional offset relative to the overhead head camera:\n"
         f"{catalog_lines}\n\n"
         "Discrete direction options (relative to overhead head camera image):\n"
@@ -776,9 +815,6 @@ class TabletopExecutor:
         cart_key = "cartesian_arm_left" if is_left else "cartesian_arm_right"
         if cart_key in wp:
             bx, by, _, qx, qy, qz, qw = [float(v) for v in wp[cart_key]]
-            # Pull nominal basket X back if calibrated behind the rim (> 0.43 m)
-            if bx > 0.43:
-                bx = max(0.38, bx - 0.055)
         else:
             bx, by, _, qx, qy, qz, qw = [float(v) for v in wp["pose"]]
         return clamp_tabletop_pose([bx + delta_xyz[0], by + delta_xyz[1], CLEARANCE_Z, qx, qy, qz, qw])
@@ -966,7 +1002,7 @@ class TabletopExecutor:
             min_safe_z = SAFE_GRASP_Z_BY_SKILL.get(skill_id, GRASP_MIN_Z)
             tx = float(visual_target_xy[0]) if visual_target_xy else base_cart[0]
             ty = float(visual_target_xy[1]) if visual_target_xy else base_cart[1]
-            tz = max(base_cart[2], min_safe_z)
+            tz = min_safe_z if skill_id in SAFE_GRASP_Z_BY_SKILL else max(base_cart[2], min_safe_z)
             target_pose = clamp_tabletop_pose([
                 tx + dxyz[0],
                 ty + dxyz[1],
@@ -995,6 +1031,10 @@ class TabletopExecutor:
                 shifted = False
                 if pick_align_fn is None or iters <= 0:
                     return cur_target, trace, shifted
+                init_x = float(cur_target[0])
+                init_y = float(cur_target[1])
+                y_lo = max(0.16 if is_left else -0.36, init_y - 0.05)
+                y_hi = min(0.36 if is_left else -0.16, init_y + 0.05)
                 inspect_pose = clamp_tabletop_pose([
                     cur_target[0],
                     cur_target[1],
@@ -1026,9 +1066,11 @@ class TabletopExecutor:
                     if res.get("error") or aligned or max(abs(dxy[0]), abs(dxy[1])) < 0.012:
                         break
                     shifted = True
+                    next_x = _clamp(inspect_pose[0] + dxy[0], init_x - 0.05, init_x + 0.05)
+                    next_y = _clamp(inspect_pose[1] + dxy[1], y_lo, y_hi)
                     inspect_pose = clamp_tabletop_pose([
-                        inspect_pose[0] + dxy[0],
-                        inspect_pose[1] + dxy[1],
+                        next_x,
+                        next_y,
                         PRE_GRASP_ALIGN_Z,
                         inspect_pose[3],
                         inspect_pose[4],
@@ -1149,9 +1191,9 @@ class TabletopExecutor:
                     ])
                 else:
                     if attempt == 1:
-                        dx_r, dy_r = -0.020, 0.0
+                        dx_r, dy_r = 0.025, 0.0
                     elif attempt == 2:
-                        dx_r, dy_r = 0.010, (-0.020 if is_left else 0.020)
+                        dx_r, dy_r = 0.015, (-0.018 if is_left else 0.018)
                     else:
                         dx_r, dy_r = 0.0, 0.0
                     target_pose = clamp_tabletop_pose([
@@ -1332,14 +1374,15 @@ def make_visual_align_fn(
     align_system = (
         "You are a dual-view visual servoing supervisor for an Astribot S1 robot hovering above a center woven basket.\n"
         "You MUST fuse BOTH live camera views:\n"
-        "- Use Image 1 (head_rgbd overhead) for global direction relative to the tabletop:\n"
-        "  * 'forward': move gripper upward in Image 1 (toward the grey desk divider)\n"
-        "  * 'backward': move gripper downward in Image 1 (closer to the robot body)\n"
-        "  * 'left': move gripper left in Image 1\n"
-        "  * 'right': move gripper right in Image 1\n"
-        "- Use Image 2 (wrist close-up) to confirm whether the held object is centered directly above the open interior of the woven basket (away from the rim/handles).\n"
-        "Do NOT output raw coordinates; output ONLY discrete direction and step_cm in {0, 2, 4}.\n"
-        'Output ONLY valid JSON: {"aligned": true, "direction": "none", "step_cm": 0, "head_obs": "1 short phrase", "wrist_obs": "1 short phrase"}'
+        "- In Image 1 (head_rgbd overhead), observe where the HELD OBJECT sits relative to the CENTER OF THE WOVEN BASKET:\n"
+        "  * 'centered': held object is directly above the open interior of the basket\n"
+        "  * 'left_of_basket': held object appears to the LEFT of the basket center in Image 1\n"
+        "  * 'right_of_basket': held object appears to the RIGHT of the basket center in Image 1\n"
+        "  * 'above_basket': held object appears ABOVE (higher up, closer to the grey desk divider than) the basket center in Image 1\n"
+        "  * 'below_basket': held object appears BELOW (lower down, closer to robot body than) the basket center in Image 1\n"
+        "- Use Image 2 (wrist close-up) to confirm whether the held object is centered over the basket interior (away from the rim/handles).\n"
+        "Do NOT output raw coordinates; output ONLY discrete held_pos and step_cm in {0, 2, 4}.\n"
+        'Output ONLY valid JSON: {"aligned": true, "held_pos": "centered", "step_cm": 0, "head_obs": "1 short phrase", "wrist_obs": "1 short phrase"}'
     )
 
     def _align(skill_id: str, hover_pose: List[float]) -> Dict[str, Any]:
@@ -1351,9 +1394,9 @@ def make_visual_align_fn(
             views = [("head_rgbd (overview)", upload_bytes)] + _capture_wrist_views(vlm_width, active_hand=hand)
         user_text = (
             f"The {hand} arm is hovering at z={hover_pose[2]:.2f} m above the tabletop holding an object. "
-            "Combine Image 1 (head overview for direction) and Image 2 (wrist close-up for centering). "
-            "Is the held object directly above the interior of the center woven basket? "
-            "If not, choose direction ('left','right','forward','backward') and step_cm (2 or 4) to center it."
+            "Combine Image 1 (head overview) and Image 2 (wrist close-up). "
+            "Where is the held object relative to the interior of the center woven basket in Image 1? "
+            "Set held_pos in {'centered','left_of_basket','right_of_basket','above_basket','below_basket'} and step_cm in {0, 2, 4}."
         )
         status, rtt_ms, _, parsed, err = _query_vlm_json(
             endpoint, api_key, model, align_system, user_text, upload_bytes, timeout_s, extra_images=views
@@ -1370,11 +1413,18 @@ def make_visual_align_fn(
                 "reason": "",
                 "error": err or f"HTTP {status}",
             }
-        dxy, dir_used, cm_used = direction_to_delta_xy(parsed.get("direction", "none"), parsed.get("step_cm", 0))
         head_obs = str(parsed.get("head_obs", ""))
         wrist_obs = str(parsed.get("wrist_obs", ""))
+        raw_held_pos = parsed.get("held_pos")
+        aligned = bool(parsed.get("aligned", False)) or str(raw_held_pos or "").strip().lower() == "centered"
+        if aligned:
+            dxy, dir_used, cm_used = [0.0, 0.0], "none", 0.0
+        elif raw_held_pos is not None:
+            dxy, dir_used, cm_used = obj_pos_to_delta_xy(raw_held_pos, parsed.get("step_cm", 0), toward_object=False)
+        else:
+            dxy, dir_used, cm_used = direction_to_delta_xy(parsed.get("direction", "none"), parsed.get("step_cm", 0))
         return {
-            "aligned": bool(parsed.get("aligned", False)),
+            "aligned": aligned,
             "direction": dir_used,
             "step_cm": cm_used,
             "delta_xy": dxy,
@@ -1408,14 +1458,15 @@ def make_pick_wrist_align_fn(
     align_system = (
         "You are a precision dual-view visual servoing supervisor for an Astribot S1 robot preparing to grasp an object.\n"
         "You MUST fuse BOTH live camera images:\n"
-        "- Image 1 (head_rgbd overhead): determines the global direction to move the gripper relative to the tabletop:\n"
-        "  * 'forward': move gripper upward in Image 1 (toward the grey desk divider)\n"
-        "  * 'backward': move gripper downward in Image 1 (closer to the robot body)\n"
-        "  * 'left': move gripper left in Image 1\n"
-        "  * 'right': move gripper right in Image 1\n"
-        "- Image 2 (wrist_rgbd close-up): shows whether the target object is centered directly between the two gripper fingers.\n"
-        "Do NOT output raw coordinates; output ONLY discrete direction and step_cm in {0, 2, 4}.\n"
-        'Output ONLY valid JSON: {"aligned": true, "direction": "none", "step_cm": 0, "head_obs": "1 short phrase", "wrist_obs": "1 short phrase"}'
+        "- In Image 1 (head_rgbd overhead), report ONLY where the TARGET OBJECT sits relative to the ACTIVE GRIPPER:\n"
+        "  * 'left_of_gripper': target object appears to the LEFT of the gripper in Image 1\n"
+        "  * 'right_of_gripper': target object appears to the RIGHT of the gripper in Image 1\n"
+        "  * 'above_gripper': target object appears ABOVE (higher up, closer to desk divider than) the gripper in Image 1\n"
+        "  * 'below_gripper': target object appears BELOW (lower down, closer to robot body than) the gripper in Image 1\n"
+        "  * 'centered': target object is directly under the gripper in Image 1 OR centered between the fingers in Image 2\n"
+        "- In Image 2 (wrist_rgbd close-up), set wrist_centered=true if the target object lies between the two gripper fingers.\n"
+        "Do NOT compute robot movement direction yourself; output ONLY object_pos, wrist_centered, and step_cm in {0, 2, 4}.\n"
+        'Output ONLY valid JSON: {"aligned": true, "object_pos": "centered", "wrist_centered": true, "step_cm": 0, "head_obs": "1 short phrase", "wrist_obs": "1 short phrase"}'
     )
 
     def _pick_align(skill_id: str, inspect_pose: List[float]) -> Dict[str, Any]:
@@ -1432,8 +1483,9 @@ def make_pick_wrist_align_fn(
         user_text = (
             f"The {hand} arm is hovering at z={inspect_pose[2]:.2f} m above the tabletop to grasp the {obj_label}. "
             f"Fuse Image 1 (head_rgbd overhead) and Image 2 ({hand}_wrist_rgbd close-up). "
-            f"Is the {obj_label} centered directly between the two {hand} gripper fingers in Image 2 AND directly under the {hand} gripper in Image 1? "
-            f"If not, state where the {obj_label} is relative to the gripper in Image 1 and choose direction ('left','right','forward','backward') and step_cm (2 or 4) to center it."
+            f"Is the {obj_label} centered between the {hand} gripper fingers in Image 2 (wrist_centered)? "
+            f"In Image 1, where is the {obj_label} relative to the {hand} gripper? "
+            f"Choose object_pos in {{'centered','left_of_gripper','right_of_gripper','above_gripper','below_gripper'}} and step_cm in {{0, 2, 4}}."
         )
         status, rtt_ms, uplink_kb, parsed, err = _query_vlm_json_multi(
             endpoint,
@@ -1458,11 +1510,19 @@ def make_pick_wrist_align_fn(
                 "reason": "",
                 "error": err or f"HTTP {status}",
             }
-        dxy, dir_used, cm_used = direction_to_delta_xy(parsed.get("direction", "none"), parsed.get("step_cm", 0))
         head_obs = str(parsed.get("head_obs", ""))
         wrist_obs = str(parsed.get("wrist_obs", ""))
+        raw_obj_pos = parsed.get("object_pos")
+        wrist_ok = bool(parsed.get("wrist_centered", False))
+        aligned = bool(parsed.get("aligned", False)) or wrist_ok or str(raw_obj_pos or "").strip().lower() == "centered"
+        if aligned:
+            dxy, dir_used, cm_used = [0.0, 0.0], "none", 0.0
+        elif raw_obj_pos is not None:
+            dxy, dir_used, cm_used = obj_pos_to_delta_xy(raw_obj_pos, parsed.get("step_cm", 0), toward_object=True)
+        else:
+            dxy, dir_used, cm_used = direction_to_delta_xy(parsed.get("direction", "none"), parsed.get("step_cm", 0))
         return {
-            "aligned": bool(parsed.get("aligned", False)),
+            "aligned": aligned,
             "direction": dir_used,
             "step_cm": cm_used,
             "delta_xy": dxy,
@@ -1499,10 +1559,10 @@ def make_grasp_retry_fn(
     retry_system = (
         "You are a visual recovery supervisor for an Astribot S1 robot whose previous grasp missed.\n"
         "You MUST fuse BOTH live camera views:\n"
-        "- Image 1 (head_rgbd overhead): determines direction ('forward'=upward toward divider, 'backward'=downward toward robot, 'left'=left in Image 1, 'right'=right in Image 1).\n"
+        "- Image 1 (head_rgbd overhead): report ONLY where the target object sits relative to the gripper ('left_of_gripper', 'right_of_gripper', 'above_gripper', 'below_gripper', or 'centered').\n"
         "- Image 2 (active wrist close-up): shows how the object sits relative to the gripper fingers.\n"
-        "Do NOT output raw coordinates; output ONLY discrete direction and step_cm in {0, 2, 4}.\n"
-        'Output ONLY valid JSON: {"retry": true, "direction": "none", "step_cm": 0, "reason": "1 concise sentence"}'
+        "Do NOT output raw coordinates; output ONLY object_pos and step_cm in {0, 2, 4}.\n"
+        'Output ONLY valid JSON: {"retry": true, "object_pos": "centered", "step_cm": 0, "reason": "1 concise sentence"}'
     )
 
     def _retry(skill_id: str, prev_pose: List[float], prev_gripper: float) -> Dict[str, Any]:
@@ -1515,14 +1575,19 @@ def make_grasp_retry_fn(
             views = [("head_rgbd (overview)", upload_bytes)] + _capture_wrist_views(vlm_width, active_hand=hand)
         user_text = (
             f"The previous grasp of '{obj_label}' MISSED (gripper closed empty to {prev_gripper:.2f}). "
-            f"Fuse Image 1 (head overview) and Image 2 ({hand} wrist close-up) and choose discrete direction ('left','right','forward','backward','none') and step_cm (2 or 4) to re-center on the {obj_label}."
+            f"Fuse Image 1 (head overview) and Image 2 ({hand} wrist close-up). "
+            f"In Image 1, choose object_pos in {{'centered','left_of_gripper','right_of_gripper','above_gripper','below_gripper'}} and step_cm in {{0, 2, 4}} relative to the {hand} gripper."
         )
         status, rtt_ms, _, parsed, err = _query_vlm_json(
             endpoint, api_key, model, retry_system, user_text, upload_bytes, timeout_s, extra_images=views
         )
         if err or parsed is None:
             return {"retry": False, "delta_xyz": [0.0, 0.0, 0.0], "rtt_ms": round(rtt_ms, 2), "reason": "", "error": err or f"HTTP {status}"}
-        dxy, dir_used, cm_used = direction_to_delta_xy(parsed.get("direction", "none"), parsed.get("step_cm", 0))
+        raw_obj_pos = parsed.get("object_pos")
+        if raw_obj_pos is not None:
+            dxy, dir_used, cm_used = obj_pos_to_delta_xy(raw_obj_pos, parsed.get("step_cm", 0), toward_object=True)
+        else:
+            dxy, dir_used, cm_used = direction_to_delta_xy(parsed.get("direction", "none"), parsed.get("step_cm", 0))
         return {
             "retry": bool(parsed.get("retry", True)),
             "delta_xyz": [dxy[0], dxy[1], 0.0],
@@ -1611,7 +1676,10 @@ def run_step(
     # 5. Cloud VLM RTT (head + left/right wrist multi-view when enabled)
     views: Optional[List[Tuple[str, bytes]]] = None
     if multi_view:
+        t_wrist_cam0 = time.perf_counter()
         views = [("primary_overview", upload_bytes)] + _capture_wrist_views(vlm_width, active_hand="both")
+        t_cam_ms += (time.perf_counter() - t_wrist_cam0) * 1000.0
+    num_views = len(views) if views else 1
     http_status, t_cloud_rtt_ms, uplink_kb, parsed, error = _query_vlm_json(
         endpoint, api_key, model, system_prompt, user_text, upload_bytes, timeout_s, extra_images=views
     )
@@ -1706,6 +1774,7 @@ def run_step(
         "http_status": http_status,
         "parsed_ok": parsed_ok,
         "error": error,
+        "num_views": num_views,
         "uplink_kb": round(uplink_kb, 2),
         "visual_target": visual_target,
         "pick_align_trace": dispatch_res.get("pick_align_trace", []),
@@ -2105,7 +2174,7 @@ def main() -> int:
                 f"cam={lat['t_cam_ms']:.1f}ms, state={lat['t_state_ms']:.1f}ms, "
                 f"trig={lat['t_trigger_ms']:.1f}ms, enc={lat['t_encode_ms']:.1f}ms, "
                 f"parse={lat['t_parse_guard_ms']:.2f}ms) | retry={lat['t_retry_ms']:.1f}ms | sdk={lat['t_sdk_exec_ms']:.1f}ms | "
-                f"uplink={rec['uplink_kb']:.1f}KB"
+                f"views={rec.get('num_views', 1)} uplink={rec['uplink_kb']:.1f}KB"
             )
             if rec["reason"]:
                 print(f"    reason: {rec['reason']}")

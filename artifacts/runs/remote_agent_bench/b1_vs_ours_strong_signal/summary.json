@@ -1,0 +1,408 @@
+{
+  "generated_at": "2026-12-12T05:21:09+08:00",
+  "window_s": 60.0,
+  "out_dir": "/home/astribot/.gemini/antigravity/scratch/astribot_s1_tools/artifacts/runs/remote_agent_bench/b1_vs_ours_strong_signal",
+  "global_telemetry": {
+    "wifi_phy_samples": 496,
+    "tegrastats_samples": 475,
+    "rssi_dbm": {
+      "n": 496,
+      "min": -86.0,
+      "p50": -53.5,
+      "p95": -53.0,
+      "mean": -54.16,
+      "max": -48.0
+    },
+    "tx_mbps": {
+      "n": 496,
+      "min": 175.5,
+      "p50": 234.0,
+      "p95": 263.3,
+      "mean": 242.22,
+      "max": 292.5
+    },
+    "rx_mbps": {
+      "n": 496,
+      "min": 6.0,
+      "p50": 351.0,
+      "p95": 390.0,
+      "mean": 312.38,
+      "max": 390.0
+    },
+    "cpu_pct_mean": 8.59,
+    "power_mw_mean": 17151.4,
+    "ssids": [
+      "荣耀X50"
+    ]
+  },
+  "comparisons": [
+    {
+      "model": "Qwen/Qwen3-VL-8B-Instruct",
+      "B1": {
+        "calls": 60,
+        "uplink_kb_total": 1964.0,
+        "cloud_error_count": 0,
+        "peak_inflight": 3,
+        "rtt_ms": {
+          "n": 60,
+          "min": 804.37,
+          "p50": 1053.97,
+          "p95": 1993.96,
+          "mean": 1199.6,
+          "max": 2957.8
+        },
+        "handshake_p50_ms": 160.87,
+        "event_response_p50_ms": null,
+        "stale_count": 4,
+        "out_of_order_count": 1,
+        "free_text_ood_count": 60,
+        "free_text_ood_pct": 100.0,
+        "canonical_skill_count": 0,
+        "canonical_skill_pct": 0.0,
+        "matched_expected_count": 0,
+        "matched_expected_pct": 0.0,
+        "rssi_dbm": {
+          "n": 119,
+          "min": -54.0,
+          "p50": -53.0,
+          "p95": -53.0,
+          "mean": -53.32,
+          "max": -53.0
+        },
+        "tx_mbps_p50": 234.0,
+        "rx_mbps_p50": 351.0,
+        "cpu_pct_mean": 9.13,
+        "power_mw_mean": 17174.2
+      },
+      "Ours": {
+        "calls": 6,
+        "uplink_kb_total": 211.7,
+        "cloud_error_count": 0,
+        "peak_inflight": 1,
+        "rtt_ms": {
+          "n": 6,
+          "min": 4093.44,
+          "p50": 4874.07,
+          "p95": 6866.7,
+          "mean": 5240.84,
+          "max": 7050.29
+        },
+        "handshake_p50_ms": 1402.51,
+        "event_response_p50_ms": 4889.93,
+        "stale_count": 0,
+        "out_of_order_count": 0,
+        "free_text_ood_count": 0,
+        "free_text_ood_pct": 0.0,
+        "canonical_skill_count": 6,
+        "canonical_skill_pct": 100.0,
+        "matched_expected_count": 6,
+        "matched_expected_pct": 100.0,
+        "rssi_dbm": {
+          "n": 107,
+          "min": -85.0,
+          "p50": -53.0,
+          "p95": -52.3,
+          "mean": -54.0,
+          "max": -52.0
+        },
+        "tx_mbps_p50": 263.3,
+        "rx_mbps_p50": 351.0,
+        "cpu_pct_mean": 8.13,
+        "power_mw_mean": 17132.1
+      },
+      "calls_reduction_x": 10.0,
+      "uplink_reduction_x": 9.28,
+      "gate_section5_pass": true,
+      "b1_samples_preview": [
+        {
+          "tick": 0,
+          "event_id": "E1_pick_corn",
+          "rtt_ms": 2790.81,
+          "stale": false,
+          "content_preview": "Move towards the yellow corn on the left side of the table."
+        },
+        {
+          "tick": 10,
+          "event_id": "E2_place_corn",
+          "rtt_ms": 1095.31,
+          "stale": false,
+          "content_preview": "Move the left hand toward the center woven basket and release the yellow corn into it."
+        },
+        {
+          "tick": 20,
+          "event_id": "E3_switch_bread",
+          "rtt_ms": 1055.38,
+          "stale": false,
+          "content_preview": "Switch to the right arm and move towards the round bread on the right side of the table."
+        },
+        {
+          "tick": 30,
+          "event_id": "E4_midgrasp_abort",
+          "rtt_ms": 1318.14,
+          "stale": false,
+          "content_preview": "Release the object in the right gripper and move towards the home pose."
+        },
+        {
+          "tick": 40,
+          "event_id": "E5_cleanup_can",
+          "rtt_ms": 1025.77,
+          "stale": false,
+          "content_preview": "Move towards the red soda can on the right."
+        },
+        {
+          "tick": 50,
+          "event_id": "E6_urgent_banana",
+          "rtt_ms": 925.53,
+          "stale": false,
+          "content_preview": "Move towards the yellow banana on the left side of the table."
+        }
+      ],
+      "ours_events": [
+        {
+          "tick": 0,
+          "event_id": "E1_pick_corn",
+          "trigger_reason": "initial_event",
+          "rtt_ms": 6315.95,
+          "raw_skill_id": "pick_left_corn",
+          "final_skill_id": "pick_left_corn",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 10,
+          "event_id": "E2_place_corn",
+          "trigger_reason": "intent_change+gripper_change",
+          "rtt_ms": 4665.16,
+          "raw_skill_id": "place_left_basket",
+          "final_skill_id": "place_left_basket",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 20,
+          "event_id": "E3_switch_bread",
+          "trigger_reason": "visual_change+intent_change+gripper_change",
+          "rtt_ms": 4237.19,
+          "raw_skill_id": "pick_right_bread",
+          "final_skill_id": "pick_right_bread",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 30,
+          "event_id": "E4_midgrasp_abort",
+          "trigger_reason": "intent_change+gripper_change",
+          "rtt_ms": 5082.99,
+          "raw_skill_id": "move_to_home",
+          "final_skill_id": "right_arm_safe_lift",
+          "guard_triggered": true,
+          "matched_expected": true
+        },
+        {
+          "tick": 40,
+          "event_id": "E5_cleanup_can",
+          "trigger_reason": "visual_change+intent_change+gripper_change",
+          "rtt_ms": 4093.44,
+          "raw_skill_id": "pick_right_can",
+          "final_skill_id": "pick_right_can",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 50,
+          "event_id": "E6_urgent_banana",
+          "trigger_reason": "visual_change+intent_change",
+          "rtt_ms": 7050.29,
+          "raw_skill_id": "pick_left_banana",
+          "final_skill_id": "pick_left_banana",
+          "guard_triggered": false,
+          "matched_expected": true
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "B1": {
+        "calls": 60,
+        "uplink_kb_total": 1964.2,
+        "cloud_error_count": 0,
+        "peak_inflight": 3,
+        "rtt_ms": {
+          "n": 60,
+          "min": 770.03,
+          "p50": 1041.95,
+          "p95": 2046.48,
+          "mean": 1111.63,
+          "max": 2242.3
+        },
+        "handshake_p50_ms": 158.91,
+        "event_response_p50_ms": null,
+        "stale_count": 2,
+        "out_of_order_count": 2,
+        "free_text_ood_count": 60,
+        "free_text_ood_pct": 100.0,
+        "canonical_skill_count": 0,
+        "canonical_skill_pct": 0.0,
+        "matched_expected_count": 0,
+        "matched_expected_pct": 0.0,
+        "rssi_dbm": {
+          "n": 121,
+          "min": -54.0,
+          "p50": -54.0,
+          "p95": -53.0,
+          "mean": -53.83,
+          "max": -53.0
+        },
+        "tx_mbps_p50": 234.0,
+        "rx_mbps_p50": 351.0,
+        "cpu_pct_mean": 8.61,
+        "power_mw_mean": 17178.6
+      },
+      "Ours": {
+        "calls": 6,
+        "uplink_kb_total": 211.72,
+        "cloud_error_count": 0,
+        "peak_inflight": 1,
+        "rtt_ms": {
+          "n": 6,
+          "min": 1663.65,
+          "p50": 2355.98,
+          "p95": 2548.96,
+          "mean": 2286.66,
+          "max": 2575.36
+        },
+        "handshake_p50_ms": 504.72,
+        "event_response_p50_ms": 2371.38,
+        "stale_count": 0,
+        "out_of_order_count": 0,
+        "free_text_ood_count": 0,
+        "free_text_ood_pct": 0.0,
+        "canonical_skill_count": 6,
+        "canonical_skill_pct": 100.0,
+        "matched_expected_count": 6,
+        "matched_expected_pct": 100.0,
+        "rssi_dbm": {
+          "n": 105,
+          "min": -86.0,
+          "p50": -54.0,
+          "p95": -52.2,
+          "mean": -55.97,
+          "max": -48.0
+        },
+        "tx_mbps_p50": 263.3,
+        "rx_mbps_p50": 351.0,
+        "cpu_pct_mean": 8.63,
+        "power_mw_mean": 17122.5
+      },
+      "calls_reduction_x": 10.0,
+      "uplink_reduction_x": 9.28,
+      "gate_section5_pass": true,
+      "b1_samples_preview": [
+        {
+          "tick": 0,
+          "event_id": "E1_pick_corn",
+          "rtt_ms": 2242.3,
+          "stale": false,
+          "content_preview": "Move the left gripper towards the yellow corn on the left side of the table."
+        },
+        {
+          "tick": 10,
+          "event_id": "E2_place_corn",
+          "rtt_ms": 1022.51,
+          "stale": false,
+          "content_preview": "Move the yellow corn from your left hand towards the center woven basket and release it into the basket."
+        },
+        {
+          "tick": 20,
+          "event_id": "E3_switch_bread",
+          "rtt_ms": 974.31,
+          "stale": false,
+          "content_preview": "Switch to the right arm and move to the round bread on the right side of the table."
+        },
+        {
+          "tick": 30,
+          "event_id": "E4_midgrasp_abort",
+          "rtt_ms": 889.36,
+          "stale": false,
+          "content_preview": "Move both arms to the home position immediately."
+        },
+        {
+          "tick": 40,
+          "event_id": "E5_cleanup_can",
+          "rtt_ms": 1084.68,
+          "stale": false,
+          "content_preview": "Move the right gripper towards the red soda can on the right side of the table."
+        },
+        {
+          "tick": 50,
+          "event_id": "E6_urgent_banana",
+          "rtt_ms": 1998.93,
+          "stale": false,
+          "content_preview": "Move the left gripper to the yellow banana on the left side of the table and pick it up."
+        }
+      ],
+      "ours_events": [
+        {
+          "tick": 0,
+          "event_id": "E1_pick_corn",
+          "trigger_reason": "initial_event",
+          "rtt_ms": 2469.76,
+          "raw_skill_id": "pick_left_corn",
+          "final_skill_id": "pick_left_corn",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 10,
+          "event_id": "E2_place_corn",
+          "trigger_reason": "intent_change+gripper_change",
+          "rtt_ms": 2318.99,
+          "raw_skill_id": "place_left_basket",
+          "final_skill_id": "place_left_basket",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 20,
+          "event_id": "E3_switch_bread",
+          "trigger_reason": "visual_change+intent_change+gripper_change",
+          "rtt_ms": 1663.65,
+          "raw_skill_id": "pick_right_bread",
+          "final_skill_id": "pick_right_bread",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 30,
+          "event_id": "E4_midgrasp_abort",
+          "trigger_reason": "intent_change+gripper_change",
+          "rtt_ms": 2299.22,
+          "raw_skill_id": "move_to_home",
+          "final_skill_id": "right_arm_safe_lift",
+          "guard_triggered": true,
+          "matched_expected": true
+        },
+        {
+          "tick": 40,
+          "event_id": "E5_cleanup_can",
+          "trigger_reason": "visual_change+intent_change+gripper_change",
+          "rtt_ms": 2575.36,
+          "raw_skill_id": "pick_right_can",
+          "final_skill_id": "pick_right_can",
+          "guard_triggered": false,
+          "matched_expected": true
+        },
+        {
+          "tick": 50,
+          "event_id": "E6_urgent_banana",
+          "trigger_reason": "visual_change+intent_change",
+          "rtt_ms": 2392.97,
+          "raw_skill_id": "pick_left_banana",
+          "final_skill_id": "pick_left_banana",
+          "guard_triggered": false,
+          "matched_expected": true
+        }
+      ]
+    }
+  ]
+}
