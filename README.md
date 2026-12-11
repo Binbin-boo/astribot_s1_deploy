@@ -17,7 +17,8 @@
 
 1. **核心目标**：在保留 Astribot S1 原生 `'safe'` 安全模式的前提下，实现跨左右双臂的多技能连续切换（抓取 → 放置 → 跨臂切换 → 原地故障恢复 → 双臂防碰撞让位 → 防夹桌布安全抓取），并精确度量多技能切换的 **TTS（Time-To-Switch）P50 / P95** 构成（云端思考 vs 中途本地调度）。
 2. **V9 最新验证（`real_v9_cleanup_8b.jsonl`）**：`6/6 (100.0%)` 技能路由命中、`0/6` 错误，Total TTS **P50 = `1385.97 ms` / P95 = `2757.58 ms`**，云端思考 Mean `1547.02 ms`（`93.1%`），中途本地调度 Mean `103.70 ms`（`6.2%`，P50 `95.92 ms` / P95 `156.29 ms`）；收尾阶段已还原并锁定基于真实命中点的 4 点桌面仿射矩阵（`rx <= 0.50`）。
-3. **V7 / V8 参考基线**：
+3. **V10 移动底盘 Wi-Fi 抖动实测（[`mobility_jitter/MOBILITY_JITTER_SUMMARY.md`](mobility_jitter/MOBILITY_JITTER_SUMMARY.md)）**：完成方案 1 下 `M0`（静止基线）→ `M1`（`±90°` 转向）→ `M2`（`±0.50 m` 直线往返）→ `M3`（`-70 dBm` 弱信号+多机共存）4 路同步采集；实测 M2 平动切片 1 跳 Wi-Fi 抖动 P95 从 `2.8 ms` 飙升至 **`55.3 ms`**（RTT max `264.0 ms`、丢包 `0.89%`）、HTTPS P95 翻倍至 **`493.1 ms`**，M3 弱信号 TX 速率跌至 `29.3 / 6.0 Mbps`、公网 P99 飙至 `684.2 ms`，而 `Qwen3-VL-8B` 26/26（`100%`）稳定返回（`2.1–4.1 s`）。
+4. **V7 / V8 参考基线**：
    - **V7（[`real_full_switch_v2_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl)）**：`5/5 (100.0%)`，Total TTS P50 = `1561.02 ms` / P95 = `1844.72 ms`（云端思考 95.4%，本地调度 P50 `71.79 ms` / P95 `91.27 ms` 仅占 4.6%）。
    - **V8（[`real_full_switch_v3_guard_8b.jsonl`](artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl)）**：`4/4 (100.0%)`，首次实机验证 `[DUAL-ARM GUARD]` 避让；中途本地调度 P50 `55.36 ms` / P95 `71.60 ms`（0.9%），受单步云端 `14.14 s` 长尾影响 P95 TTS 为 `12759.83 ms`。
 
@@ -29,8 +30,10 @@
 | :--- | :--- | :--- |
 | [`README.md`](README.md) | **给人看** | 仓库总览、文件导航、环境部署与快速复现命令手册 |
 | [`AGENTS.md`](AGENTS.md) | **给 Agent 看** | 硬件/网络拓扑、安全红线、关键代码入口与“每次实验必更新文档+代码”强制规范 |
-| [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md) | 人 / Agent | 从 V0 到 V9 的完整时间线：每次具体改了什么、真实数据对比及每版暴露的问题 |
+| [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md) | 人 / Agent | 从 V0 到 V10 的完整时间线：每次具体改了什么、真实数据对比及每版暴露的问题 |
 | [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md) | 人 / Agent | 多技能切换、快平面恢复、TTS P50/P95 拆解与双臂防碰撞专项总结 |
+| [`mobility_jitter/MOBILITY_JITTER_SUMMARY.md`](mobility_jitter/MOBILITY_JITTER_SUMMARY.md) | 人 / Agent | V10 移动底盘 Wi-Fi 抖动（M0–M3）架构说明、踩坑复盘与全工况指标总表 |
+| [`mobility_jitter/`](mobility_jitter/) | 移动采集套件 | `orin_wifi_probe.py`（Orin 5 线程探测）、`run_mobility_phase.py`（ROS+Orin 同步编排）、`analyze_mobility_jitter.py`（切片统计）与 `'safe'` 底盘自动控制脚本（`sdk_chassis_rotate.py` / `sdk_chassis_linear.py`） |
 | [`qwen_rua_sdk/tabletop_demo_bench.py`](qwen_rua_sdk/tabletop_demo_bench.py) | 核心代码 | 桌面多技能闭环主程序（快平面调度、本地抓握重抓、依赖跳过、MP4 录像、TTS P50/P95、双臂防碰撞守卫） |
 | [`qwen_rua_sdk/sdk_primitives.py`](qwen_rua_sdk/sdk_primitives.py) | 核心代码 | Astribot S1 安全原语封装、工作空间限幅、只读 ROS 快照与 `is_object_held` 判定 |
 | [`qwen_rua_sdk/qwen_rua_runner.py`](qwen_rua_sdk/qwen_rua_runner.py) | 核心代码 | 早期 Qwen RUA → SDK 运动原语执行器与 Shadow 路由基线脚本 |
@@ -41,7 +44,7 @@
 | [`start_s1_camera.sh`](start_s1_camera.sh) | 运维脚本 | 一键启动并守护 Orin (`192.168.0.11`) 头部/腕部压缩相机推流 |
 | [`test_cloud_vlm_api.py`](test_cloud_vlm_api.py) | 基准脚本 | 直连云端 OpenAI 兼容 VLM 接口做实机相机图 10 次 RTT 基准测试 |
 | [`audit_gate2_jsonl.py`](audit_gate2_jsonl.py) | 审计工具 | 只读校验 Gate-2 JSONL 日志完整性与 SHA-256 摘要 |
-| [`artifacts/runs/`](artifacts/runs/) | 实验产物 | 全部实验 JSONL 日志（`qwen_rua_demo/`、`qwen_rua_shadow/`）、现场拍照（`scene_snap/`）与 MP4 录像（`videos/`） |
+| [`artifacts/runs/`](artifacts/runs/) | 实验产物 | 全部实验 JSONL 日志（`qwen_rua_demo/`、`qwen_rua_shadow/`、`mobility_jitter/`）、现场拍照（`scene_snap/`）与 MP4 录像（`videos/`） |
 | [`.env.example`](.env.example) / [`.gitignore`](.gitignore) | 仓库安全 | VLM 凭据模板与密钥隔离规则（真实 `.env` 已被严格忽略，禁止入库） |
 
 ---
@@ -82,6 +85,20 @@ VLM_MODEL="Qwen/Qwen3-VL-8B-Instruct" python qwen_rua_sdk/tabletop_demo_bench.py
   --out artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl
 ```
 
+### 4. 移动工况 Wi-Fi 抖动 4 路同步采集（V10）
+```bash
+# 在同一目录下分阶段采集 M0/M3（静止/弱信号 60s），自动校时 + 合并底盘 ROS 并生成 summary.md
+OUT_DIR=artifacts/runs/mobility_jitter/run_scheme1_honorx50
+python mobility_jitter/run_mobility_phase.py --phase M0 --duration 60 --out-dir "$OUT_DIR"
+
+# （可选）先做 15° 试转 / 0.15 m 试行，再并发执行 M1 (±90° 转向) 或 M2 (±0.5 m 直线往返)
+printf "yes\n" | python mobility_jitter/sdk_chassis_rotate.py --mode trial15 --confirm-real-robot
+printf "yes\n" | python mobility_jitter/sdk_chassis_linear.py --mode trial_lin15 --confirm-real-robot
+
+# 离线重算汇总表
+python mobility_jitter/analyze_mobility_jitter.py --run-dir "$OUT_DIR"
+```
+
 ---
 
 ## 四、系统数据流图（占位）
@@ -91,5 +108,5 @@ VLM_MODEL="Qwen/Qwen3-VL-8B-Instruct" python qwen_rua_sdk/tabletop_demo_bench.py
 ---
 
 ## 五、推荐阅读顺序
-1. **人类协作者**：先看本 [`README.md`](README.md) → 再看 [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md)（了解每轮改动与踩坑）→ 深入指标看 [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md)。
+1. **人类协作者**：先看本 [`README.md`](README.md) → 再看 [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md)（了解每轮改动与踩坑）→ 深入双臂切换看 [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md)，深入移动 Wi-Fi 抖动看 [`mobility_jitter/MOBILITY_JITTER_SUMMARY.md`](mobility_jitter/MOBILITY_JITTER_SUMMARY.md)。
 2. **AI Agent 协作者**：务必优先读取 [`AGENTS.md`](AGENTS.md)，严格遵守安全红线与每次实验后的文档/代码同步更新协议。

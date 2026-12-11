@@ -1,6 +1,6 @@
-# 实验与演进时间线（V0 → V9）
+# 实验与演进时间线（V0 → V10）
 
-> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换与系统延迟优化** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
+> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化与移动底盘 Wi-Fi 链路抖动实测** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
 
 ---
 
@@ -18,6 +18,7 @@
 | **V7** | `01:39–01:45` | [`real_banana_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl)<br>[`real_full_switch_v2_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v2_8b.jsonl) | `Qwen3-VL-8B` / `--held-max 90` + 录像 + TTS | `3258.0 ms`<br>**`1493.3 / 1754.1 ms`** (`0/5` err) | 香蕉成功入篮；全流程玉米+圆面包入篮 (`5/5` 命中)；**Total TTS P50 `1561.02 ms` / P95 `1844.72 ms`**，产出 `668` 帧 MP4；暴露左臂停篮上防碰撞风险 |
 | **V8** | `01:47–02:01` | [`real_full_switch_v3_guard_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_v3_guard_8b.jsonl) | `Qwen3-VL-8B` / 双臂防碰撞实机复测 | `6278.7 / 14143.2 ms` (`0/4` err) | 实机触发 `[DUAL-ARM GUARD]` 在 `1494.31 ms` 内主动撤回停于篮边的左臂（`y=0.196, dist=0.236m`），双臂零碰撞完成圆面包入篮与双侧安全停放；TTS P50 `4004.24 ms` / P95 `12759.83 ms`（本地调度仅 `58.79 ms` / `0.9%`），产出 `865` 帧 MP4 |
 | **V9** | `02:06–02:15` | [`real_v9_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9_cleanup_8b.jsonl)<br>[`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl) | `Qwen3-VL-8B` / 防夹桌布高程 + 本地视觉 XY | `1547.0 / 3093.5 ms` (`0/6` err) | 强制 `GRASP_MIN_Z=0.825`（彻底消除夹桌布）+ `<5 ms` OpenCV XY 定位：`C5` 圆面包与 `C7` 香蕉（0 次重试命中）均顺利入篮，实机触发 `[DUAL-ARM GUARD]`；Total TTS P50 `1385.97 ms` / P95 `2757.58 ms`，产出精选录像 [`20261212_020815_cleanup.mp4`](../artifacts/runs/videos/20261212_020815_cleanup.mp4)（`892` 帧）；并基于 V9b 诊断还原精确 4 点实测仿射矩阵 |
+| **V10** | `02:39–03:45` | [`summary.md`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/summary.md)<br>[`M0..M3_merged.jsonl`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/M2_merged.jsonl) | `Qwen3-VL-8B` / 方案 1 移动 Wi-Fi 抖动（M0–M3） | `1986.7–2895.5 / 4154.4 ms` (`0/26` err) | 新增 [`mobility_jitter/`](../mobility_jitter/MOBILITY_JITTER_SUMMARY.md) 4 路同步采集与 SDK `'safe'` 底盘摆动/直行工具链；实测 M2 直线往返移动切片 1 跳 Wi-Fi 抖动 P95 从 `2.8 ms` 飙至 `55.3 ms`（max `264.0 ms`、丢包 `0.89%`）、HTTPS P95 翻倍至 `493.1 ms`，M3 弱信号 (`-70 dBm`) TX 塌缩至 `29.3 / 6.0 Mbps`、公网 P99 飙至 `684.2 ms`（max `1298 ms`） |
 
 ---
 
@@ -114,6 +115,21 @@
 - **V9b 诊断与收尾修复（[`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl)）**：
   - 尝试用更陡峭的 5 点仿射（`dx/dv = -1.319 mm/px`）追抓后排红罐/玉米时，实测向桌后过冲至 `x=0.575 m` 并碰倒红罐（`3/3` 路由命中、`0/3` 错误，Total TTS P50 `2198.90 ms` / P95 `2512.05 ms`）。
   - 收尾阶段已将 `HEAD_UV_TO_ROBOT_XY` 恢复为基于 V7/V9 真实抓放命中点的 **4 点高精度仿射矩阵**（拟合残差 `0.16–0.90 cm`，且限制 `rx <= 0.50` 防止过冲），通过 `py_compile` 校验，并清理移除了失败的过冲诊断视频 `20261212_021322_cleanup.mp4`，仅保留 `4` 条经校验的成功实机演示视频。
+
+### V10（2026-12-12 02:39–03:45）：移动底盘 Wi-Fi 链路抖动实测（M0 静止 / M1 ±90° 转向 / M2 ±0.5 m 直线往返 / M3 弱信号拥塞）
+- **具体改动**：
+  - 按方案 1（保留 `eth0` / WebUI `:5141` 有线兜底，Orin `wlan0` 接入 5 GHz 热点 `荣耀X50` ch149 `5745 MHz` 并强制 `ping -I wlan0` / `curl --interface wlan0`）搭建 [`mobility_jitter/`](../mobility_jitter/MOBILITY_JITTER_SUMMARY.md) 工具链：
+    - [`orin_wifi_probe.py`](../mobility_jitter/orin_wifi_probe.py)：5 线程采集 `iw dev wlan0 link` (2 Hz)、多目标 `ping` (5 Hz)、轻量 `https_probe` (0.5 Hz)、`Qwen/Qwen3-VL-8B-Instruct` 端到端请求与 `sudo tegrastats` 功耗。
+    - [`run_mobility_phase.py`](../mobility_jitter/run_mobility_phase.py) & [`analyze_mobility_jitter.py`](../mobility_jitter/analyze_mobility_jitter.py)：自动校时（误差 `0.006–0.010 s`）、自动探测 `wlan0` 可达目标（因手机热点与 `10.11.12.0/22` 隔离，自动测 `192.168.194.154` 1 跳网关 + `223.5.5.5` 公网）、并发订阅 ROS `/astribot_chassis/joint_space_states` (5 Hz) 并按静止/移动状态自动切片对比。
+    - [`sdk_chassis_rotate.py`](../mobility_jitter/sdk_chassis_rotate.py) & [`sdk_chassis_linear.py`](../mobility_jitter/sdk_chassis_linear.py)：在 `'safe'` 模式下分别提供 `±90°` 防缠线对称转向（先 `15°` 试转）与 250 Hz `set_joints_velocity` 本体系 `±0.50 m` 往返（先 `+0.15 m` 试跑），并清理首轮 `-135°` 缠线中断残留。
+- **实测成果（[`summary.md`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/summary.md)，详表见 [`MOBILITY_JITTER_SUMMARY.md`](../mobility_jitter/MOBILITY_JITTER_SUMMARY.md)）**：
+  - **M0（60 s 静止基线，2.5 m）**：RSSI P50 `-57.0 dBm`，TX `117.0 / 87.8 Mbps`，1 跳网关 RTT `2.0 / 4.2 / 9.0 ms`（0% 丢包，抖动 P95 `2.8 ms`），HTTPS P50/P95 `216.5 / 266.5 ms`，VLM 8B `6/6`（P50 `2436.1 ms`）。
+  - **M1（60 s `±90°` 对称转向，`172` 静止 / `131` 转动帧）**：回正误差 `-0.062°`；RSSI 随朝向出现 `10 dB` 波动（`-60.0 ~ -50.0 dBm`），移动中 1 跳 RTT P95 由 `4.1` 微升至 `4.8 ms`（max `7.8 ms`），VLM 8B `6/6`（P50 `2377.5 ms`）。
+  - **M2（90 s `±0.50 m` 直线往返，`125` 静止 / `324` 移动帧）**：回原点距离误差 `0.0228 m`；TX 最低降档至 `58.5 Mbps`，1 跳 Wi-Fi 出现 **`0.89%` 丢包 (`445/449`)**，**移动切片 1 跳 RTT P99 飙至 `105.2 ms`、max `264.0 ms`、相邻抖动 P95 从 `2.8` 暴涨至 `55.3 ms`（`19.8×`）**，轻量 HTTPS P95 翻倍至 **`493.1 ms`**（max `607.5 ms`），VLM 8B `8/8`（P50 `2617.8` / P95 `4149.4 ms`）。
+  - **M3（60 s 远端 `-70 dBm` + 2 台手机共存）**：RSSI P50 `-70.0 dBm`，**TX 速率塌缩至 P50 `29.3` / min `6.0 Mbps`**，1 跳 RTT P99 抬升至 `54.4 ms`（max `69.1 ms`），公网上行 P99 飙升至 **`684.2 ms`（max `1298.0 ms`）**，VLM 8B `6/6`（P50 `2088.6 ms`）。
+- **发现与启示**：
+  - `97 KB` 级别高层 VLM 路由在 M0–M3 共 `26/26`（`100%`）成功，真正敏感的是无线平动瞬间的 `100–264 ms` 长尾尖刺（足以击穿单步高频控制周期），证明双平面架构必须在本地保留 Action Chunking 与超时安全兜底。
+  - 开环 250 Hz `set_joints_velocity` 8 段直线往返会累计 `+10.62°` 偏航漂移；后续长距移动若需高航向精度，应接入里程计闭环偏航校正。
 
 ---
 

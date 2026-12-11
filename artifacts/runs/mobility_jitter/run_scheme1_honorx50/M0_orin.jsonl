@@ -1,0 +1,873 @@
+{"ts_ms": 1797015469153, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 1, "rtt_ms": 1.73, "jitter_ms": null, "seq_gap": 0}
+{"ts_ms": 1797015469158, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015469261, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 1, "rtt_ms": 107.0, "jitter_ms": null, "seq_gap": 0}
+{"ts_ms": 1797015469353, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 2, "rtt_ms": 1.63, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015469376, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 2, "rtt_ms": 21.7, "jitter_ms": 85.3, "seq_gap": 0}
+{"ts_ms": 1797015469463, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 95.779, "tcp_ms": 142.809, "tls_ms": 214.741, "ttfb_ms": 298.427, "total_ms": 298.519, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015469555, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 3, "rtt_ms": 2.58, "jitter_ms": 0.95, "seq_gap": 0}
+{"ts_ms": 1797015469577, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 3, "rtt_ms": 21.9, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015469652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015469722, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 7.08, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17184, "temps_c": {"CPU": 58.437, "Tboard": 47.0, "GPU": 54.593, "tj": 58.437}}
+{"ts_ms": 1797015469755, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 4, "rtt_ms": 2.01, "jitter_ms": 0.57, "seq_gap": 0}
+{"ts_ms": 1797015469844, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 4, "rtt_ms": 87.4, "jitter_ms": 65.5, "seq_gap": 0}
+{"ts_ms": 1797015469955, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 5, "rtt_ms": 1.75, "jitter_ms": 0.26, "seq_gap": 0}
+{"ts_ms": 1797015470001, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 5, "rtt_ms": 44.1, "jitter_ms": 43.3, "seq_gap": 0}
+{"ts_ms": 1797015470153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 234.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015470157, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 6, "rtt_ms": 2.76, "jitter_ms": 1.01, "seq_gap": 0}
+{"ts_ms": 1797015470204, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 6, "rtt_ms": 47.4, "jitter_ms": 3.3, "seq_gap": 0}
+{"ts_ms": 1797015470242, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 12.17, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3105, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17864, "temps_c": {"CPU": 59.031, "Tboard": 47.0, "GPU": 55.093, "tj": 59.031}}
+{"ts_ms": 1797015470358, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 7, "rtt_ms": 2.26, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015470421, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 7, "rtt_ms": 64.1, "jitter_ms": 16.7, "seq_gap": 0}
+{"ts_ms": 1797015470559, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 8, "rtt_ms": 2.86, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015470601, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 8, "rtt_ms": 43.9, "jitter_ms": 20.2, "seq_gap": 0}
+{"ts_ms": 1797015470653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015470761, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 9, "rtt_ms": 4.19, "jitter_ms": 1.33, "seq_gap": 0}
+{"ts_ms": 1797015470762, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 11.5, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17524, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.656, "tj": 58.375}}
+{"ts_ms": 1797015470804, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 9, "rtt_ms": 45.2, "jitter_ms": 1.3, "seq_gap": 0}
+{"ts_ms": 1797015470961, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 10, "rtt_ms": 3.11, "jitter_ms": 1.08, "seq_gap": 0}
+{"ts_ms": 1797015471001, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 10, "rtt_ms": 42.5, "jitter_ms": 2.7, "seq_gap": 0}
+{"ts_ms": 1797015471152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015471162, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 11, "rtt_ms": 4.18, "jitter_ms": 1.07, "seq_gap": 0}
+{"ts_ms": 1797015471201, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 11, "rtt_ms": 42.7, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015471282, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 8.17, "cpu_max_pct": 27, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.468, "tj": 58.375}}
+{"ts_ms": 1797015471360, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 12, "rtt_ms": 1.99, "jitter_ms": 2.19, "seq_gap": 0}
+{"ts_ms": 1797015471380, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 12, "rtt_ms": 20.4, "jitter_ms": 22.3, "seq_gap": 0}
+{"ts_ms": 1797015471393, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 39.037, "tcp_ms": 87.543, "tls_ms": 157.656, "ttfb_ms": 231.026, "total_ms": 231.113, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015471562, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 13, "rtt_ms": 3.33, "jitter_ms": 1.34, "seq_gap": 0}
+{"ts_ms": 1797015471602, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 13, "rtt_ms": 42.3, "jitter_ms": 21.9, "seq_gap": 0}
+{"ts_ms": 1797015471653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015471763, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 14, "rtt_ms": 3.93, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015471803, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 6.67, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.875, "Tboard": 47.0, "GPU": 54.937, "tj": 58.875}}
+{"ts_ms": 1797015471804, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 14, "rtt_ms": 43.8, "jitter_ms": 1.5, "seq_gap": 0}
+{"ts_ms": 1797015471962, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 15, "rtt_ms": 2.92, "jitter_ms": 1.01, "seq_gap": 0}
+{"ts_ms": 1797015472003, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 15, "rtt_ms": 41.1, "jitter_ms": 2.7, "seq_gap": 0}
+{"ts_ms": 1797015472152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015472163, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 16, "rtt_ms": 2.02, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015472203, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 16, "rtt_ms": 41.9, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015472323, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.5, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.468, "Tboard": 47.0, "GPU": 54.656, "tj": 58.406}}
+{"ts_ms": 1797015472363, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 17, "rtt_ms": 2.25, "jitter_ms": 0.23, "seq_gap": 0}
+{"ts_ms": 1797015472401, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 17, "rtt_ms": 38.5, "jitter_ms": 3.4, "seq_gap": 0}
+{"ts_ms": 1797015472563, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 18, "rtt_ms": 1.9, "jitter_ms": 0.35, "seq_gap": 0}
+{"ts_ms": 1797015472603, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 18, "rtt_ms": 40.5, "jitter_ms": 2.0, "seq_gap": 0}
+{"ts_ms": 1797015472652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015472765, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 19, "rtt_ms": 2.45, "jitter_ms": 0.55, "seq_gap": 0}
+{"ts_ms": 1797015472786, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 19, "rtt_ms": 22.3, "jitter_ms": 18.2, "seq_gap": 0}
+{"ts_ms": 1797015472843, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 8.42, "cpu_max_pct": 24, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.406, "Tboard": 47.0, "GPU": 54.468, "tj": 58.406}}
+{"ts_ms": 1797015472965, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 20, "rtt_ms": 1.75, "jitter_ms": 0.7, "seq_gap": 0}
+{"ts_ms": 1797015472985, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 20, "rtt_ms": 20.5, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015473154, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015473166, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 21, "rtt_ms": 1.33, "jitter_ms": 0.42, "seq_gap": 0}
+{"ts_ms": 1797015473200, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 21, "rtt_ms": 35.4, "jitter_ms": 14.9, "seq_gap": 0}
+{"ts_ms": 1797015473364, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3419, "ram_total_mb": 62782, "cpu_avg_pct": 13.92, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.687, "Tboard": 47.0, "GPU": 55.0, "tj": 58.906}}
+{"ts_ms": 1797015473367, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 22, "rtt_ms": 2.04, "jitter_ms": 0.71, "seq_gap": 0}
+{"ts_ms": 1797015473381, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.31, "tcp_ms": 63.865, "tls_ms": 133.257, "ttfb_ms": 210.845, "total_ms": 218.164, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015473387, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 22, "rtt_ms": 21.9, "jitter_ms": 13.5, "seq_gap": 0}
+{"ts_ms": 1797015473567, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 23, "rtt_ms": 2.12, "jitter_ms": 0.08, "seq_gap": 0}
+{"ts_ms": 1797015473621, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 23, "rtt_ms": 53.9, "jitter_ms": 32.0, "seq_gap": 0}
+{"ts_ms": 1797015473652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015473767, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 24, "rtt_ms": 1.22, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015473800, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 24, "rtt_ms": 32.4, "jitter_ms": 21.5, "seq_gap": 0}
+{"ts_ms": 1797015473884, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 11.0, "cpu_max_pct": 30, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17186, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 54.625, "tj": 58.343}}
+{"ts_ms": 1797015473969, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 25, "rtt_ms": 2.32, "jitter_ms": 1.1, "seq_gap": 0}
+{"ts_ms": 1797015473990, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 25, "rtt_ms": 21.0, "jitter_ms": 11.4, "seq_gap": 0}
+{"ts_ms": 1797015474152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015474168, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 26, "rtt_ms": 1.5, "jitter_ms": 0.82, "seq_gap": 0}
+{"ts_ms": 1797015474200, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 26, "rtt_ms": 31.6, "jitter_ms": 10.6, "seq_gap": 0}
+{"ts_ms": 1797015474369, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 27, "rtt_ms": 1.85, "jitter_ms": 0.35, "seq_gap": 0}
+{"ts_ms": 1797015474404, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 6.25, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.781, "Tboard": 47.0, "GPU": 54.562, "tj": 58.781}}
+{"ts_ms": 1797015474422, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 27, "rtt_ms": 52.2, "jitter_ms": 20.6, "seq_gap": 0}
+{"ts_ms": 1797015474572, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 28, "rtt_ms": 3.29, "jitter_ms": 1.44, "seq_gap": 0}
+{"ts_ms": 1797015474622, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 28, "rtt_ms": 51.7, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015474653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015474771, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 29, "rtt_ms": 1.95, "jitter_ms": 1.34, "seq_gap": 0}
+{"ts_ms": 1797015474822, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 29, "rtt_ms": 50.8, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015474925, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 6.42, "cpu_max_pct": 18, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.75, "Tboard": 47.0, "GPU": 54.875, "tj": 58.75}}
+{"ts_ms": 1797015474974, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 30, "rtt_ms": 3.75, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015475007, "phase": "M0", "stream": "vlm_e2e", "idx": 1, "model": "Qwen/Qwen3-VL-8B-Instruct", "http_status": 200, "rtt_ms": 2418.24, "uplink_kb": 97.19, "parsed_json_ok": true, "skill_id": "idle_no_target", "cloud_error": false, "error": "", "dns_ms": 22.032, "tcp_ms": 74.9, "tls_ms": 145.711, "ttfb_ms": 145.885}
+{"ts_ms": 1797015475020, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 30, "rtt_ms": 47.7, "jitter_ms": 3.1, "seq_gap": 0}
+{"ts_ms": 1797015475152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015475173, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 31, "rtt_ms": 1.3, "jitter_ms": 2.45, "seq_gap": 0}
+{"ts_ms": 1797015475199, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 31, "rtt_ms": 27.5, "jitter_ms": 20.2, "seq_gap": 0}
+{"ts_ms": 1797015475375, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 32, "rtt_ms": 3.32, "jitter_ms": 2.02, "seq_gap": 0}
+{"ts_ms": 1797015475395, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 32, "rtt_ms": 22.1, "jitter_ms": 5.4, "seq_gap": 0}
+{"ts_ms": 1797015475414, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 39.089, "tcp_ms": 94.479, "tls_ms": 174.349, "ttfb_ms": 245.54, "total_ms": 251.475, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015475445, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 6.25, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.687, "tj": 58.562}}
+{"ts_ms": 1797015475575, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 33, "rtt_ms": 2.49, "jitter_ms": 0.83, "seq_gap": 0}
+{"ts_ms": 1797015475602, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 33, "rtt_ms": 29.2, "jitter_ms": 7.1, "seq_gap": 0}
+{"ts_ms": 1797015475652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 87.8, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015475776, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 34, "rtt_ms": 2.38, "jitter_ms": 0.11, "seq_gap": 0}
+{"ts_ms": 1797015475804, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 34, "rtt_ms": 30.2, "jitter_ms": 1.0, "seq_gap": 0}
+{"ts_ms": 1797015475966, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 6.0, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.406, "Tboard": 47.0, "GPU": 54.625, "tj": 58.406}}
+{"ts_ms": 1797015475977, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 35, "rtt_ms": 3.24, "jitter_ms": 0.86, "seq_gap": 0}
+{"ts_ms": 1797015476020, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 35, "rtt_ms": 46.1, "jitter_ms": 15.9, "seq_gap": 0}
+{"ts_ms": 1797015476152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015476176, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 36, "rtt_ms": 1.7, "jitter_ms": 1.54, "seq_gap": 0}
+{"ts_ms": 1797015476281, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 36, "rtt_ms": 108.0, "jitter_ms": 61.9, "seq_gap": 0}
+{"ts_ms": 1797015476378, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 37, "rtt_ms": 2.4, "jitter_ms": 0.7, "seq_gap": 0}
+{"ts_ms": 1797015476401, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 37, "rtt_ms": 27.7, "jitter_ms": 80.3, "seq_gap": 0}
+{"ts_ms": 1797015476487, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 17.25, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3342, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 18101, "temps_c": {"CPU": 58.687, "Tboard": 47.0, "GPU": 54.562, "tj": 58.687}}
+{"ts_ms": 1797015476578, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 38, "rtt_ms": 2.31, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015476621, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 38, "rtt_ms": 46.7, "jitter_ms": 19.0, "seq_gap": 0}
+{"ts_ms": 1797015476652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015476779, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 39, "rtt_ms": 2.23, "jitter_ms": 0.08, "seq_gap": 0}
+{"ts_ms": 1797015476882, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 39, "rtt_ms": 106.0, "jitter_ms": 59.3, "seq_gap": 0}
+{"ts_ms": 1797015476980, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 40, "rtt_ms": 2.35, "jitter_ms": 0.12, "seq_gap": 0}
+{"ts_ms": 1797015477008, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.17, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17190, "temps_c": {"CPU": 58.25, "Tboard": 47.0, "GPU": 54.906, "tj": 58.25}}
+{"ts_ms": 1797015477023, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 40, "rtt_ms": 47.1, "jitter_ms": 58.9, "seq_gap": 0}
+{"ts_ms": 1797015477152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015477180, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 41, "rtt_ms": 2.1, "jitter_ms": 0.25, "seq_gap": 0}
+{"ts_ms": 1797015477201, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 41, "rtt_ms": 26.1, "jitter_ms": 21.0, "seq_gap": 0}
+{"ts_ms": 1797015477377, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.509, "tcp_ms": 70.329, "tls_ms": 139.754, "ttfb_ms": 211.608, "total_ms": 215.412, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015477380, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 42, "rtt_ms": 1.33, "jitter_ms": 0.77, "seq_gap": 0}
+{"ts_ms": 1797015477394, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 42, "rtt_ms": 18.4, "jitter_ms": 7.7, "seq_gap": 0}
+{"ts_ms": 1797015477528, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.08, "cpu_max_pct": 16, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.593, "tj": 58.562}}
+{"ts_ms": 1797015477580, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 43, "rtt_ms": 1.69, "jitter_ms": 0.36, "seq_gap": 0}
+{"ts_ms": 1797015477620, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 43, "rtt_ms": 43.8, "jitter_ms": 25.4, "seq_gap": 0}
+{"ts_ms": 1797015477652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015477781, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 44, "rtt_ms": 1.45, "jitter_ms": 0.24, "seq_gap": 0}
+{"ts_ms": 1797015477882, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 44, "rtt_ms": 105.0, "jitter_ms": 61.2, "seq_gap": 0}
+{"ts_ms": 1797015477982, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 45, "rtt_ms": 1.71, "jitter_ms": 0.26, "seq_gap": 0}
+{"ts_ms": 1797015478021, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 45, "rtt_ms": 43.4, "jitter_ms": 61.6, "seq_gap": 0}
+{"ts_ms": 1797015478049, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 6.5, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.562, "tj": 58.593}}
+{"ts_ms": 1797015478152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015478183, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 46, "rtt_ms": 1.82, "jitter_ms": 0.11, "seq_gap": 0}
+{"ts_ms": 1797015478221, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 46, "rtt_ms": 43.6, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015478384, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 47, "rtt_ms": 1.9, "jitter_ms": 0.08, "seq_gap": 0}
+{"ts_ms": 1797015478480, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 47, "rtt_ms": 102.0, "jitter_ms": 58.4, "seq_gap": 0}
+{"ts_ms": 1797015478569, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 12.33, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17524, "temps_c": {"CPU": 58.437, "Tboard": 47.0, "GPU": 54.812, "tj": 58.437}}
+{"ts_ms": 1797015478585, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 48, "rtt_ms": 1.73, "jitter_ms": 0.17, "seq_gap": 0}
+{"ts_ms": 1797015478622, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 48, "rtt_ms": 42.4, "jitter_ms": 59.6, "seq_gap": 0}
+{"ts_ms": 1797015478652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015478787, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 49, "rtt_ms": 2.31, "jitter_ms": 0.58, "seq_gap": 0}
+{"ts_ms": 1797015478822, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 49, "rtt_ms": 42.2, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015478987, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 50, "rtt_ms": 1.73, "jitter_ms": 0.58, "seq_gap": 0}
+{"ts_ms": 1797015479000, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 50, "rtt_ms": 19.5, "jitter_ms": 22.7, "seq_gap": 0}
+{"ts_ms": 1797015479089, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.0, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.156, "Tboard": 47.0, "GPU": 54.656, "tj": 58.406}}
+{"ts_ms": 1797015479153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -58.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015479188, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 51, "rtt_ms": 1.51, "jitter_ms": 0.22, "seq_gap": 0}
+{"ts_ms": 1797015479203, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 51, "rtt_ms": 22.8, "jitter_ms": 3.3, "seq_gap": 0}
+{"ts_ms": 1797015479389, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 52, "rtt_ms": 1.6, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015479397, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.383, "tcp_ms": 72.393, "tls_ms": 156.592, "ttfb_ms": 227.588, "total_ms": 234.861, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015479399, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 52, "rtt_ms": 17.5, "jitter_ms": 5.3, "seq_gap": 0}
+{"ts_ms": 1797015479590, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 53, "rtt_ms": 1.75, "jitter_ms": 0.15, "seq_gap": 0}
+{"ts_ms": 1797015479604, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 53, "rtt_ms": 22.5, "jitter_ms": 5.0, "seq_gap": 0}
+{"ts_ms": 1797015479610, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 17.67, "cpu_max_pct": 37, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.406, "Tboard": 47.0, "GPU": 54.406, "tj": 58.406}}
+{"ts_ms": 1797015479652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015479791, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 54, "rtt_ms": 1.84, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015479822, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 54, "rtt_ms": 39.2, "jitter_ms": 16.7, "seq_gap": 0}
+{"ts_ms": 1797015479994, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 55, "rtt_ms": 3.94, "jitter_ms": 2.1, "seq_gap": 0}
+{"ts_ms": 1797015480080, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 55, "rtt_ms": 97.3, "jitter_ms": 58.1, "seq_gap": 0}
+{"ts_ms": 1797015480131, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 7.83, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17190, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.843, "tj": 58.281}}
+{"ts_ms": 1797015480152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015480192, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 56, "rtt_ms": 2.19, "jitter_ms": 1.75, "seq_gap": 0}
+{"ts_ms": 1797015480221, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 56, "rtt_ms": 38.4, "jitter_ms": 58.9, "seq_gap": 0}
+{"ts_ms": 1797015480392, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 57, "rtt_ms": 1.46, "jitter_ms": 0.73, "seq_gap": 0}
+{"ts_ms": 1797015480422, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 57, "rtt_ms": 38.7, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015480593, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 58, "rtt_ms": 1.42, "jitter_ms": 0.04, "seq_gap": 0}
+{"ts_ms": 1797015480621, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 58, "rtt_ms": 36.6, "jitter_ms": 2.1, "seq_gap": 0}
+{"ts_ms": 1797015480652, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 18, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.593, "tj": 58.562}}
+{"ts_ms": 1797015480652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015480794, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 59, "rtt_ms": 2.13, "jitter_ms": 0.71, "seq_gap": 0}
+{"ts_ms": 1797015480824, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 59, "rtt_ms": 39.1, "jitter_ms": 2.5, "seq_gap": 0}
+{"ts_ms": 1797015480994, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 60, "rtt_ms": 1.41, "jitter_ms": 0.72, "seq_gap": 0}
+{"ts_ms": 1797015481080, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 60, "rtt_ms": 94.5, "jitter_ms": 55.4, "seq_gap": 0}
+{"ts_ms": 1797015481152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015481172, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.75, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.5, "tj": 58.718}}
+{"ts_ms": 1797015481196, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 61, "rtt_ms": 2.48, "jitter_ms": 1.07, "seq_gap": 0}
+{"ts_ms": 1797015481210, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 61, "rtt_ms": 25.1, "jitter_ms": 69.4, "seq_gap": 0}
+{"ts_ms": 1797015481382, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.415, "tcp_ms": 71.202, "tls_ms": 142.623, "ttfb_ms": 212.698, "total_ms": 219.849, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015481395, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 62, "rtt_ms": 1.56, "jitter_ms": 0.92, "seq_gap": 0}
+{"ts_ms": 1797015481404, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 62, "rtt_ms": 18.3, "jitter_ms": 6.8, "seq_gap": 0}
+{"ts_ms": 1797015481597, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 63, "rtt_ms": 2.04, "jitter_ms": 0.48, "seq_gap": 0}
+{"ts_ms": 1797015481652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015481693, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 6.25, "cpu_max_pct": 16, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6807, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16723, "temps_c": {"CPU": 58.406, "Tboard": 47.0, "GPU": 54.75, "tj": 58.406}}
+{"ts_ms": 1797015481700, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 63, "rtt_ms": 114.0, "jitter_ms": 95.7, "seq_gap": 0}
+{"ts_ms": 1797015481797, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 64, "rtt_ms": 1.61, "jitter_ms": 0.43, "seq_gap": 0}
+{"ts_ms": 1797015481821, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 64, "rtt_ms": 33.6, "jitter_ms": 80.4, "seq_gap": 0}
+{"ts_ms": 1797015481998, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 65, "rtt_ms": 1.67, "jitter_ms": 0.06, "seq_gap": 0}
+{"ts_ms": 1797015482040, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 65, "rtt_ms": 52.5, "jitter_ms": 18.9, "seq_gap": 0}
+{"ts_ms": 1797015482153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015482199, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 66, "rtt_ms": 1.84, "jitter_ms": 0.17, "seq_gap": 0}
+{"ts_ms": 1797015482214, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 11.42, "cpu_max_pct": 24, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17186, "temps_c": {"CPU": 58.781, "Tboard": 47.0, "GPU": 54.843, "tj": 58.843}}
+{"ts_ms": 1797015482220, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 66, "rtt_ms": 32.5, "jitter_ms": 20.0, "seq_gap": 0}
+{"ts_ms": 1797015482402, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 67, "rtt_ms": 3.51, "jitter_ms": 1.67, "seq_gap": 0}
+{"ts_ms": 1797015482410, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 67, "rtt_ms": 21.8, "jitter_ms": 10.7, "seq_gap": 0}
+{"ts_ms": 1797015482601, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 68, "rtt_ms": 2.29, "jitter_ms": 1.22, "seq_gap": 0}
+{"ts_ms": 1797015482621, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 68, "rtt_ms": 31.6, "jitter_ms": 9.8, "seq_gap": 0}
+{"ts_ms": 1797015482653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015482734, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 14.83, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17623, "temps_c": {"CPU": 58.656, "Tboard": 47.0, "GPU": 54.656, "tj": 58.656}}
+{"ts_ms": 1797015482801, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 69, "rtt_ms": 1.55, "jitter_ms": 0.74, "seq_gap": 0}
+{"ts_ms": 1797015482809, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 69, "rtt_ms": 18.4, "jitter_ms": 13.2, "seq_gap": 0}
+{"ts_ms": 1797015483003, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 70, "rtt_ms": 2.88, "jitter_ms": 1.33, "seq_gap": 0}
+{"ts_ms": 1797015483041, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 70, "rtt_ms": 50.2, "jitter_ms": 31.8, "seq_gap": 0}
+{"ts_ms": 1797015483153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015483203, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 71, "rtt_ms": 2.11, "jitter_ms": 0.77, "seq_gap": 0}
+{"ts_ms": 1797015483208, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 71, "rtt_ms": 17.9, "jitter_ms": 32.3, "seq_gap": 0}
+{"ts_ms": 1797015483254, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3419, "ram_total_mb": 62782, "cpu_avg_pct": 7.25, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.531, "tj": 58.375}}
+{"ts_ms": 1797015483397, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.646, "tcp_ms": 70.753, "tls_ms": 150.037, "ttfb_ms": 234.21, "total_ms": 234.293, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015483404, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 72, "rtt_ms": 2.17, "jitter_ms": 0.06, "seq_gap": 0}
+{"ts_ms": 1797015483413, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 72, "rtt_ms": 21.4, "jitter_ms": 3.5, "seq_gap": 0}
+{"ts_ms": 1797015483605, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 73, "rtt_ms": 2.51, "jitter_ms": 0.34, "seq_gap": 0}
+{"ts_ms": 1797015483622, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 73, "rtt_ms": 30.2, "jitter_ms": 8.8, "seq_gap": 0}
+{"ts_ms": 1797015483652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015483775, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 7.0, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.656, "Tboard": 47.0, "GPU": 54.75, "tj": 58.656}}
+{"ts_ms": 1797015483804, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 74, "rtt_ms": 1.36, "jitter_ms": 1.15, "seq_gap": 0}
+{"ts_ms": 1797015483824, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 74, "rtt_ms": 31.6, "jitter_ms": 1.4, "seq_gap": 0}
+{"ts_ms": 1797015484005, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 75, "rtt_ms": 1.74, "jitter_ms": 0.38, "seq_gap": 0}
+{"ts_ms": 1797015484040, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 75, "rtt_ms": 46.7, "jitter_ms": 15.1, "seq_gap": 0}
+{"ts_ms": 1797015484152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015484206, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 76, "rtt_ms": 1.72, "jitter_ms": 0.02, "seq_gap": 0}
+{"ts_ms": 1797015484241, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 76, "rtt_ms": 47.2, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015484295, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.656, "tj": 58.375}}
+{"ts_ms": 1797015484407, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 77, "rtt_ms": 1.9, "jitter_ms": 0.18, "seq_gap": 0}
+{"ts_ms": 1797015484444, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 77, "rtt_ms": 49.6, "jitter_ms": 2.4, "seq_gap": 0}
+{"ts_ms": 1797015484608, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 78, "rtt_ms": 1.85, "jitter_ms": 0.05, "seq_gap": 0}
+{"ts_ms": 1797015484642, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 78, "rtt_ms": 47.7, "jitter_ms": 1.9, "seq_gap": 0}
+{"ts_ms": 1797015484652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015484809, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 79, "rtt_ms": 1.53, "jitter_ms": 0.32, "seq_gap": 0}
+{"ts_ms": 1797015484815, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 6.58, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.843, "tj": 58.625}}
+{"ts_ms": 1797015484841, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 79, "rtt_ms": 45.1, "jitter_ms": 2.6, "seq_gap": 0}
+{"ts_ms": 1797015485011, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 80, "rtt_ms": 2.49, "jitter_ms": 0.96, "seq_gap": 0}
+{"ts_ms": 1797015485042, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 80, "rtt_ms": 46.0, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015485152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015485213, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 81, "rtt_ms": 3.44, "jitter_ms": 0.95, "seq_gap": 0}
+{"ts_ms": 1797015485215, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 81, "rtt_ms": 19.6, "jitter_ms": 26.4, "seq_gap": 0}
+{"ts_ms": 1797015485336, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3427, "ram_total_mb": 62782, "cpu_avg_pct": 13.42, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.75, "Tboard": 47.0, "GPU": 54.625, "tj": 58.75}}
+{"ts_ms": 1797015485381, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.391, "tcp_ms": 71.763, "tls_ms": 142.951, "ttfb_ms": 216.172, "total_ms": 218.342, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015485412, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 82, "rtt_ms": 2.05, "jitter_ms": 1.39, "seq_gap": 0}
+{"ts_ms": 1797015485415, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 82, "rtt_ms": 19.2, "jitter_ms": 0.4, "seq_gap": 0}
+{"ts_ms": 1797015485612, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 83, "rtt_ms": 1.79, "jitter_ms": 0.26, "seq_gap": 0}
+{"ts_ms": 1797015485641, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 83, "rtt_ms": 44.6, "jitter_ms": 25.4, "seq_gap": 0}
+{"ts_ms": 1797015485652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015485813, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 84, "rtt_ms": 1.5, "jitter_ms": 0.29, "seq_gap": 0}
+{"ts_ms": 1797015485841, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 84, "rtt_ms": 43.2, "jitter_ms": 1.4, "seq_gap": 0}
+{"ts_ms": 1797015485857, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 10.67, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17524, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 54.593, "tj": 58.343}}
+{"ts_ms": 1797015486014, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 85, "rtt_ms": 1.84, "jitter_ms": 0.34, "seq_gap": 0}
+{"ts_ms": 1797015486040, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 85, "rtt_ms": 41.8, "jitter_ms": 1.4, "seq_gap": 0}
+{"ts_ms": 1797015486080, "phase": "M0", "stream": "vlm_e2e", "idx": 2, "model": "Qwen/Qwen3-VL-8B-Instruct", "http_status": 200, "rtt_ms": 3745.96, "uplink_kb": 97.19, "parsed_json_ok": true, "skill_id": "idle_no_target", "cloud_error": false, "error": "", "dns_ms": 1.4, "tcp_ms": 60.404, "tls_ms": 139.356, "ttfb_ms": 139.53}
+{"ts_ms": 1797015486152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015486215, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 86, "rtt_ms": 2.11, "jitter_ms": 0.27, "seq_gap": 0}
+{"ts_ms": 1797015486241, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 86, "rtt_ms": 43.4, "jitter_ms": 1.6, "seq_gap": 0}
+{"ts_ms": 1797015486378, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 6.42, "cpu_max_pct": 18, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.531, "Tboard": 47.0, "GPU": 54.531, "tj": 58.531}}
+{"ts_ms": 1797015486415, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 87, "rtt_ms": 1.65, "jitter_ms": 0.46, "seq_gap": 0}
+{"ts_ms": 1797015486540, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 87, "rtt_ms": 142.0, "jitter_ms": 98.6, "seq_gap": 0}
+{"ts_ms": 1797015486617, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 88, "rtt_ms": 2.19, "jitter_ms": 0.54, "seq_gap": 0}
+{"ts_ms": 1797015486640, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 88, "rtt_ms": 41.1, "jitter_ms": 100.9, "seq_gap": 0}
+{"ts_ms": 1797015486652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015486817, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 89, "rtt_ms": 1.47, "jitter_ms": 0.72, "seq_gap": 0}
+{"ts_ms": 1797015486840, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 89, "rtt_ms": 39.9, "jitter_ms": 1.2, "seq_gap": 0}
+{"ts_ms": 1797015486899, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 6.83, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.656, "Tboard": 47.0, "GPU": 54.75, "tj": 58.656}}
+{"ts_ms": 1797015487019, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 90, "rtt_ms": 2.75, "jitter_ms": 1.28, "seq_gap": 0}
+{"ts_ms": 1797015487062, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 90, "rtt_ms": 61.0, "jitter_ms": 21.1, "seq_gap": 0}
+{"ts_ms": 1797015487152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015487219, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 91, "rtt_ms": 1.81, "jitter_ms": 0.94, "seq_gap": 0}
+{"ts_ms": 1797015487223, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 91, "rtt_ms": 22.3, "jitter_ms": 38.7, "seq_gap": 0}
+{"ts_ms": 1797015487383, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.497, "tcp_ms": 70.761, "tls_ms": 142.355, "ttfb_ms": 216.738, "total_ms": 220.927, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015487419, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 8.17, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.437, "Tboard": 47.0, "GPU": 54.593, "tj": 58.437}}
+{"ts_ms": 1797015487420, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 92, "rtt_ms": 2.04, "jitter_ms": 0.23, "seq_gap": 0}
+{"ts_ms": 1797015487423, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 92, "rtt_ms": 21.3, "jitter_ms": 1.0, "seq_gap": 0}
+{"ts_ms": 1797015487620, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 93, "rtt_ms": 1.93, "jitter_ms": 0.11, "seq_gap": 0}
+{"ts_ms": 1797015487642, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 93, "rtt_ms": 40.3, "jitter_ms": 19.0, "seq_gap": 0}
+{"ts_ms": 1797015487651, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015487820, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 94, "rtt_ms": 1.62, "jitter_ms": 0.31, "seq_gap": 0}
+{"ts_ms": 1797015487841, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 94, "rtt_ms": 38.3, "jitter_ms": 2.0, "seq_gap": 0}
+{"ts_ms": 1797015487939, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 7.42, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 55.0, "tj": 58.375}}
+{"ts_ms": 1797015488022, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 95, "rtt_ms": 2.16, "jitter_ms": 0.54, "seq_gap": 0}
+{"ts_ms": 1797015488101, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 95, "rtt_ms": 98.3, "jitter_ms": 60.0, "seq_gap": 0}
+{"ts_ms": 1797015488151, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 234.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015488222, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 96, "rtt_ms": 1.87, "jitter_ms": 0.29, "seq_gap": 0}
+{"ts_ms": 1797015488240, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 96, "rtt_ms": 36.8, "jitter_ms": 61.5, "seq_gap": 0}
+{"ts_ms": 1797015488430, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 97, "rtt_ms": 8.98, "jitter_ms": 7.11, "seq_gap": 0}
+{"ts_ms": 1797015488441, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 97, "rtt_ms": 36.0, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015488460, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 16.33, "cpu_max_pct": 33, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3342, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 18101, "temps_c": {"CPU": 58.468, "Tboard": 47.0, "GPU": 54.656, "tj": 58.468}}
+{"ts_ms": 1797015488628, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 98, "rtt_ms": 6.78, "jitter_ms": 2.2, "seq_gap": 0}
+{"ts_ms": 1797015488652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015488741, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 98, "rtt_ms": 136.0, "jitter_ms": 100.0, "seq_gap": 0}
+{"ts_ms": 1797015488825, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 99, "rtt_ms": 2.32, "jitter_ms": 4.46, "seq_gap": 0}
+{"ts_ms": 1797015488841, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 99, "rtt_ms": 35.7, "jitter_ms": 100.3, "seq_gap": 0}
+{"ts_ms": 1797015488980, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 7.92, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17291, "temps_c": {"CPU": 58.468, "Tboard": 47.0, "GPU": 54.562, "tj": 58.343}}
+{"ts_ms": 1797015489028, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 100, "rtt_ms": 4.81, "jitter_ms": 2.49, "seq_gap": 0}
+{"ts_ms": 1797015489064, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 100, "rtt_ms": 57.7, "jitter_ms": 22.0, "seq_gap": 0}
+{"ts_ms": 1797015489152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015489225, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 101, "rtt_ms": 1.58, "jitter_ms": 3.23, "seq_gap": 0}
+{"ts_ms": 1797015489228, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 101, "rtt_ms": 21.5, "jitter_ms": 36.2, "seq_gap": 0}
+{"ts_ms": 1797015489361, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.493, "tcp_ms": 67.19, "tls_ms": 130.699, "ttfb_ms": 199.89, "total_ms": 199.983, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015489427, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 102, "rtt_ms": 2.72, "jitter_ms": 1.14, "seq_gap": 0}
+{"ts_ms": 1797015489430, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 102, "rtt_ms": 22.3, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015489500, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.5, "Tboard": 47.0, "GPU": 54.906, "tj": 58.5}}
+{"ts_ms": 1797015489628, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 103, "rtt_ms": 2.1, "jitter_ms": 0.62, "seq_gap": 0}
+{"ts_ms": 1797015489652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015489781, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 103, "rtt_ms": 173.0, "jitter_ms": 150.7, "seq_gap": 0}
+{"ts_ms": 1797015489828, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 104, "rtt_ms": 1.86, "jitter_ms": 0.24, "seq_gap": 0}
+{"ts_ms": 1797015489830, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 104, "rtt_ms": 21.2, "jitter_ms": 151.8, "seq_gap": 0}
+{"ts_ms": 1797015490021, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 6.67, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.218, "Tboard": 47.0, "GPU": 54.406, "tj": 58.531}}
+{"ts_ms": 1797015490032, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 105, "rtt_ms": 4.44, "jitter_ms": 2.58, "seq_gap": 0}
+{"ts_ms": 1797015490061, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 105, "rtt_ms": 51.6, "jitter_ms": 30.4, "seq_gap": 0}
+{"ts_ms": 1797015490152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015490229, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 106, "rtt_ms": 1.43, "jitter_ms": 3.01, "seq_gap": 0}
+{"ts_ms": 1797015490321, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 106, "rtt_ms": 111.0, "jitter_ms": 59.4, "seq_gap": 0}
+{"ts_ms": 1797015490430, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 107, "rtt_ms": 1.45, "jitter_ms": 0.02, "seq_gap": 0}
+{"ts_ms": 1797015490439, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 107, "rtt_ms": 28.0, "jitter_ms": 83.0, "seq_gap": 0}
+{"ts_ms": 1797015490541, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 6.25, "cpu_max_pct": 18, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.468, "Tboard": 47.0, "GPU": 54.687, "tj": 58.468}}
+{"ts_ms": 1797015490631, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 108, "rtt_ms": 2.07, "jitter_ms": 0.62, "seq_gap": 0}
+{"ts_ms": 1797015490652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015490661, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 108, "rtt_ms": 48.9, "jitter_ms": 20.9, "seq_gap": 0}
+{"ts_ms": 1797015490831, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 109, "rtt_ms": 1.7, "jitter_ms": 0.37, "seq_gap": 0}
+{"ts_ms": 1797015490859, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 109, "rtt_ms": 47.8, "jitter_ms": 1.1, "seq_gap": 0}
+{"ts_ms": 1797015491035, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 110, "rtt_ms": 4.14, "jitter_ms": 2.44, "seq_gap": 0}
+{"ts_ms": 1797015491060, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 110, "rtt_ms": 47.2, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015491063, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 11.08, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17625, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.562, "tj": 58.875}}
+{"ts_ms": 1797015491152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015491233, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 111, "rtt_ms": 2.4, "jitter_ms": 1.74, "seq_gap": 0}
+{"ts_ms": 1797015491234, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 111, "rtt_ms": 21.0, "jitter_ms": 26.2, "seq_gap": 0}
+{"ts_ms": 1797015491371, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.395, "tcp_ms": 66.262, "tls_ms": 138.895, "ttfb_ms": 208.072, "total_ms": 208.154, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015491434, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 112, "rtt_ms": 2.77, "jitter_ms": 0.37, "seq_gap": 0}
+{"ts_ms": 1797015491435, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 112, "rtt_ms": 21.0, "jitter_ms": 0.0, "seq_gap": 0}
+{"ts_ms": 1797015491584, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3417, "ram_total_mb": 62782, "cpu_avg_pct": 20.08, "cpu_max_pct": 38, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3580, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 18339, "temps_c": {"CPU": 58.531, "Tboard": 47.0, "GPU": 55.0, "tj": 58.531}}
+{"ts_ms": 1797015491636, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 113, "rtt_ms": 3.26, "jitter_ms": 0.49, "seq_gap": 0}
+{"ts_ms": 1797015491652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015491660, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 113, "rtt_ms": 46.7, "jitter_ms": 25.7, "seq_gap": 0}
+{"ts_ms": 1797015491835, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 114, "rtt_ms": 1.4, "jitter_ms": 1.86, "seq_gap": 0}
+{"ts_ms": 1797015491900, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 114, "rtt_ms": 85.7, "jitter_ms": 39.0, "seq_gap": 0}
+{"ts_ms": 1797015492038, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 115, "rtt_ms": 3.72, "jitter_ms": 2.32, "seq_gap": 0}
+{"ts_ms": 1797015492063, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 115, "rtt_ms": 47.3, "jitter_ms": 38.4, "seq_gap": 0}
+{"ts_ms": 1797015492105, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 7.25, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17190, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.781, "tj": 58.281}}
+{"ts_ms": 1797015492152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015492236, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 116, "rtt_ms": 1.55, "jitter_ms": 2.17, "seq_gap": 0}
+{"ts_ms": 1797015492244, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 116, "rtt_ms": 27.8, "jitter_ms": 19.5, "seq_gap": 0}
+{"ts_ms": 1797015492437, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 117, "rtt_ms": 19.7, "jitter_ms": 8.1, "seq_gap": 0}
+{"ts_ms": 1797015492437, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 117, "rtt_ms": 2.02, "jitter_ms": 0.47, "seq_gap": 0}
+{"ts_ms": 1797015492625, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3418, "ram_total_mb": 62782, "cpu_avg_pct": 12.0, "cpu_max_pct": 26, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 59.125, "Tboard": 47.0, "GPU": 54.593, "tj": 59.125}}
+{"ts_ms": 1797015492638, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 118, "rtt_ms": 1.98, "jitter_ms": 0.04, "seq_gap": 0}
+{"ts_ms": 1797015492652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015492660, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 118, "rtt_ms": 42.0, "jitter_ms": 22.3, "seq_gap": 0}
+{"ts_ms": 1797015492839, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 119, "rtt_ms": 2.52, "jitter_ms": 0.54, "seq_gap": 0}
+{"ts_ms": 1797015492880, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 119, "rtt_ms": 61.3, "jitter_ms": 19.3, "seq_gap": 0}
+{"ts_ms": 1797015493039, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 120, "rtt_ms": 1.87, "jitter_ms": 0.65, "seq_gap": 0}
+{"ts_ms": 1797015493060, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 120, "rtt_ms": 41.0, "jitter_ms": 20.3, "seq_gap": 0}
+{"ts_ms": 1797015493146, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3418, "ram_total_mb": 62782, "cpu_avg_pct": 8.5, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17291, "temps_c": {"CPU": 58.281, "Tboard": 47.0, "GPU": 54.968, "tj": 58.625}}
+{"ts_ms": 1797015493152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015493239, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 121, "rtt_ms": 19.8, "jitter_ms": 21.2, "seq_gap": 0}
+{"ts_ms": 1797015493240, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 121, "rtt_ms": 1.56, "jitter_ms": 0.31, "seq_gap": 0}
+{"ts_ms": 1797015493368, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.384, "tcp_ms": 65.247, "tls_ms": 129.585, "ttfb_ms": 197.418, "total_ms": 206.433, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015493439, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 122, "rtt_ms": 19.0, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015493441, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 122, "rtt_ms": 2.6, "jitter_ms": 1.04, "seq_gap": 0}
+{"ts_ms": 1797015493641, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 123, "rtt_ms": 1.69, "jitter_ms": 0.91, "seq_gap": 0}
+{"ts_ms": 1797015493651, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015493662, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 123, "rtt_ms": 41.3, "jitter_ms": 22.3, "seq_gap": 0}
+{"ts_ms": 1797015493666, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 10.33, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.312, "Tboard": 47.0, "GPU": 54.625, "tj": 58.312}}
+{"ts_ms": 1797015493842, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 124, "rtt_ms": 1.59, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015493860, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 124, "rtt_ms": 38.7, "jitter_ms": 2.6, "seq_gap": 0}
+{"ts_ms": 1797015494041, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 125, "rtt_ms": 19.2, "jitter_ms": 19.5, "seq_gap": 0}
+{"ts_ms": 1797015494044, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 125, "rtt_ms": 2.12, "jitter_ms": 0.53, "seq_gap": 0}
+{"ts_ms": 1797015494094, "phase": "M0", "stream": "vlm_e2e", "idx": 3, "model": "Qwen/Qwen3-VL-8B-Instruct", "http_status": 200, "rtt_ms": 2009.65, "uplink_kb": 97.19, "parsed_json_ok": true, "skill_id": "idle_no_target", "cloud_error": false, "error": "", "dns_ms": 1.472, "tcp_ms": 46.918, "tls_ms": 120.002, "ttfb_ms": 120.193}
+{"ts_ms": 1797015494151, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015494188, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3418, "ram_total_mb": 62782, "cpu_avg_pct": 8.33, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17186, "temps_c": {"CPU": 58.812, "Tboard": 47.0, "GPU": 54.656, "tj": 58.812}}
+{"ts_ms": 1797015494244, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 126, "rtt_ms": 2.0, "jitter_ms": 0.12, "seq_gap": 0}
+{"ts_ms": 1797015494245, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 126, "rtt_ms": 22.2, "jitter_ms": 3.0, "seq_gap": 0}
+{"ts_ms": 1797015494444, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 127, "rtt_ms": 2.09, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015494480, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 127, "rtt_ms": 57.1, "jitter_ms": 34.9, "seq_gap": 0}
+{"ts_ms": 1797015494646, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 128, "rtt_ms": 3.41, "jitter_ms": 1.32, "seq_gap": 0}
+{"ts_ms": 1797015494652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015494662, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 128, "rtt_ms": 38.7, "jitter_ms": 18.4, "seq_gap": 0}
+{"ts_ms": 1797015494709, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 13.08, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17522, "temps_c": {"CPU": 58.312, "Tboard": 47.0, "GPU": 54.718, "tj": 58.312}}
+{"ts_ms": 1797015494845, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 129, "rtt_ms": 1.35, "jitter_ms": 2.06, "seq_gap": 0}
+{"ts_ms": 1797015494861, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 129, "rtt_ms": 36.9, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015495046, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 130, "rtt_ms": 2.31, "jitter_ms": 0.96, "seq_gap": 0}
+{"ts_ms": 1797015495061, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 130, "rtt_ms": 36.7, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015495152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015495229, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 7.08, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16947, "temps_c": {"CPU": 58.437, "Tboard": 47.0, "GPU": 55.156, "tj": 58.375}}
+{"ts_ms": 1797015495244, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 131, "rtt_ms": 19.3, "jitter_ms": 17.4, "seq_gap": 0}
+{"ts_ms": 1797015495246, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 131, "rtt_ms": 1.23, "jitter_ms": 1.08, "seq_gap": 0}
+{"ts_ms": 1797015495443, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 132, "rtt_ms": 17.7, "jitter_ms": 1.6, "seq_gap": 0}
+{"ts_ms": 1797015495444, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.487, "tcp_ms": 68.647, "tls_ms": 206.61, "ttfb_ms": 280.378, "total_ms": 281.492, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015495446, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 132, "rtt_ms": 1.44, "jitter_ms": 0.21, "seq_gap": 0}
+{"ts_ms": 1797015495649, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 133, "rtt_ms": 2.1, "jitter_ms": 0.66, "seq_gap": 0}
+{"ts_ms": 1797015495652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015495662, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 133, "rtt_ms": 35.0, "jitter_ms": 17.3, "seq_gap": 0}
+{"ts_ms": 1797015495750, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 8.42, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16947, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.656, "tj": 58.593}}
+{"ts_ms": 1797015495847, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 134, "rtt_ms": 1.35, "jitter_ms": 0.75, "seq_gap": 0}
+{"ts_ms": 1797015495859, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 134, "rtt_ms": 32.5, "jitter_ms": 2.5, "seq_gap": 0}
+{"ts_ms": 1797015496050, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 135, "rtt_ms": 3.15, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015496100, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 135, "rtt_ms": 72.5, "jitter_ms": 40.0, "seq_gap": 0}
+{"ts_ms": 1797015496152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015496249, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 136, "rtt_ms": 2.17, "jitter_ms": 0.98, "seq_gap": 0}
+{"ts_ms": 1797015496261, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 136, "rtt_ms": 32.9, "jitter_ms": 39.6, "seq_gap": 0}
+{"ts_ms": 1797015496270, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.17, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.281, "Tboard": 47.0, "GPU": 54.468, "tj": 58.687}}
+{"ts_ms": 1797015496450, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 137, "rtt_ms": 2.08, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015496481, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 137, "rtt_ms": 51.9, "jitter_ms": 19.0, "seq_gap": 0}
+{"ts_ms": 1797015496652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015496652, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 138, "rtt_ms": 4.1, "jitter_ms": 2.02, "seq_gap": 0}
+{"ts_ms": 1797015496700, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 138, "rtt_ms": 69.1, "jitter_ms": 17.2, "seq_gap": 0}
+{"ts_ms": 1797015496790, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2151, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16714, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.906, "tj": 58.375}}
+{"ts_ms": 1797015496850, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 139, "rtt_ms": 1.36, "jitter_ms": 2.74, "seq_gap": 0}
+{"ts_ms": 1797015496882, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 139, "rtt_ms": 50.6, "jitter_ms": 18.5, "seq_gap": 0}
+{"ts_ms": 1797015497051, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 140, "rtt_ms": 1.84, "jitter_ms": 0.48, "seq_gap": 0}
+{"ts_ms": 1797015497061, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 140, "rtt_ms": 29.2, "jitter_ms": 21.4, "seq_gap": 0}
+{"ts_ms": 1797015497152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015497252, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 141, "rtt_ms": 1.83, "jitter_ms": 0.01, "seq_gap": 0}
+{"ts_ms": 1797015497254, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 141, "rtt_ms": 21.5, "jitter_ms": 7.7, "seq_gap": 0}
+{"ts_ms": 1797015497311, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3421, "ram_total_mb": 62782, "cpu_avg_pct": 12.5, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17625, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.656, "tj": 58.562}}
+{"ts_ms": 1797015497381, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.405, "tcp_ms": 71.191, "tls_ms": 145.338, "ttfb_ms": 215.508, "total_ms": 219.347, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015497452, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 142, "rtt_ms": 1.41, "jitter_ms": 0.42, "seq_gap": 0}
+{"ts_ms": 1797015497453, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 142, "rtt_ms": 20.4, "jitter_ms": 1.1, "seq_gap": 0}
+{"ts_ms": 1797015497652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015497654, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 143, "rtt_ms": 1.97, "jitter_ms": 0.56, "seq_gap": 0}
+{"ts_ms": 1797015497702, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 143, "rtt_ms": 68.0, "jitter_ms": 47.6, "seq_gap": 0}
+{"ts_ms": 1797015497831, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 11.33, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17285, "temps_c": {"CPU": 58.25, "Tboard": 47.0, "GPU": 54.406, "tj": 58.25}}
+{"ts_ms": 1797015497853, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 144, "rtt_ms": 1.33, "jitter_ms": 0.64, "seq_gap": 0}
+{"ts_ms": 1797015497860, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 144, "rtt_ms": 26.5, "jitter_ms": 41.5, "seq_gap": 0}
+{"ts_ms": 1797015498055, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 145, "rtt_ms": 2.3, "jitter_ms": 0.97, "seq_gap": 0}
+{"ts_ms": 1797015498080, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 145, "rtt_ms": 44.9, "jitter_ms": 18.4, "seq_gap": 0}
+{"ts_ms": 1797015498152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015498255, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 146, "rtt_ms": 1.61, "jitter_ms": 0.69, "seq_gap": 0}
+{"ts_ms": 1797015498301, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 146, "rtt_ms": 65.1, "jitter_ms": 20.2, "seq_gap": 0}
+{"ts_ms": 1797015498351, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 6.33, "cpu_max_pct": 14, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.531, "Tboard": 47.0, "GPU": 54.875, "tj": 58.531}}
+{"ts_ms": 1797015498456, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 147, "rtt_ms": 1.58, "jitter_ms": 0.03, "seq_gap": 0}
+{"ts_ms": 1797015498480, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 147, "rtt_ms": 43.9, "jitter_ms": 21.2, "seq_gap": 0}
+{"ts_ms": 1797015498652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015498657, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 148, "rtt_ms": 2.48, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015498680, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 148, "rtt_ms": 43.0, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015498857, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 149, "rtt_ms": 1.4, "jitter_ms": 1.08, "seq_gap": 0}
+{"ts_ms": 1797015498872, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.08, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.5, "Tboard": 47.0, "GPU": 54.625, "tj": 58.5}}
+{"ts_ms": 1797015498881, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 149, "rtt_ms": 43.6, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015499059, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 150, "rtt_ms": 2.99, "jitter_ms": 1.59, "seq_gap": 0}
+{"ts_ms": 1797015499081, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 150, "rtt_ms": 42.8, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015499152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015499258, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 151, "rtt_ms": 1.61, "jitter_ms": 1.38, "seq_gap": 0}
+{"ts_ms": 1797015499259, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 151, "rtt_ms": 19.4, "jitter_ms": 23.4, "seq_gap": 0}
+{"ts_ms": 1797015499385, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.693, "tcp_ms": 70.522, "tls_ms": 142.033, "ttfb_ms": 217.565, "total_ms": 222.285, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015499392, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 6.83, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.406, "tj": 58.375}}
+{"ts_ms": 1797015499459, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 152, "rtt_ms": 1.4, "jitter_ms": 0.21, "seq_gap": 0}
+{"ts_ms": 1797015499460, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 152, "rtt_ms": 19.9, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015499652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015499660, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 153, "rtt_ms": 1.59, "jitter_ms": 0.19, "seq_gap": 0}
+{"ts_ms": 1797015499680, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 153, "rtt_ms": 38.3, "jitter_ms": 18.4, "seq_gap": 0}
+{"ts_ms": 1797015499860, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 154, "rtt_ms": 1.25, "jitter_ms": 0.34, "seq_gap": 0}
+{"ts_ms": 1797015499912, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 6.83, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.187, "Tboard": 47.0, "GPU": 54.781, "tj": 58.312}}
+{"ts_ms": 1797015499921, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 154, "rtt_ms": 78.8, "jitter_ms": 40.5, "seq_gap": 0}
+{"ts_ms": 1797015500063, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 155, "rtt_ms": 3.17, "jitter_ms": 1.92, "seq_gap": 0}
+{"ts_ms": 1797015500081, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 155, "rtt_ms": 37.9, "jitter_ms": 40.9, "seq_gap": 0}
+{"ts_ms": 1797015500152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015500262, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 156, "rtt_ms": 1.65, "jitter_ms": 1.52, "seq_gap": 0}
+{"ts_ms": 1797015500280, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 156, "rtt_ms": 36.3, "jitter_ms": 1.6, "seq_gap": 0}
+{"ts_ms": 1797015500433, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 15.33, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.906, "Tboard": 47.0, "GPU": 54.656, "tj": 58.906}}
+{"ts_ms": 1797015500464, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 157, "rtt_ms": 3.05, "jitter_ms": 1.4, "seq_gap": 0}
+{"ts_ms": 1797015500520, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 157, "rtt_ms": 75.6, "jitter_ms": 39.3, "seq_gap": 0}
+{"ts_ms": 1797015500652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015500667, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 158, "rtt_ms": 5.73, "jitter_ms": 2.68, "seq_gap": 0}
+{"ts_ms": 1797015500681, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 158, "rtt_ms": 35.8, "jitter_ms": 39.8, "seq_gap": 0}
+{"ts_ms": 1797015500864, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 159, "rtt_ms": 1.93, "jitter_ms": 3.8, "seq_gap": 0}
+{"ts_ms": 1797015500881, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 159, "rtt_ms": 34.6, "jitter_ms": 1.2, "seq_gap": 0}
+{"ts_ms": 1797015500953, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 8.5, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17184, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.375, "tj": 58.281}}
+{"ts_ms": 1797015501065, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 160, "rtt_ms": 1.5, "jitter_ms": 0.43, "seq_gap": 0}
+{"ts_ms": 1797015501080, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 160, "rtt_ms": 32.3, "jitter_ms": 2.3, "seq_gap": 0}
+{"ts_ms": 1797015501152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015501266, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 161, "rtt_ms": 1.45, "jitter_ms": 0.05, "seq_gap": 0}
+{"ts_ms": 1797015501270, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 161, "rtt_ms": 22.0, "jitter_ms": 10.3, "seq_gap": 0}
+{"ts_ms": 1797015501407, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 39.168, "tcp_ms": 89.524, "tls_ms": 167.494, "ttfb_ms": 240.133, "total_ms": 244.816, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015501467, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 162, "rtt_ms": 1.88, "jitter_ms": 0.43, "seq_gap": 0}
+{"ts_ms": 1797015501470, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 162, "rtt_ms": 21.5, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015501473, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 8.25, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.781, "tj": 58.593}}
+{"ts_ms": 1797015501651, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015501673, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 163, "rtt_ms": 6.95, "jitter_ms": 5.07, "seq_gap": 0}
+{"ts_ms": 1797015501701, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 163, "rtt_ms": 52.0, "jitter_ms": 30.5, "seq_gap": 0}
+{"ts_ms": 1797015501868, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 164, "rtt_ms": 1.34, "jitter_ms": 5.61, "seq_gap": 0}
+{"ts_ms": 1797015501880, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 164, "rtt_ms": 31.4, "jitter_ms": 20.6, "seq_gap": 0}
+{"ts_ms": 1797015501993, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.0, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.281, "Tboard": 47.0, "GPU": 54.5, "tj": 58.281}}
+{"ts_ms": 1797015502070, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 165, "rtt_ms": 3.3, "jitter_ms": 1.96, "seq_gap": 0}
+{"ts_ms": 1797015502078, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 165, "rtt_ms": 28.0, "jitter_ms": 3.4, "seq_gap": 0}
+{"ts_ms": 1797015502152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015502272, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 166, "rtt_ms": 4.07, "jitter_ms": 0.77, "seq_gap": 0}
+{"ts_ms": 1797015502272, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 166, "rtt_ms": 21.8, "jitter_ms": 6.2, "seq_gap": 0}
+{"ts_ms": 1797015502471, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 167, "rtt_ms": 2.94, "jitter_ms": 1.13, "seq_gap": 0}
+{"ts_ms": 1797015502480, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 167, "rtt_ms": 29.4, "jitter_ms": 7.6, "seq_gap": 0}
+{"ts_ms": 1797015502513, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 8.25, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6807, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16723, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.375, "tj": 58.375}}
+{"ts_ms": 1797015502651, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015502671, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 168, "rtt_ms": 2.14, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015502700, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 168, "rtt_ms": 48.4, "jitter_ms": 19.0, "seq_gap": 0}
+{"ts_ms": 1797015502871, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 169, "rtt_ms": 1.35, "jitter_ms": 0.79, "seq_gap": 0}
+{"ts_ms": 1797015502900, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 169, "rtt_ms": 47.7, "jitter_ms": 0.7, "seq_gap": 0}
+{"ts_ms": 1797015503034, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 8.0, "cpu_max_pct": 14, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.187, "Tboard": 47.0, "GPU": 54.812, "tj": 58.187}}
+{"ts_ms": 1797015503072, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 170, "rtt_ms": 2.07, "jitter_ms": 0.72, "seq_gap": 0}
+{"ts_ms": 1797015503140, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 170, "rtt_ms": 86.5, "jitter_ms": 38.8, "seq_gap": 0}
+{"ts_ms": 1797015503153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015503272, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 171, "rtt_ms": 1.99, "jitter_ms": 0.08, "seq_gap": 0}
+{"ts_ms": 1797015503275, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 171, "rtt_ms": 20.9, "jitter_ms": 65.6, "seq_gap": 0}
+{"ts_ms": 1797015503373, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 22.714, "tcp_ms": 68.209, "tls_ms": 135.065, "ttfb_ms": 211.025, "total_ms": 211.124, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015503475, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 172, "rtt_ms": 4.28, "jitter_ms": 2.29, "seq_gap": 0}
+{"ts_ms": 1797015503475, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 172, "rtt_ms": 20.1, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015503555, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 18.33, "cpu_max_pct": 30, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3342, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 18101, "temps_c": {"CPU": 58.531, "Tboard": 47.0, "GPU": 54.562, "tj": 58.531}}
+{"ts_ms": 1797015503652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015503673, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 173, "rtt_ms": 1.39, "jitter_ms": 2.89, "seq_gap": 0}
+{"ts_ms": 1797015503742, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 173, "rtt_ms": 86.7, "jitter_ms": 66.6, "seq_gap": 0}
+{"ts_ms": 1797015503873, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 174, "rtt_ms": 1.37, "jitter_ms": 0.02, "seq_gap": 0}
+{"ts_ms": 1797015503901, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 174, "rtt_ms": 45.1, "jitter_ms": 41.6, "seq_gap": 0}
+{"ts_ms": 1797015504075, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 175, "rtt_ms": 2.19, "jitter_ms": 0.82, "seq_gap": 0}
+{"ts_ms": 1797015504075, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 13.67, "cpu_max_pct": 28, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.531, "Tboard": 47.0, "GPU": 54.906, "tj": 58.531}}
+{"ts_ms": 1797015504100, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 175, "rtt_ms": 43.1, "jitter_ms": 2.0, "seq_gap": 0}
+{"ts_ms": 1797015504152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015504275, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 176, "rtt_ms": 1.99, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015504290, "phase": "M0", "stream": "vlm_e2e", "idx": 4, "model": "Qwen/Qwen3-VL-8B-Instruct", "http_status": 200, "rtt_ms": 2453.99, "uplink_kb": 97.19, "parsed_json_ok": true, "skill_id": "idle_no_target", "cloud_error": false, "error": "", "dns_ms": 1.543, "tcp_ms": 72.948, "tls_ms": 146.39, "ttfb_ms": 146.57}
+{"ts_ms": 1797015504302, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 176, "rtt_ms": 44.9, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015504476, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 177, "rtt_ms": 2.69, "jitter_ms": 0.7, "seq_gap": 0}
+{"ts_ms": 1797015504501, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 177, "rtt_ms": 42.6, "jitter_ms": 2.3, "seq_gap": 0}
+{"ts_ms": 1797015504596, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 7.5, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16947, "temps_c": {"CPU": 58.25, "Tboard": 47.0, "GPU": 54.468, "tj": 58.593}}
+{"ts_ms": 1797015504652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -56.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015504676, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 178, "rtt_ms": 2.02, "jitter_ms": 0.67, "seq_gap": 0}
+{"ts_ms": 1797015504700, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 178, "rtt_ms": 41.3, "jitter_ms": 1.3, "seq_gap": 0}
+{"ts_ms": 1797015504876, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 179, "rtt_ms": 1.32, "jitter_ms": 0.7, "seq_gap": 0}
+{"ts_ms": 1797015504901, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 179, "rtt_ms": 41.0, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015505077, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 180, "rtt_ms": 1.79, "jitter_ms": 0.47, "seq_gap": 0}
+{"ts_ms": 1797015505100, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 180, "rtt_ms": 39.8, "jitter_ms": 1.2, "seq_gap": 0}
+{"ts_ms": 1797015505116, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 7.58, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 54.781, "tj": 58.343}}
+{"ts_ms": 1797015505152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015505278, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 181, "rtt_ms": 1.88, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015505281, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 181, "rtt_ms": 19.8, "jitter_ms": 20.0, "seq_gap": 0}
+{"ts_ms": 1797015505398, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 34.964, "tcp_ms": 83.963, "tls_ms": 159.601, "ttfb_ms": 226.946, "total_ms": 232.068, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015505480, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 182, "rtt_ms": 3.17, "jitter_ms": 1.29, "seq_gap": 0}
+{"ts_ms": 1797015505485, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 182, "rtt_ms": 23.3, "jitter_ms": 3.5, "seq_gap": 0}
+{"ts_ms": 1797015505637, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 6.33, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.5, "tj": 58.218}}
+{"ts_ms": 1797015505652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015505681, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 183, "rtt_ms": 3.18, "jitter_ms": 0.01, "seq_gap": 0}
+{"ts_ms": 1797015505701, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 183, "rtt_ms": 38.2, "jitter_ms": 14.9, "seq_gap": 0}
+{"ts_ms": 1797015505881, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 184, "rtt_ms": 2.88, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015505961, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 184, "rtt_ms": 98.5, "jitter_ms": 60.3, "seq_gap": 0}
+{"ts_ms": 1797015506081, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 185, "rtt_ms": 1.98, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015506106, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 185, "rtt_ms": 41.9, "jitter_ms": 56.6, "seq_gap": 0}
+{"ts_ms": 1797015506152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015506158, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 8.33, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16947, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.406, "tj": 58.625}}
+{"ts_ms": 1797015506281, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 186, "rtt_ms": 1.56, "jitter_ms": 0.42, "seq_gap": 0}
+{"ts_ms": 1797015506341, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 186, "rtt_ms": 75.9, "jitter_ms": 34.0, "seq_gap": 0}
+{"ts_ms": 1797015506482, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 187, "rtt_ms": 1.31, "jitter_ms": 0.25, "seq_gap": 0}
+{"ts_ms": 1797015506501, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 187, "rtt_ms": 34.6, "jitter_ms": 41.3, "seq_gap": 0}
+{"ts_ms": 1797015506652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015506678, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 15.67, "cpu_max_pct": 26, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17623, "temps_c": {"CPU": 58.437, "Tboard": 47.0, "GPU": 54.937, "tj": 58.343}}
+{"ts_ms": 1797015506683, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 188, "rtt_ms": 1.82, "jitter_ms": 0.51, "seq_gap": 0}
+{"ts_ms": 1797015506701, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 188, "rtt_ms": 34.1, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015506884, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 189, "rtt_ms": 2.28, "jitter_ms": 0.46, "seq_gap": 0}
+{"ts_ms": 1797015506941, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 189, "rtt_ms": 73.5, "jitter_ms": 39.4, "seq_gap": 0}
+{"ts_ms": 1797015507084, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 190, "rtt_ms": 1.28, "jitter_ms": 1.0, "seq_gap": 0}
+{"ts_ms": 1797015507101, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 190, "rtt_ms": 33.1, "jitter_ms": 40.4, "seq_gap": 0}
+{"ts_ms": 1797015507152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015507199, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 7.75, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.437, "Tboard": 47.0, "GPU": 54.531, "tj": 58.437}}
+{"ts_ms": 1797015507285, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 191, "rtt_ms": 1.59, "jitter_ms": 0.31, "seq_gap": 0}
+{"ts_ms": 1797015507291, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 191, "rtt_ms": 23.0, "jitter_ms": 10.1, "seq_gap": 0}
+{"ts_ms": 1797015507399, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 40.479, "tcp_ms": 86.812, "tls_ms": 161.463, "ttfb_ms": 233.795, "total_ms": 237.917, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015507486, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 192, "rtt_ms": 1.6, "jitter_ms": 0.01, "seq_gap": 0}
+{"ts_ms": 1797015507491, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 192, "rtt_ms": 22.4, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015507653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 175.5, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015507687, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 193, "rtt_ms": 2.2, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015507720, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 7.25, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.375, "tj": 58.437}}
+{"ts_ms": 1797015507722, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 193, "rtt_ms": 52.8, "jitter_ms": 30.4, "seq_gap": 0}
+{"ts_ms": 1797015507888, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 194, "rtt_ms": 2.45, "jitter_ms": 0.25, "seq_gap": 0}
+{"ts_ms": 1797015507900, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 194, "rtt_ms": 30.4, "jitter_ms": 22.4, "seq_gap": 0}
+{"ts_ms": 1797015508088, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 195, "rtt_ms": 1.82, "jitter_ms": 0.63, "seq_gap": 0}
+{"ts_ms": 1797015508102, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 195, "rtt_ms": 30.9, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015508152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015508240, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2390, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16953, "temps_c": {"CPU": 58.281, "Tboard": 47.0, "GPU": 54.812, "tj": 58.281}}
+{"ts_ms": 1797015508290, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 196, "rtt_ms": 3.11, "jitter_ms": 1.29, "seq_gap": 0}
+{"ts_ms": 1797015508321, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 196, "rtt_ms": 49.1, "jitter_ms": 18.2, "seq_gap": 0}
+{"ts_ms": 1797015508490, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 197, "rtt_ms": 2.32, "jitter_ms": 0.79, "seq_gap": 0}
+{"ts_ms": 1797015508561, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 197, "rtt_ms": 88.6, "jitter_ms": 39.5, "seq_gap": 0}
+{"ts_ms": 1797015508653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015508690, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 198, "rtt_ms": 1.91, "jitter_ms": 0.41, "seq_gap": 0}
+{"ts_ms": 1797015508701, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 198, "rtt_ms": 28.1, "jitter_ms": 60.5, "seq_gap": 0}
+{"ts_ms": 1797015508761, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.5, "cpu_max_pct": 16, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.437, "tj": 58.25}}
+{"ts_ms": 1797015508891, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 199, "rtt_ms": 1.82, "jitter_ms": 0.09, "seq_gap": 0}
+{"ts_ms": 1797015508921, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 199, "rtt_ms": 47.6, "jitter_ms": 19.5, "seq_gap": 0}
+{"ts_ms": 1797015509092, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 200, "rtt_ms": 1.37, "jitter_ms": 0.45, "seq_gap": 0}
+{"ts_ms": 1797015509153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015509161, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 200, "rtt_ms": 86.7, "jitter_ms": 39.1, "seq_gap": 0}
+{"ts_ms": 1797015509282, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3421, "ram_total_mb": 62782, "cpu_avg_pct": 11.75, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17625, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 55.062, "tj": 58.562}}
+{"ts_ms": 1797015509293, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 201, "rtt_ms": 1.57, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015509295, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 201, "rtt_ms": 19.8, "jitter_ms": 66.9, "seq_gap": 0}
+{"ts_ms": 1797015509379, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 21.998, "tcp_ms": 73.195, "tls_ms": 139.549, "ttfb_ms": 216.379, "total_ms": 216.46, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015509494, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 202, "rtt_ms": 1.6, "jitter_ms": 0.03, "seq_gap": 0}
+{"ts_ms": 1797015509496, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 202, "rtt_ms": 19.7, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015509652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015509695, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 203, "rtt_ms": 1.92, "jitter_ms": 0.32, "seq_gap": 0}
+{"ts_ms": 1797015509722, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 203, "rtt_ms": 44.9, "jitter_ms": 25.2, "seq_gap": 0}
+{"ts_ms": 1797015509802, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 11.67, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17625, "temps_c": {"CPU": 58.406, "Tboard": 47.0, "GPU": 54.5, "tj": 58.312}}
+{"ts_ms": 1797015509894, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 204, "rtt_ms": 1.37, "jitter_ms": 0.55, "seq_gap": 0}
+{"ts_ms": 1797015509921, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 204, "rtt_ms": 42.3, "jitter_ms": 2.6, "seq_gap": 0}
+{"ts_ms": 1797015510098, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 205, "rtt_ms": 4.16, "jitter_ms": 2.79, "seq_gap": 0}
+{"ts_ms": 1797015510152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015510161, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 205, "rtt_ms": 82.4, "jitter_ms": 40.1, "seq_gap": 0}
+{"ts_ms": 1797015510296, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 206, "rtt_ms": 1.51, "jitter_ms": 2.65, "seq_gap": 0}
+{"ts_ms": 1797015510322, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 206, "rtt_ms": 42.7, "jitter_ms": 39.7, "seq_gap": 0}
+{"ts_ms": 1797015510323, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 6.5, "cpu_max_pct": 18, "power_rails_mw": {"VDD_GPU_SOC": 6210, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.468, "Tboard": 47.0, "GPU": 54.718, "tj": 58.468}}
+{"ts_ms": 1797015510497, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 207, "rtt_ms": 1.86, "jitter_ms": 0.35, "seq_gap": 0}
+{"ts_ms": 1797015510522, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 207, "rtt_ms": 41.3, "jitter_ms": 1.4, "seq_gap": 0}
+{"ts_ms": 1797015510652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015510698, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 208, "rtt_ms": 2.18, "jitter_ms": 0.32, "seq_gap": 0}
+{"ts_ms": 1797015510761, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 208, "rtt_ms": 80.4, "jitter_ms": 39.1, "seq_gap": 0}
+{"ts_ms": 1797015510844, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.156, "Tboard": 47.0, "GPU": 54.531, "tj": 58.437}}
+{"ts_ms": 1797015510899, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 209, "rtt_ms": 1.88, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015510921, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 209, "rtt_ms": 39.4, "jitter_ms": 41.0, "seq_gap": 0}
+{"ts_ms": 1797015511100, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 210, "rtt_ms": 1.8, "jitter_ms": 0.08, "seq_gap": 0}
+{"ts_ms": 1797015511141, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 210, "rtt_ms": 58.9, "jitter_ms": 19.5, "seq_gap": 0}
+{"ts_ms": 1797015511152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015511300, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 211, "rtt_ms": 1.23, "jitter_ms": 0.57, "seq_gap": 0}
+{"ts_ms": 1797015511305, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 211, "rtt_ms": 21.4, "jitter_ms": 37.5, "seq_gap": 0}
+{"ts_ms": 1797015511364, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3417, "ram_total_mb": 62782, "cpu_avg_pct": 7.42, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.281, "Tboard": 47.0, "GPU": 54.593, "tj": 58.281}}
+{"ts_ms": 1797015511374, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 17.925, "tcp_ms": 70.493, "tls_ms": 140.123, "ttfb_ms": 208.328, "total_ms": 212.816, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015511501, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 212, "rtt_ms": 1.52, "jitter_ms": 0.29, "seq_gap": 0}
+{"ts_ms": 1797015511505, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 212, "rtt_ms": 21.4, "jitter_ms": 0.0, "seq_gap": 0}
+{"ts_ms": 1797015511652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015511703, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 213, "rtt_ms": 2.29, "jitter_ms": 0.77, "seq_gap": 0}
+{"ts_ms": 1797015511705, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 213, "rtt_ms": 20.5, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015511885, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 6.75, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.625, "tj": 58.593}}
+{"ts_ms": 1797015511902, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 214, "rtt_ms": 1.54, "jitter_ms": 0.75, "seq_gap": 0}
+{"ts_ms": 1797015511907, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 214, "rtt_ms": 21.6, "jitter_ms": 1.1, "seq_gap": 0}
+{"ts_ms": 1797015512104, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 215, "rtt_ms": 2.2, "jitter_ms": 0.66, "seq_gap": 0}
+{"ts_ms": 1797015512122, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 215, "rtt_ms": 35.9, "jitter_ms": 14.3, "seq_gap": 0}
+{"ts_ms": 1797015512151, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015512305, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 216, "rtt_ms": 2.82, "jitter_ms": 0.62, "seq_gap": 0}
+{"ts_ms": 1797015512322, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 216, "rtt_ms": 34.7, "jitter_ms": 1.2, "seq_gap": 0}
+{"ts_ms": 1797015512406, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 14.67, "cpu_max_pct": 26, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.406, "tj": 58.625}}
+{"ts_ms": 1797015512505, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 217, "rtt_ms": 2.01, "jitter_ms": 0.81, "seq_gap": 0}
+{"ts_ms": 1797015512523, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 217, "rtt_ms": 34.4, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015512652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 87.8, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015512705, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 218, "rtt_ms": 1.77, "jitter_ms": 0.24, "seq_gap": 0}
+{"ts_ms": 1797015512742, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 218, "rtt_ms": 53.1, "jitter_ms": 18.7, "seq_gap": 0}
+{"ts_ms": 1797015512906, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 219, "rtt_ms": 1.69, "jitter_ms": 0.08, "seq_gap": 0}
+{"ts_ms": 1797015512922, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 219, "rtt_ms": 32.5, "jitter_ms": 20.6, "seq_gap": 0}
+{"ts_ms": 1797015512926, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 9.5, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17186, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 55.0, "tj": 58.343}}
+{"ts_ms": 1797015513108, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 220, "rtt_ms": 2.37, "jitter_ms": 0.68, "seq_gap": 0}
+{"ts_ms": 1797015513142, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 220, "rtt_ms": 52.2, "jitter_ms": 19.7, "seq_gap": 0}
+{"ts_ms": 1797015513152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015513308, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 221, "rtt_ms": 1.8, "jitter_ms": 0.57, "seq_gap": 0}
+{"ts_ms": 1797015513310, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 221, "rtt_ms": 19.2, "jitter_ms": 33.0, "seq_gap": 0}
+{"ts_ms": 1797015513366, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.969, "tcp_ms": 51.493, "tls_ms": 125.83, "ttfb_ms": 203.917, "total_ms": 204.004, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015513447, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.83, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.75, "tj": 58.375}}
+{"ts_ms": 1797015513509, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 222, "rtt_ms": 2.12, "jitter_ms": 0.32, "seq_gap": 0}
+{"ts_ms": 1797015513521, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 222, "rtt_ms": 30.3, "jitter_ms": 11.1, "seq_gap": 0}
+{"ts_ms": 1797015513652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 87.8, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015513710, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 223, "rtt_ms": 1.93, "jitter_ms": 0.19, "seq_gap": 0}
+{"ts_ms": 1797015513744, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 223, "rtt_ms": 52.6, "jitter_ms": 22.3, "seq_gap": 0}
+{"ts_ms": 1797015513911, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 224, "rtt_ms": 1.68, "jitter_ms": 0.25, "seq_gap": 0}
+{"ts_ms": 1797015513940, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 224, "rtt_ms": 47.4, "jitter_ms": 5.2, "seq_gap": 0}
+{"ts_ms": 1797015513967, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 8.25, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 54.562, "tj": 58.343}}
+{"ts_ms": 1797015514111, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 225, "rtt_ms": 1.57, "jitter_ms": 0.11, "seq_gap": 0}
+{"ts_ms": 1797015514130, "phase": "M0", "stream": "vlm_e2e", "idx": 5, "model": "Qwen/Qwen3-VL-8B-Instruct", "http_status": 200, "rtt_ms": 2545.1, "uplink_kb": 97.19, "parsed_json_ok": true, "skill_id": "idle_no_target", "cloud_error": false, "error": "", "dns_ms": 1.366, "tcp_ms": 69.163, "tls_ms": 148.598, "ttfb_ms": 148.789}
+{"ts_ms": 1797015514140, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 225, "rtt_ms": 46.9, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015514152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015514312, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 226, "rtt_ms": 1.64, "jitter_ms": 0.07, "seq_gap": 0}
+{"ts_ms": 1797015514320, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 226, "rtt_ms": 26.3, "jitter_ms": 20.6, "seq_gap": 0}
+{"ts_ms": 1797015514488, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 8.17, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.187, "Tboard": 47.0, "GPU": 54.875, "tj": 58.187}}
+{"ts_ms": 1797015514514, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 227, "rtt_ms": 2.63, "jitter_ms": 0.99, "seq_gap": 0}
+{"ts_ms": 1797015514540, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 227, "rtt_ms": 45.3, "jitter_ms": 19.0, "seq_gap": 0}
+{"ts_ms": 1797015514652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015514715, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 228, "rtt_ms": 2.85, "jitter_ms": 0.22, "seq_gap": 0}
+{"ts_ms": 1797015514740, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 228, "rtt_ms": 45.0, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015514915, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 229, "rtt_ms": 1.75, "jitter_ms": 1.1, "seq_gap": 0}
+{"ts_ms": 1797015514940, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 229, "rtt_ms": 44.8, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015515008, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 6.25, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.718, "Tboard": 47.0, "GPU": 54.812, "tj": 58.718}}
+{"ts_ms": 1797015515117, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 230, "rtt_ms": 2.02, "jitter_ms": 0.27, "seq_gap": 0}
+{"ts_ms": 1797015515141, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 230, "rtt_ms": 44.7, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015515152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015515316, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 231, "rtt_ms": 19.0, "jitter_ms": 25.7, "seq_gap": 0}
+{"ts_ms": 1797015515317, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 231, "rtt_ms": 1.88, "jitter_ms": 0.14, "seq_gap": 0}
+{"ts_ms": 1797015515368, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.508, "tcp_ms": 50.505, "tls_ms": 123.066, "ttfb_ms": 190.019, "total_ms": 197.451, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015515519, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 232, "rtt_ms": 2.48, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015515520, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 232, "rtt_ms": 22.5, "jitter_ms": 3.5, "seq_gap": 0}
+{"ts_ms": 1797015515528, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 19.08, "cpu_max_pct": 34, "power_rails_mw": {"VDD_GPU_SOC": 6441, "VDD_CPU_CV": 3342, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 18097, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.437, "tj": 58.562}}
+{"ts_ms": 1797015515652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015515720, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 233, "rtt_ms": 2.68, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015515743, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 233, "rtt_ms": 44.3, "jitter_ms": 21.8, "seq_gap": 0}
+{"ts_ms": 1797015515920, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 234, "rtt_ms": 1.71, "jitter_ms": 0.97, "seq_gap": 0}
+{"ts_ms": 1797015515941, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 234, "rtt_ms": 42.5, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015516049, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 6.75, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17186, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.531, "tj": 58.375}}
+{"ts_ms": 1797015516120, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 235, "rtt_ms": 1.43, "jitter_ms": 0.28, "seq_gap": 0}
+{"ts_ms": 1797015516140, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 235, "rtt_ms": 39.9, "jitter_ms": 2.6, "seq_gap": 0}
+{"ts_ms": 1797015516152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015516323, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 236, "rtt_ms": 3.13, "jitter_ms": 1.7, "seq_gap": 0}
+{"ts_ms": 1797015516343, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 236, "rtt_ms": 43.4, "jitter_ms": 3.5, "seq_gap": 0}
+{"ts_ms": 1797015516522, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 237, "rtt_ms": 1.81, "jitter_ms": 1.32, "seq_gap": 0}
+{"ts_ms": 1797015516540, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 237, "rtt_ms": 39.8, "jitter_ms": 3.6, "seq_gap": 0}
+{"ts_ms": 1797015516570, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.08, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 55.062, "tj": 58.375}}
+{"ts_ms": 1797015516652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015516724, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 238, "rtt_ms": 3.21, "jitter_ms": 1.4, "seq_gap": 0}
+{"ts_ms": 1797015516743, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 238, "rtt_ms": 41.7, "jitter_ms": 1.9, "seq_gap": 0}
+{"ts_ms": 1797015516924, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 239, "rtt_ms": 2.87, "jitter_ms": 0.34, "seq_gap": 0}
+{"ts_ms": 1797015516940, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 239, "rtt_ms": 37.3, "jitter_ms": 4.4, "seq_gap": 0}
+{"ts_ms": 1797015517090, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 5.92, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.125, "Tboard": 47.0, "GPU": 54.625, "tj": 58.125}}
+{"ts_ms": 1797015517125, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 240, "rtt_ms": 1.92, "jitter_ms": 0.95, "seq_gap": 0}
+{"ts_ms": 1797015517140, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 240, "rtt_ms": 37.1, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015517152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015517326, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 241, "rtt_ms": 22.2, "jitter_ms": 14.9, "seq_gap": 0}
+{"ts_ms": 1797015517326, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 241, "rtt_ms": 2.63, "jitter_ms": 0.71, "seq_gap": 0}
+{"ts_ms": 1797015517359, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.46, "tcp_ms": 55.676, "tls_ms": 123.588, "ttfb_ms": 190.768, "total_ms": 196.704, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015517526, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 242, "rtt_ms": 2.13, "jitter_ms": 0.5, "seq_gap": 0}
+{"ts_ms": 1797015517543, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 242, "rtt_ms": 39.3, "jitter_ms": 17.1, "seq_gap": 0}
+{"ts_ms": 1797015517610, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 13.25, "cpu_max_pct": 32, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17623, "temps_c": {"CPU": 58.687, "Tboard": 47.0, "GPU": 54.437, "tj": 58.375}}
+{"ts_ms": 1797015517652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015517727, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 243, "rtt_ms": 2.55, "jitter_ms": 0.42, "seq_gap": 0}
+{"ts_ms": 1797015517763, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 243, "rtt_ms": 58.6, "jitter_ms": 19.3, "seq_gap": 0}
+{"ts_ms": 1797015517927, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 244, "rtt_ms": 1.75, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015517940, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 244, "rtt_ms": 34.9, "jitter_ms": 23.7, "seq_gap": 0}
+{"ts_ms": 1797015518129, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 245, "rtt_ms": 2.46, "jitter_ms": 0.71, "seq_gap": 0}
+{"ts_ms": 1797015518131, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3414, "ram_total_mb": 62782, "cpu_avg_pct": 7.17, "cpu_max_pct": 21, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.687, "Tboard": 47.0, "GPU": 54.937, "tj": 58.687}}
+{"ts_ms": 1797015518152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015518161, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 245, "rtt_ms": 54.6, "jitter_ms": 19.7, "seq_gap": 0}
+{"ts_ms": 1797015518329, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 246, "rtt_ms": 1.89, "jitter_ms": 0.57, "seq_gap": 0}
+{"ts_ms": 1797015518341, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 246, "rtt_ms": 33.9, "jitter_ms": 20.7, "seq_gap": 0}
+{"ts_ms": 1797015518530, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 247, "rtt_ms": 1.78, "jitter_ms": 0.11, "seq_gap": 0}
+{"ts_ms": 1797015518562, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 247, "rtt_ms": 54.2, "jitter_ms": 20.3, "seq_gap": 0}
+{"ts_ms": 1797015518651, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 15.25, "cpu_max_pct": 23, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17623, "temps_c": {"CPU": 58.5, "Tboard": 47.0, "GPU": 54.5, "tj": 58.343}}
+{"ts_ms": 1797015518653, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015518731, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 248, "rtt_ms": 1.96, "jitter_ms": 0.18, "seq_gap": 0}
+{"ts_ms": 1797015518762, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 248, "rtt_ms": 54.2, "jitter_ms": 0.0, "seq_gap": 0}
+{"ts_ms": 1797015518931, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 249, "rtt_ms": 1.6, "jitter_ms": 0.36, "seq_gap": 0}
+{"ts_ms": 1797015518961, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 249, "rtt_ms": 52.5, "jitter_ms": 1.7, "seq_gap": 0}
+{"ts_ms": 1797015519132, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 250, "rtt_ms": 1.6, "jitter_ms": 0.0, "seq_gap": 0}
+{"ts_ms": 1797015519152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015519163, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 250, "rtt_ms": 53.4, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015519172, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.92, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.562, "Tboard": 47.0, "GPU": 54.687, "tj": 58.562}}
+{"ts_ms": 1797015519329, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 251, "rtt_ms": 18.9, "jitter_ms": 34.5, "seq_gap": 0}
+{"ts_ms": 1797015519333, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 251, "rtt_ms": 2.36, "jitter_ms": 0.76, "seq_gap": 0}
+{"ts_ms": 1797015519340, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.389, "tcp_ms": 48.59, "tls_ms": 110.37, "ttfb_ms": 169.785, "total_ms": 178.336, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015519533, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 252, "rtt_ms": 1.78, "jitter_ms": 0.58, "seq_gap": 0}
+{"ts_ms": 1797015519541, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 252, "rtt_ms": 29.9, "jitter_ms": 11.0, "seq_gap": 0}
+{"ts_ms": 1797015519652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015519693, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3410, "ram_total_mb": 62782, "cpu_avg_pct": 8.25, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 54.937, "tj": 58.531}}
+{"ts_ms": 1797015519738, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 253, "rtt_ms": 5.02, "jitter_ms": 3.24, "seq_gap": 0}
+{"ts_ms": 1797015519763, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 253, "rtt_ms": 50.6, "jitter_ms": 20.7, "seq_gap": 0}
+{"ts_ms": 1797015519935, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 254, "rtt_ms": 2.42, "jitter_ms": 2.6, "seq_gap": 0}
+{"ts_ms": 1797015519942, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 254, "rtt_ms": 29.2, "jitter_ms": 21.4, "seq_gap": 0}
+{"ts_ms": 1797015520135, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 255, "rtt_ms": 1.69, "jitter_ms": 0.73, "seq_gap": 0}
+{"ts_ms": 1797015520152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015520162, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 255, "rtt_ms": 48.3, "jitter_ms": 19.1, "seq_gap": 0}
+{"ts_ms": 1797015520213, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 5.92, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.25, "Tboard": 47.0, "GPU": 54.562, "tj": 58.25}}
+{"ts_ms": 1797015520336, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 256, "rtt_ms": 1.89, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015520362, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 256, "rtt_ms": 48.2, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015520538, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 257, "rtt_ms": 2.43, "jitter_ms": 0.54, "seq_gap": 0}
+{"ts_ms": 1797015520561, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 257, "rtt_ms": 46.7, "jitter_ms": 1.5, "seq_gap": 0}
+{"ts_ms": 1797015520652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015520734, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 7.75, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.468, "tj": 58.593}}
+{"ts_ms": 1797015520739, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 258, "rtt_ms": 2.33, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015520761, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 258, "rtt_ms": 45.8, "jitter_ms": 0.9, "seq_gap": 0}
+{"ts_ms": 1797015520939, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 259, "rtt_ms": 1.74, "jitter_ms": 0.59, "seq_gap": 0}
+{"ts_ms": 1797015520960, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 259, "rtt_ms": 43.6, "jitter_ms": 2.2, "seq_gap": 0}
+{"ts_ms": 1797015521140, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 260, "rtt_ms": 1.87, "jitter_ms": 0.13, "seq_gap": 0}
+{"ts_ms": 1797015521152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015521164, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 260, "rtt_ms": 46.4, "jitter_ms": 2.8, "seq_gap": 0}
+{"ts_ms": 1797015521254, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3419, "ram_total_mb": 62782, "cpu_avg_pct": 11.67, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17623, "temps_c": {"CPU": 59.312, "Tboard": 47.0, "GPU": 54.812, "tj": 59.312}}
+{"ts_ms": 1797015521340, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 261, "rtt_ms": 22.4, "jitter_ms": 24.0, "seq_gap": 0}
+{"ts_ms": 1797015521341, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 261, "rtt_ms": 1.55, "jitter_ms": 0.32, "seq_gap": 0}
+{"ts_ms": 1797015521353, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.866, "tcp_ms": 50.693, "tls_ms": 122.84, "ttfb_ms": 190.914, "total_ms": 190.984, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015521542, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 262, "rtt_ms": 1.95, "jitter_ms": 0.4, "seq_gap": 0}
+{"ts_ms": 1797015521545, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 262, "rtt_ms": 26.9, "jitter_ms": 4.5, "seq_gap": 0}
+{"ts_ms": 1797015521652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015521744, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 263, "rtt_ms": 24.0, "jitter_ms": 2.9, "seq_gap": 0}
+{"ts_ms": 1797015521744, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 263, "rtt_ms": 3.9, "jitter_ms": 1.95, "seq_gap": 0}
+{"ts_ms": 1797015521774, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 14.33, "cpu_max_pct": 29, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2864, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17522, "temps_c": {"CPU": 58.468, "Tboard": 47.0, "GPU": 54.593, "tj": 58.468}}
+{"ts_ms": 1797015521944, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 264, "rtt_ms": 2.84, "jitter_ms": 1.06, "seq_gap": 0}
+{"ts_ms": 1797015521960, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 264, "rtt_ms": 39.9, "jitter_ms": 15.9, "seq_gap": 0}
+{"ts_ms": 1797015522144, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 265, "rtt_ms": 1.7, "jitter_ms": 1.14, "seq_gap": 0}
+{"ts_ms": 1797015522152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015522161, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 265, "rtt_ms": 41.0, "jitter_ms": 1.1, "seq_gap": 0}
+{"ts_ms": 1797015522295, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3415, "ram_total_mb": 62782, "cpu_avg_pct": 7.25, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.468, "tj": 58.375}}
+{"ts_ms": 1797015522346, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 266, "rtt_ms": 2.65, "jitter_ms": 0.95, "seq_gap": 0}
+{"ts_ms": 1797015522360, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 266, "rtt_ms": 39.4, "jitter_ms": 1.6, "seq_gap": 0}
+{"ts_ms": 1797015522547, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 267, "rtt_ms": 2.38, "jitter_ms": 0.27, "seq_gap": 0}
+{"ts_ms": 1797015522561, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 267, "rtt_ms": 39.5, "jitter_ms": 0.1, "seq_gap": 0}
+{"ts_ms": 1797015522652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015522747, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 268, "rtt_ms": 2.37, "jitter_ms": 0.01, "seq_gap": 0}
+{"ts_ms": 1797015522763, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 268, "rtt_ms": 40.8, "jitter_ms": 1.3, "seq_gap": 0}
+{"ts_ms": 1797015522815, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 13.75, "cpu_max_pct": 26, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2866, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17625, "temps_c": {"CPU": 58.343, "Tboard": 47.0, "GPU": 54.718, "tj": 58.343}}
+{"ts_ms": 1797015522947, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 269, "rtt_ms": 1.75, "jitter_ms": 0.62, "seq_gap": 0}
+{"ts_ms": 1797015522961, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 269, "rtt_ms": 38.3, "jitter_ms": 2.5, "seq_gap": 0}
+{"ts_ms": 1797015523149, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 270, "rtt_ms": 2.24, "jitter_ms": 0.49, "seq_gap": 0}
+{"ts_ms": 1797015523152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015523160, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 270, "rtt_ms": 36.6, "jitter_ms": 1.7, "seq_gap": 0}
+{"ts_ms": 1797015523337, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3420, "ram_total_mb": 62782, "cpu_avg_pct": 7.67, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17188, "temps_c": {"CPU": 58.312, "Tboard": 47.0, "GPU": 54.875, "tj": 58.312}}
+{"ts_ms": 1797015523346, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 271, "rtt_ms": 21.6, "jitter_ms": 15.0, "seq_gap": 0}
+{"ts_ms": 1797015523350, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 271, "rtt_ms": 2.83, "jitter_ms": 0.59, "seq_gap": 0}
+{"ts_ms": 1797015523357, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.429, "tcp_ms": 52.22, "tls_ms": 121.578, "ttfb_ms": 190.407, "total_ms": 195.553, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015523553, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 272, "rtt_ms": 4.28, "jitter_ms": 1.45, "seq_gap": 0}
+{"ts_ms": 1797015523564, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 272, "rtt_ms": 38.8, "jitter_ms": 17.2, "seq_gap": 0}
+{"ts_ms": 1797015523610, "phase": "M0", "stream": "vlm_e2e", "idx": 6, "model": "Qwen/Qwen3-VL-8B-Instruct", "http_status": 200, "rtt_ms": 2276.31, "uplink_kb": 97.19, "parsed_json_ok": true, "skill_id": "idle_no_target", "cloud_error": false, "error": "", "dns_ms": 1.746, "tcp_ms": 51.45, "tls_ms": 124.178, "ttfb_ms": 124.41}
+{"ts_ms": 1797015523652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015523752, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 273, "rtt_ms": 3.11, "jitter_ms": 1.17, "seq_gap": 0}
+{"ts_ms": 1797015523761, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 273, "rtt_ms": 35.1, "jitter_ms": 3.7, "seq_gap": 0}
+{"ts_ms": 1797015523857, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3417, "ram_total_mb": 62782, "cpu_avg_pct": 6.58, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.593, "tj": 58.625}}
+{"ts_ms": 1797015523952, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 274, "rtt_ms": 2.27, "jitter_ms": 0.84, "seq_gap": 0}
+{"ts_ms": 1797015523981, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 274, "rtt_ms": 54.4, "jitter_ms": 19.3, "seq_gap": 0}
+{"ts_ms": 1797015524152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015524152, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 275, "rtt_ms": 2.28, "jitter_ms": 0.01, "seq_gap": 0}
+{"ts_ms": 1797015524161, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 275, "rtt_ms": 33.9, "jitter_ms": 20.5, "seq_gap": 0}
+{"ts_ms": 1797015524355, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 276, "rtt_ms": 4.69, "jitter_ms": 2.41, "seq_gap": 0}
+{"ts_ms": 1797015524378, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3417, "ram_total_mb": 62782, "cpu_avg_pct": 13.92, "cpu_max_pct": 25, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 59.125, "Tboard": 47.0, "GPU": 54.593, "tj": 59.125}}
+{"ts_ms": 1797015524381, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 276, "rtt_ms": 53.0, "jitter_ms": 19.1, "seq_gap": 0}
+{"ts_ms": 1797015524554, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 277, "rtt_ms": 2.78, "jitter_ms": 1.91, "seq_gap": 0}
+{"ts_ms": 1797015524582, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 277, "rtt_ms": 53.2, "jitter_ms": 0.2, "seq_gap": 0}
+{"ts_ms": 1797015524652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015524755, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 278, "rtt_ms": 1.96, "jitter_ms": 0.82, "seq_gap": 0}
+{"ts_ms": 1797015524782, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 278, "rtt_ms": 53.5, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015524898, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3417, "ram_total_mb": 62782, "cpu_avg_pct": 10.33, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 17287, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.812, "tj": 58.375}}
+{"ts_ms": 1797015524954, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 279, "rtt_ms": 1.42, "jitter_ms": 0.54, "seq_gap": 0}
+{"ts_ms": 1797015524981, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 279, "rtt_ms": 51.1, "jitter_ms": 2.4, "seq_gap": 0}
+{"ts_ms": 1797015525152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015525155, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 280, "rtt_ms": 1.43, "jitter_ms": 0.01, "seq_gap": 0}
+{"ts_ms": 1797015525180, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 280, "rtt_ms": 50.3, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015525349, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.487, "tcp_ms": 44.933, "tls_ms": 118.408, "ttfb_ms": 181.449, "total_ms": 186.398, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015525350, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 281, "rtt_ms": 19.2, "jitter_ms": 31.1, "seq_gap": 0}
+{"ts_ms": 1797015525356, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 281, "rtt_ms": 1.64, "jitter_ms": 0.21, "seq_gap": 0}
+{"ts_ms": 1797015525419, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3416, "ram_total_mb": 62782, "cpu_avg_pct": 8.25, "cpu_max_pct": 20, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.375, "Tboard": 47.0, "GPU": 54.5, "tj": 58.375}}
+{"ts_ms": 1797015525558, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 282, "rtt_ms": 2.51, "jitter_ms": 0.87, "seq_gap": 0}
+{"ts_ms": 1797015525560, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 282, "rtt_ms": 29.3, "jitter_ms": 10.1, "seq_gap": 0}
+{"ts_ms": 1797015525652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015525761, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 283, "rtt_ms": 5.32, "jitter_ms": 2.81, "seq_gap": 0}
+{"ts_ms": 1797015525780, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 283, "rtt_ms": 48.9, "jitter_ms": 19.6, "seq_gap": 0}
+{"ts_ms": 1797015525939, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3413, "ram_total_mb": 62782, "cpu_avg_pct": 7.25, "cpu_max_pct": 15, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16951, "temps_c": {"CPU": 58.312, "Tboard": 47.0, "GPU": 54.5, "tj": 58.312}}
+{"ts_ms": 1797015525958, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 284, "rtt_ms": 1.62, "jitter_ms": 3.7, "seq_gap": 0}
+{"ts_ms": 1797015525980, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 284, "rtt_ms": 47.2, "jitter_ms": 1.7, "seq_gap": 0}
+{"ts_ms": 1797015526152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015526160, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 285, "rtt_ms": 2.58, "jitter_ms": 0.96, "seq_gap": 0}
+{"ts_ms": 1797015526181, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 285, "rtt_ms": 48.0, "jitter_ms": 0.8, "seq_gap": 0}
+{"ts_ms": 1797015526360, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 286, "rtt_ms": 1.65, "jitter_ms": 0.93, "seq_gap": 0}
+{"ts_ms": 1797015526381, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 286, "rtt_ms": 47.4, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015526459, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 5.92, "cpu_max_pct": 22, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16712, "temps_c": {"CPU": 58.531, "Tboard": 47.0, "GPU": 54.656, "tj": 58.375}}
+{"ts_ms": 1797015526564, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 287, "rtt_ms": 5.16, "jitter_ms": 3.51, "seq_gap": 0}
+{"ts_ms": 1797015526584, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 287, "rtt_ms": 49.9, "jitter_ms": 2.5, "seq_gap": 0}
+{"ts_ms": 1797015526652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015526762, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 288, "rtt_ms": 2.1, "jitter_ms": 3.06, "seq_gap": 0}
+{"ts_ms": 1797015526780, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 288, "rtt_ms": 45.1, "jitter_ms": 4.8, "seq_gap": 0}
+{"ts_ms": 1797015526962, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 289, "rtt_ms": 2.32, "jitter_ms": 0.22, "seq_gap": 0}
+{"ts_ms": 1797015526980, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 4.58, "cpu_max_pct": 19, "power_rails_mw": {"VDD_GPU_SOC": 6210, "VDD_CPU_CV": 2149, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16473, "temps_c": {"CPU": 58.593, "Tboard": 47.0, "GPU": 54.406, "tj": 58.593}}
+{"ts_ms": 1797015526981, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 289, "rtt_ms": 45.5, "jitter_ms": 0.4, "seq_gap": 0}
+{"ts_ms": 1797015527153, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015527163, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 290, "rtt_ms": 2.32, "jitter_ms": 0.0, "seq_gap": 0}
+{"ts_ms": 1797015527181, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 290, "rtt_ms": 44.8, "jitter_ms": 0.7, "seq_gap": 0}
+{"ts_ms": 1797015527356, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.355, "tcp_ms": 55.125, "tls_ms": 122.412, "ttfb_ms": 188.292, "total_ms": 192.104, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}
+{"ts_ms": 1797015527359, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 291, "rtt_ms": 21.7, "jitter_ms": 23.1, "seq_gap": 0}
+{"ts_ms": 1797015527363, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 291, "rtt_ms": 1.72, "jitter_ms": 0.6, "seq_gap": 0}
+{"ts_ms": 1797015527500, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 16.67, "cpu_max_pct": 24, "power_rails_mw": {"VDD_GPU_SOC": 6445, "VDD_CPU_CV": 3103, "VIN_SYS_5V0": 6897, "VDDQ_VDD2_1V8AO": 1417}, "power_total_mw": 17862, "temps_c": {"CPU": 58.625, "Tboard": 47.0, "GPU": 54.468, "tj": 58.625}}
+{"ts_ms": 1797015527565, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 292, "rtt_ms": 2.6, "jitter_ms": 0.88, "seq_gap": 0}
+{"ts_ms": 1797015527584, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 292, "rtt_ms": 45.6, "jitter_ms": 23.9, "seq_gap": 0}
+{"ts_ms": 1797015527652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015527765, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 293, "rtt_ms": 2.09, "jitter_ms": 0.51, "seq_gap": 0}
+{"ts_ms": 1797015527783, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 293, "rtt_ms": 43.8, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015527965, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 294, "rtt_ms": 1.7, "jitter_ms": 0.39, "seq_gap": 0}
+{"ts_ms": 1797015527981, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 294, "rtt_ms": 41.0, "jitter_ms": 2.8, "seq_gap": 0}
+{"ts_ms": 1797015528021, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 5.58, "cpu_max_pct": 16, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2627, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 17188, "temps_c": {"CPU": 58.25, "Tboard": 47.0, "GPU": 54.75, "tj": 58.25}}
+{"ts_ms": 1797015528152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 351.0}
+{"ts_ms": 1797015528166, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 295, "rtt_ms": 1.94, "jitter_ms": 0.24, "seq_gap": 0}
+{"ts_ms": 1797015528183, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 295, "rtt_ms": 43.0, "jitter_ms": 2.0, "seq_gap": 0}
+{"ts_ms": 1797015528369, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 296, "rtt_ms": 4.87, "jitter_ms": 2.93, "seq_gap": 0}
+{"ts_ms": 1797015528382, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 296, "rtt_ms": 41.2, "jitter_ms": 1.8, "seq_gap": 0}
+{"ts_ms": 1797015528541, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3412, "ram_total_mb": 62782, "cpu_avg_pct": 7.33, "cpu_max_pct": 24, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2388, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1316}, "power_total_mw": 16949, "temps_c": {"CPU": 58.25, "Tboard": 47.0, "GPU": 54.531, "tj": 58.25}}
+{"ts_ms": 1797015528572, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 297, "rtt_ms": 6.08, "jitter_ms": 1.21, "seq_gap": 0}
+{"ts_ms": 1797015528582, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 297, "rtt_ms": 40.9, "jitter_ms": 0.3, "seq_gap": 0}
+{"ts_ms": 1797015528652, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 292.5}
+{"ts_ms": 1797015528768, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 298, "rtt_ms": 2.44, "jitter_ms": 3.64, "seq_gap": 0}
+{"ts_ms": 1797015528803, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 298, "rtt_ms": 60.9, "jitter_ms": 20.0, "seq_gap": 0}
+{"ts_ms": 1797015528968, "phase": "M0", "stream": "ping", "target": "192.168.194.154", "icmp_seq": 299, "rtt_ms": 1.76, "jitter_ms": 0.68, "seq_gap": 0}
+{"ts_ms": 1797015528981, "phase": "M0", "stream": "ping", "target": "223.5.5.5", "icmp_seq": 299, "rtt_ms": 38.2, "jitter_ms": 22.7, "seq_gap": 0}
+{"ts_ms": 1797015529062, "phase": "M0", "stream": "tegrastats", "ram_used_mb": 3411, "ram_total_mb": 62782, "cpu_avg_pct": 5.92, "cpu_max_pct": 17, "power_rails_mw": {"VDD_GPU_SOC": 6449, "VDD_CPU_CV": 2390, "VIN_SYS_5V0": 6796, "VDDQ_VDD2_1V8AO": 1318}, "power_total_mw": 16953, "temps_c": {"CPU": 58.156, "Tboard": 47.0, "GPU": 54.437, "tj": 58.156}}
+{"ts_ms": 1797015529152, "phase": "M0", "stream": "wifi_phy", "connected": true, "bssid": "72:b4:53:b8:ab:41", "ssid": "荣耀X50", "freq_mhz": 5745, "rssi_dbm": -57.0, "tx_bitrate_mbps": 117.0, "rx_bitrate_mbps": 6.0}
+{"ts_ms": 1797015529154, "phase": "M0", "stream": "ping_summary", "target": "223.5.5.5", "sent": 300, "recv": 299, "loss_pct": 0.333333}
+{"ts_ms": 1797015529154, "phase": "M0", "stream": "ping_summary", "target": "192.168.194.154", "sent": 299, "recv": 299, "loss_pct": 0.0}
+{"ts_ms": 1797015529363, "phase": "M0", "stream": "https_probe", "http_status": 200, "dns_ms": 1.572, "tcp_ms": 45.758, "tls_ms": 123.664, "ttfb_ms": 194.214, "total_ms": 201.147, "ok": true, "url": "https://api.siliconflow.cn/v1/models", "error": ""}

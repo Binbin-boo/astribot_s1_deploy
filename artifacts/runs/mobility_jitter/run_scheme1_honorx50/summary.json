@@ -1,0 +1,1140 @@
+{
+  "phases": [
+    {
+      "phase": "M0",
+      "record_counts": {
+        "chassis_state": 303,
+        "https_probe": 31,
+        "ping": 598,
+        "ping_summary": 2,
+        "tegrastats": 115,
+        "vlm_e2e": 6,
+        "wifi_phy": 121
+      },
+      "wifi_phy": {
+        "samples": 121,
+        "connected_samples": 121,
+        "unique_bssids": [
+          "72:b4:53:b8:ab:41"
+        ],
+        "bssid_switches": 0,
+        "rssi_dbm": {
+          "count": 121,
+          "min": -58.0,
+          "p50": -57.0,
+          "p95": -56.0,
+          "p99": -56.0,
+          "mean": -56.785,
+          "max": -56.0
+        },
+        "tx_bitrate_mbps": {
+          "count": 121,
+          "min": 87.8,
+          "p50": 117.0,
+          "p95": 175.5,
+          "p99": 222.3,
+          "mean": 129.33,
+          "max": 234.0
+        },
+        "rx_bitrate_mbps": {
+          "count": 121,
+          "min": 6.0,
+          "p50": 351.0,
+          "p95": 351.0,
+          "p99": 351.0,
+          "mean": 329.293,
+          "max": 351.0
+        }
+      },
+      "ping": {
+        "192.168.194.154": {
+          "sent": 299,
+          "recv": 299,
+          "loss_pct": 0.0,
+          "rtt_ms": {
+            "count": 299,
+            "min": 1.22,
+            "p50": 1.99,
+            "p95": 4.181,
+            "p99": 6.094,
+            "mean": 2.271,
+            "max": 8.98
+          },
+          "jitter_ms": {
+            "count": 298,
+            "min": 0.0,
+            "p50": 0.6,
+            "p95": 2.793,
+            "p99": 4.478,
+            "mean": 0.886,
+            "max": 7.11
+          }
+        },
+        "223.5.5.5": {
+          "sent": 300,
+          "recv": 299,
+          "loss_pct": 0.333333,
+          "rtt_ms": {
+            "count": 299,
+            "min": 17.5,
+            "p50": 41.0,
+            "p95": 87.52,
+            "p99": 114.44,
+            "mean": 42.92,
+            "max": 173.0
+          },
+          "jitter_ms": {
+            "count": 298,
+            "min": 0.0,
+            "p50": 14.95,
+            "p95": 65.515,
+            "p99": 100.318,
+            "mean": 19.694,
+            "max": 151.8
+          }
+        }
+      },
+      "https_probe": {
+        "count": 31,
+        "error_count": 0,
+        "total_ms": {
+          "count": 31,
+          "min": 178.336,
+          "p50": 216.46,
+          "p95": 266.483,
+          "p99": 293.411,
+          "mean": 218.662,
+          "max": 298.519
+        },
+        "ttfb_ms": {
+          "count": 31,
+          "min": 169.785,
+          "p50": 211.608,
+          "p95": 262.959,
+          "p99": 293.012,
+          "mean": 214.84,
+          "max": 298.427
+        }
+      },
+      "vlm_e2e": {
+        "count": 6,
+        "cloud_error_count": 0,
+        "parsed_json_ok_count": 6,
+        "uplink_kb_mean": 97.19,
+        "rtt_ms_ok": {
+          "count": 6,
+          "min": 2009.65,
+          "p50": 2436.115,
+          "p95": 3445.745,
+          "p99": 3685.917,
+          "mean": 2574.875,
+          "max": 3745.96
+        },
+        "rtt_ms_all": {
+          "count": 6,
+          "min": 2009.65,
+          "p50": 2436.115,
+          "p95": 3445.745,
+          "p99": 3685.917,
+          "mean": 2574.875,
+          "max": 3745.96
+        }
+      },
+      "chassis": {
+        "samples": 303,
+        "moving_samples": 0,
+        "stationary_samples": 303,
+        "motion_slices": {
+          "stationary": {
+            "rssi_dbm": {
+              "count": 121,
+              "min": -58.0,
+              "p50": -57.0,
+              "p95": -56.0,
+              "p99": -56.0,
+              "mean": -56.785,
+              "max": -56.0
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 299,
+                  "min": 1.22,
+                  "p50": 1.99,
+                  "p95": 4.181,
+                  "p99": 6.094,
+                  "mean": 2.271,
+                  "max": 8.98
+                },
+                "jitter_ms": {
+                  "count": 298,
+                  "min": 0.0,
+                  "p50": 0.6,
+                  "p95": 2.793,
+                  "p99": 4.478,
+                  "mean": 0.886,
+                  "max": 7.11
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 299,
+                  "min": 17.5,
+                  "p50": 41.0,
+                  "p95": 87.52,
+                  "p99": 114.44,
+                  "mean": 42.92,
+                  "max": 173.0
+                },
+                "jitter_ms": {
+                  "count": 298,
+                  "min": 0.0,
+                  "p50": 14.95,
+                  "p95": 65.515,
+                  "p99": 100.318,
+                  "mean": 19.694,
+                  "max": 151.8
+                }
+              }
+            }
+          },
+          "moving": {
+            "rssi_dbm": {
+              "count": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "mean": null,
+              "max": null
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                },
+                "jitter_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                },
+                "jitter_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "tegrastats": {
+        "samples": 115,
+        "cpu_avg_pct": {
+          "count": 115,
+          "min": 4.58,
+          "p50": 7.75,
+          "p95": 16.432,
+          "p99": 18.975,
+          "mean": 9.208,
+          "max": 20.08
+        },
+        "power_total_mw": {
+          "count": 115,
+          "min": 16473.0,
+          "p50": 16951.0,
+          "p95": 17862.6,
+          "p99": 18101.0,
+          "mean": 17160.417,
+          "max": 18339.0
+        },
+        "vdd_in_mw": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "phase": "M1",
+      "record_counts": {
+        "chassis_state": 303,
+        "https_probe": 31,
+        "ping": 598,
+        "ping_summary": 2,
+        "tegrastats": 115,
+        "vlm_e2e": 6,
+        "wifi_phy": 121
+      },
+      "wifi_phy": {
+        "samples": 121,
+        "connected_samples": 121,
+        "unique_bssids": [
+          "72:b4:53:b8:ab:41"
+        ],
+        "bssid_switches": 0,
+        "rssi_dbm": {
+          "count": 121,
+          "min": -60.0,
+          "p50": -56.0,
+          "p95": -50.0,
+          "p99": -50.0,
+          "mean": -55.818,
+          "max": -50.0
+        },
+        "tx_bitrate_mbps": {
+          "count": 121,
+          "min": 117.0,
+          "p50": 117.0,
+          "p95": 263.3,
+          "p99": 292.5,
+          "mean": 166.562,
+          "max": 292.5
+        },
+        "rx_bitrate_mbps": {
+          "count": 121,
+          "min": 234.0,
+          "p50": 351.0,
+          "p95": 390.0,
+          "p99": 390.0,
+          "mean": 330.86,
+          "max": 390.0
+        }
+      },
+      "ping": {
+        "192.168.194.154": {
+          "sent": 299,
+          "recv": 299,
+          "loss_pct": 0.0,
+          "rtt_ms": {
+            "count": 299,
+            "min": 1.1,
+            "p50": 2.05,
+            "p95": 4.585,
+            "p99": 5.621,
+            "mean": 2.3,
+            "max": 7.82
+          },
+          "jitter_ms": {
+            "count": 298,
+            "min": 0.0,
+            "p50": 0.635,
+            "p95": 3.01,
+            "p99": 3.91,
+            "mean": 0.926,
+            "max": 6.09
+          }
+        },
+        "223.5.5.5": {
+          "sent": 300,
+          "recv": 299,
+          "loss_pct": 0.333333,
+          "rtt_ms": {
+            "count": 299,
+            "min": 17.5,
+            "p50": 39.6,
+            "p95": 77.08,
+            "p99": 92.668,
+            "mean": 42.599,
+            "max": 292.0
+          },
+          "jitter_ms": {
+            "count": 298,
+            "min": 0.0,
+            "p50": 18.15,
+            "p95": 58.3,
+            "p99": 69.928,
+            "mean": 19.611,
+            "max": 262.4
+          }
+        }
+      },
+      "https_probe": {
+        "count": 31,
+        "error_count": 0,
+        "total_ms": {
+          "count": 31,
+          "min": 167.791,
+          "p50": 212.691,
+          "p95": 248.965,
+          "p99": 264.976,
+          "mean": 211.65,
+          "max": 269.568
+        },
+        "ttfb_ms": {
+          "count": 31,
+          "min": 164.663,
+          "p50": 212.01,
+          "p95": 247.982,
+          "p99": 264.895,
+          "mean": 208.251,
+          "max": 269.487
+        }
+      },
+      "vlm_e2e": {
+        "count": 6,
+        "cloud_error_count": 0,
+        "parsed_json_ok_count": 6,
+        "uplink_kb_mean": 97.19,
+        "rtt_ms_ok": {
+          "count": 6,
+          "min": 2197.55,
+          "p50": 2377.46,
+          "p95": 2768.18,
+          "p99": 2770.844,
+          "mean": 2455.755,
+          "max": 2771.51
+        },
+        "rtt_ms_all": {
+          "count": 6,
+          "min": 2197.55,
+          "p50": 2377.46,
+          "p95": 2768.18,
+          "p99": 2770.844,
+          "mean": 2455.755,
+          "max": 2771.51
+        }
+      },
+      "chassis": {
+        "samples": 303,
+        "moving_samples": 131,
+        "stationary_samples": 172,
+        "motion_slices": {
+          "stationary": {
+            "rssi_dbm": {
+              "count": 72,
+              "min": -60.0,
+              "p50": -56.0,
+              "p95": -50.55,
+              "p99": -50.0,
+              "mean": -56.292,
+              "max": -50.0
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 166,
+                  "min": 1.32,
+                  "p50": 1.985,
+                  "p95": 4.1,
+                  "p99": 4.877,
+                  "mean": 2.167,
+                  "max": 5.59
+                },
+                "jitter_ms": {
+                  "count": 165,
+                  "min": 0.0,
+                  "p50": 0.53,
+                  "p95": 2.876,
+                  "p99": 3.344,
+                  "mean": 0.789,
+                  "max": 3.66
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 167,
+                  "min": 17.5,
+                  "p50": 42.2,
+                  "p95": 79.36,
+                  "p99": 94.436,
+                  "mean": 44.112,
+                  "max": 292.0
+                },
+                "jitter_ms": {
+                  "count": 166,
+                  "min": 0.0,
+                  "p50": 19.15,
+                  "p95": 57.775,
+                  "p99": 122.59,
+                  "mean": 21.414,
+                  "max": 262.4
+                }
+              }
+            }
+          },
+          "moving": {
+            "rssi_dbm": {
+              "count": 49,
+              "min": -59.0,
+              "p50": -56.0,
+              "p95": -50.0,
+              "p99": -50.0,
+              "mean": -55.122,
+              "max": -50.0
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 133,
+                  "min": 1.1,
+                  "p50": 2.22,
+                  "p95": 4.848,
+                  "p99": 5.684,
+                  "mean": 2.465,
+                  "max": 7.82
+                },
+                "jitter_ms": {
+                  "count": 133,
+                  "min": 0.02,
+                  "p50": 0.68,
+                  "p95": 3.364,
+                  "p99": 5.369,
+                  "mean": 1.096,
+                  "max": 6.09
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 132,
+                  "min": 17.7,
+                  "p50": 38.75,
+                  "p95": 74.415,
+                  "p99": 88.859,
+                  "mean": 40.685,
+                  "max": 96.0
+                },
+                "jitter_ms": {
+                  "count": 132,
+                  "min": 0.1,
+                  "p50": 17.0,
+                  "p95": 51.425,
+                  "p99": 59.569,
+                  "mean": 17.344,
+                  "max": 61.5
+                }
+              }
+            }
+          }
+        }
+      },
+      "tegrastats": {
+        "samples": 115,
+        "cpu_avg_pct": {
+          "count": 115,
+          "min": 5.0,
+          "p50": 6.67,
+          "p95": 15.82,
+          "p99": 17.319,
+          "mean": 8.209,
+          "max": 18.42
+        },
+        "power_total_mw": {
+          "count": 115,
+          "min": 16706.0,
+          "p50": 16951.0,
+          "p95": 18097.0,
+          "p99": 18101.0,
+          "mean": 17148.243,
+          "max": 18335.0
+        },
+        "vdd_in_mw": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "phase": "M2",
+      "record_counts": {
+        "chassis_state": 449,
+        "https_probe": 46,
+        "ping": 892,
+        "ping_summary": 2,
+        "tegrastats": 172,
+        "vlm_e2e": 8,
+        "wifi_phy": 181
+      },
+      "wifi_phy": {
+        "samples": 181,
+        "connected_samples": 181,
+        "unique_bssids": [
+          "72:b4:53:b8:ab:41"
+        ],
+        "bssid_switches": 0,
+        "rssi_dbm": {
+          "count": 181,
+          "min": -62.0,
+          "p50": -59.0,
+          "p95": -56.0,
+          "p99": -55.0,
+          "mean": -58.646,
+          "max": -55.0
+        },
+        "tx_bitrate_mbps": {
+          "count": 181,
+          "min": 58.5,
+          "p50": 117.0,
+          "p95": 234.0,
+          "p99": 239.86,
+          "mean": 124.121,
+          "max": 263.3
+        },
+        "rx_bitrate_mbps": {
+          "count": 181,
+          "min": 6.0,
+          "p50": 292.5,
+          "p95": 351.0,
+          "p99": 351.0,
+          "mean": 281.721,
+          "max": 351.0
+        }
+      },
+      "ping": {
+        "192.168.194.154": {
+          "sent": 449,
+          "recv": 445,
+          "loss_pct": 0.890869,
+          "rtt_ms": {
+            "count": 445,
+            "min": 1.17,
+            "p50": 1.99,
+            "p95": 5.25,
+            "p99": 105.212,
+            "mean": 5.075,
+            "max": 264.0
+          },
+          "jitter_ms": {
+            "count": 444,
+            "min": 0.0,
+            "p50": 0.66,
+            "p95": 7.945,
+            "p99": 187.832,
+            "mean": 6.248,
+            "max": 262.11
+          }
+        },
+        "223.5.5.5": {
+          "sent": 449,
+          "recv": 447,
+          "loss_pct": 0.445434,
+          "rtt_ms": {
+            "count": 447,
+            "min": 17.0,
+            "p50": 40.2,
+            "p95": 99.32,
+            "p99": 297.94,
+            "mean": 49.994,
+            "max": 572.0
+          },
+          "jitter_ms": {
+            "count": 446,
+            "min": 0.0,
+            "p50": 18.95,
+            "p95": 116.625,
+            "p99": 247.96,
+            "mean": 29.976,
+            "max": 547.8
+          }
+        }
+      },
+      "https_probe": {
+        "count": 46,
+        "error_count": 0,
+        "total_ms": {
+          "count": 46,
+          "min": 174.326,
+          "p50": 223.067,
+          "p95": 493.053,
+          "p99": 570.879,
+          "mean": 252.125,
+          "max": 607.533
+        },
+        "ttfb_ms": {
+          "count": 46,
+          "min": 172.17,
+          "p50": 218.11,
+          "p95": 491.468,
+          "p99": 570.802,
+          "mean": 249.494,
+          "max": 607.457
+        }
+      },
+      "vlm_e2e": {
+        "count": 8,
+        "cloud_error_count": 0,
+        "parsed_json_ok_count": 8,
+        "uplink_kb_mean": 97.19,
+        "rtt_ms_ok": {
+          "count": 8,
+          "min": 1945.68,
+          "p50": 2617.77,
+          "p95": 4149.376,
+          "p99": 4153.427,
+          "mean": 2895.525,
+          "max": 4154.44
+        },
+        "rtt_ms_all": {
+          "count": 8,
+          "min": 1945.68,
+          "p50": 2617.77,
+          "p95": 4149.376,
+          "p99": 4153.427,
+          "mean": 2895.525,
+          "max": 4154.44
+        }
+      },
+      "chassis": {
+        "samples": 449,
+        "moving_samples": 324,
+        "stationary_samples": 125,
+        "motion_slices": {
+          "stationary": {
+            "rssi_dbm": {
+              "count": 52,
+              "min": -61.0,
+              "p50": -59.0,
+              "p95": -55.0,
+              "p99": -55.0,
+              "mean": -58.827,
+              "max": -55.0
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 124,
+                  "min": 1.24,
+                  "p50": 2.025,
+                  "p95": 3.899,
+                  "p99": 5.165,
+                  "mean": 2.238,
+                  "max": 7.47
+                },
+                "jitter_ms": {
+                  "count": 123,
+                  "min": 0.0,
+                  "p50": 0.53,
+                  "p95": 2.815,
+                  "p99": 3.573,
+                  "mean": 0.868,
+                  "max": 6.8
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 122,
+                  "min": 19.0,
+                  "p50": 38.9,
+                  "p95": 73.27,
+                  "p99": 106.049,
+                  "mean": 40.68,
+                  "max": 141.0
+                },
+                "jitter_ms": {
+                  "count": 121,
+                  "min": 0.1,
+                  "p50": 16.3,
+                  "p95": 51.7,
+                  "p99": 80.46,
+                  "mean": 17.502,
+                  "max": 120.0
+                }
+              }
+            }
+          },
+          "moving": {
+            "rssi_dbm": {
+              "count": 129,
+              "min": -62.0,
+              "p50": -59.0,
+              "p95": -56.0,
+              "p99": -55.0,
+              "mean": -58.574,
+              "max": -55.0
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 321,
+                  "min": 1.17,
+                  "p50": 1.97,
+                  "p95": 6.25,
+                  "p99": 136.8,
+                  "mean": 6.171,
+                  "max": 264.0
+                },
+                "jitter_ms": {
+                  "count": 321,
+                  "min": 0.0,
+                  "p50": 0.78,
+                  "p95": 55.28,
+                  "p99": 197.76,
+                  "mean": 8.31,
+                  "max": 262.11
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 325,
+                  "min": 17.0,
+                  "p50": 40.8,
+                  "p95": 107.4,
+                  "p99": 309.08,
+                  "mean": 53.49,
+                  "max": 572.0
+                },
+                "jitter_ms": {
+                  "count": 325,
+                  "min": 0.0,
+                  "p50": 19.7,
+                  "p95": 148.28,
+                  "p99": 260.592,
+                  "mean": 34.62,
+                  "max": 547.8
+                }
+              }
+            }
+          }
+        }
+      },
+      "tegrastats": {
+        "samples": 172,
+        "cpu_avg_pct": {
+          "count": 172,
+          "min": 4.33,
+          "p50": 7.0,
+          "p95": 16.242,
+          "p99": 18.492,
+          "mean": 8.496,
+          "max": 20.25
+        },
+        "power_total_mw": {
+          "count": 172,
+          "min": 16706.0,
+          "p50": 16951.0,
+          "p95": 18097.0,
+          "p99": 18240.7,
+          "mean": 17182.558,
+          "max": 18437.0
+        },
+        "vdd_in_mw": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "phase": "M3",
+      "record_counts": {
+        "chassis_state": 303,
+        "https_probe": 31,
+        "ping": 597,
+        "ping_summary": 2,
+        "tegrastats": 115,
+        "vlm_e2e": 6,
+        "wifi_phy": 121
+      },
+      "wifi_phy": {
+        "samples": 121,
+        "connected_samples": 121,
+        "unique_bssids": [
+          "72:b4:53:b8:ab:41"
+        ],
+        "bssid_switches": 0,
+        "rssi_dbm": {
+          "count": 121,
+          "min": -70.0,
+          "p50": -70.0,
+          "p95": -69.0,
+          "p99": -68.0,
+          "mean": -69.504,
+          "max": -68.0
+        },
+        "tx_bitrate_mbps": {
+          "count": 121,
+          "min": 6.0,
+          "p50": 29.3,
+          "p95": 58.5,
+          "p99": 58.5,
+          "mean": 37.756,
+          "max": 58.5
+        },
+        "rx_bitrate_mbps": {
+          "count": 121,
+          "min": 6.0,
+          "p50": 117.0,
+          "p95": 117.0,
+          "p99": 163.8,
+          "mean": 109.616,
+          "max": 234.0
+        }
+      },
+      "ping": {
+        "192.168.194.154": {
+          "sent": 299,
+          "recv": 299,
+          "loss_pct": 0.0,
+          "rtt_ms": {
+            "count": 299,
+            "min": 1.23,
+            "p50": 2.49,
+            "p95": 5.667,
+            "p99": 54.432,
+            "mean": 3.857,
+            "max": 69.1
+          },
+          "jitter_ms": {
+            "count": 298,
+            "min": 0.0,
+            "p50": 0.81,
+            "p95": 7.359,
+            "p99": 53.869,
+            "mean": 2.92,
+            "max": 67.29
+          }
+        },
+        "223.5.5.5": {
+          "sent": 299,
+          "recv": 298,
+          "loss_pct": 0.334448,
+          "rtt_ms": {
+            "count": 298,
+            "min": 17.3,
+            "p50": 36.4,
+            "p95": 80.175,
+            "p99": 684.24,
+            "mean": 52.769,
+            "max": 1298.0
+          },
+          "jitter_ms": {
+            "count": 297,
+            "min": 0.0,
+            "p50": 15.0,
+            "p95": 52.56,
+            "p99": 207.04,
+            "mean": 24.808,
+            "max": 1257.1
+          }
+        }
+      },
+      "https_probe": {
+        "count": 31,
+        "error_count": 0,
+        "total_ms": {
+          "count": 31,
+          "min": 178.395,
+          "p50": 213.217,
+          "p95": 278.307,
+          "p99": 381.087,
+          "mean": 224.054,
+          "max": 423.458
+        },
+        "ttfb_ms": {
+          "count": 31,
+          "min": 173.047,
+          "p50": 209.562,
+          "p95": 272.193,
+          "p99": 376.255,
+          "mean": 221.309,
+          "max": 418.916
+        }
+      },
+      "vlm_e2e": {
+        "count": 6,
+        "cloud_error_count": 0,
+        "parsed_json_ok_count": 6,
+        "uplink_kb_mean": 97.19,
+        "rtt_ms_ok": {
+          "count": 6,
+          "min": 1644.33,
+          "p50": 2088.615,
+          "p95": 2150.068,
+          "p99": 2153.341,
+          "mean": 1986.722,
+          "max": 2154.16
+        },
+        "rtt_ms_all": {
+          "count": 6,
+          "min": 1644.33,
+          "p50": 2088.615,
+          "p95": 2150.068,
+          "p99": 2153.341,
+          "mean": 1986.722,
+          "max": 2154.16
+        }
+      },
+      "chassis": {
+        "samples": 303,
+        "moving_samples": 0,
+        "stationary_samples": 303,
+        "motion_slices": {
+          "stationary": {
+            "rssi_dbm": {
+              "count": 121,
+              "min": -70.0,
+              "p50": -70.0,
+              "p95": -69.0,
+              "p99": -68.0,
+              "mean": -69.504,
+              "max": -68.0
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 299,
+                  "min": 1.23,
+                  "p50": 2.49,
+                  "p95": 5.667,
+                  "p99": 54.432,
+                  "mean": 3.857,
+                  "max": 69.1
+                },
+                "jitter_ms": {
+                  "count": 298,
+                  "min": 0.0,
+                  "p50": 0.81,
+                  "p95": 7.359,
+                  "p99": 53.869,
+                  "mean": 2.92,
+                  "max": 67.29
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 298,
+                  "min": 17.3,
+                  "p50": 36.4,
+                  "p95": 80.175,
+                  "p99": 684.24,
+                  "mean": 52.769,
+                  "max": 1298.0
+                },
+                "jitter_ms": {
+                  "count": 297,
+                  "min": 0.0,
+                  "p50": 15.0,
+                  "p95": 52.56,
+                  "p99": 207.04,
+                  "mean": 24.808,
+                  "max": 1257.1
+                }
+              }
+            }
+          },
+          "moving": {
+            "rssi_dbm": {
+              "count": 0,
+              "min": null,
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "mean": null,
+              "max": null
+            },
+            "ping": {
+              "192.168.194.154": {
+                "rtt_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                },
+                "jitter_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                }
+              },
+              "223.5.5.5": {
+                "rtt_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                },
+                "jitter_ms": {
+                  "count": 0,
+                  "min": null,
+                  "p50": null,
+                  "p95": null,
+                  "p99": null,
+                  "mean": null,
+                  "max": null
+                }
+              }
+            }
+          }
+        }
+      },
+      "tegrastats": {
+        "samples": 115,
+        "cpu_avg_pct": {
+          "count": 115,
+          "min": 5.17,
+          "p50": 7.17,
+          "p95": 17.245,
+          "p99": 18.976,
+          "mean": 8.867,
+          "max": 22.08
+        },
+        "power_total_mw": {
+          "count": 115,
+          "min": 16471.0,
+          "p50": 16951.0,
+          "p95": 18101.0,
+          "p99": 18404.24,
+          "mean": 17174.078,
+          "max": 18441.0
+        },
+        "vdd_in_mw": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        }
+      }
+    }
+  ]
+}
