@@ -1,6 +1,6 @@
-# 实验与演进时间线（V0 → V12）
+# 实验与演进时间线（V0 → V14）
 
-> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 凌晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化、移动底盘 Wi-Fi 链路抖动、弱信号跨远端 Agent 横向对照与 `B1 vs. Ours` 轮询消融** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。
+> 本文档完整记录 `2026-12-11` 夜间至 `2026-12-12` 清晨在 **Astribot S1** 实机上探索 **Qwen VLM × 多技能闭环切换、系统延迟优化、移动底盘 Wi-Fi 链路抖动、强/弱信号跨远端 Agent 横向对照与 `B1 vs. Ours` 轮询消融** 的完整尝试过程。所有数据均直接取自本地留存日志，不掺杂任何估算。全局总结版请见 [`COMPLETE_EXPERIMENTS_SUMMARY.md`](COMPLETE_EXPERIMENTS_SUMMARY.md)。
 
 ---
 
@@ -21,6 +21,8 @@
 | **V10** | `02:39–03:45` | [`summary.md`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/summary.md)<br>[`M0..M3_merged.jsonl`](../artifacts/runs/mobility_jitter/run_scheme1_honorx50/M2_merged.jsonl) | `Qwen3-VL-8B` / 方案 1 移动 Wi-Fi 抖动（M0–M3） | `1986.7–2895.5 / 4154.4 ms` (`0/26` err) | 新增 [`mobility_jitter/`](../mobility_jitter/MOBILITY_JITTER_SUMMARY.md) 4 路同步采集与 SDK `'safe'` 底盘摆动/直行工具链；实测 M2 直线往返移动切片 1 跳 Wi-Fi 抖动 P95 从 `2.8 ms` 飙至 `55.3 ms`（max `264.0 ms`、丢包 `0.89%`）、HTTPS P95 翻倍至 `493.1 ms`，M3 弱信号 (`-70 dBm`) TX 塌缩至 `29.3 / 6.0 Mbps`、公网 P99 飙至 `684.2 ms`（max `1298 ms`） |
 | **V11** | `04:08–04:16` | [`summary.md`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.md)<br>[`summary.json`](../artifacts/runs/remote_agent_bench/weak_signal_m3/summary.json) | 4 个远端 Agent × 20 步 Shadow（Orin `wlan0` 弱信号） | `30B-A3B` **`1278.0 / 1819.7 ms`** (`0/20`)<br>`8B-Inst` `1884.2 / 5028.9 ms` (`0/20`)<br>`32B-Inst` `5928.7 / 8483.4 ms` (`0/20`)<br>`8B-Think` `11065.9 / 45002.1 ms` (`1/20`) | 在 `-65 dBm`（min `-91 dBm`）弱信号 `wlan0` 上固定 480px JPEG (`33.31 KB`) 与 20 步 Shadow 集横向测 4 模型：3 个 `Instruct` 模型均 `20/20 (100%)` **PASS** Phase 1 门槛；`30B-A3B` MoE 最快最稳（P95 `1299.3 ms`、`0` 次 `>5 s`）；`8B-Thinking` 输出膨胀 `11.8×` 致 `45 s` 超时 **FAIL** |
 | **V12** | `04:23–04:27` | [`summary.md`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.md)<br>[`summary.json`](../artifacts/runs/remote_agent_bench/b1_vs_ours_weak_signal/summary.json) | `8B-Inst` & `30B-A3B` / `B1` (1 Hz) vs. `Ours`（60 s 弱信号 `wlan0`） | `B1` `1046.5 / 4407.8 ms` (`8B`), `1008.4 / 2641.3 ms` (`30B-A3B`)<br>`Ours` `2805.8 / 4609.7 ms` (`8B`), `2879.9 / 3792.1 ms` (`30B-A3B`) | 同用 `480px` JPEG 实测 60 s 对照：`Ours` 将调用数 `60 -> 6`（**`10.0×`**）、上行流量 `1964 -> 209.9 KB`（**`9.36×`**），`0` 错误、并发峰值 `5/3 -> 1`、陈旧 `3/2 -> 0`、乱序 `4/0 -> 0`、OOD `100% -> 0%`（**PASS** 第 5 节门槛）；同时捕获 10 s 稀疏冷请求下热点 DNS 唤醒 `~0.8 s` 现象 |
+| **V13** | `04:36–04:55` | [`real_v13_task1_30b_a3b_wlan0.jsonl`](../artifacts/runs/qwen_rua_demo/real_v13_task1_30b_a3b_wlan0.jsonl)<br>[`real_v13_task1_30b_a3b_3cam_wlan0.jsonl`](../artifacts/runs/qwen_rua_demo/real_v13_task1_30b_a3b_3cam_wlan0.jsonl) | `30B-A3B` / 弱信号代理闭环（单/3 视角） | 单视角 TTS P50 `3142.8 ms`<br>3 视角 TTS P50 `3122.3 ms` (`0` err) | 新增 `orin_wlan0_proxy.py`、`run_closed_loop_via_wlan0.py` 与 3 视角闭环控制；路由 `100%`（`2/2`），固化 Z/X/Y 调参与无符号混淆的 `obj_pos_to_delta_xy()` 对准映射 |
+| **V14** | `05:02–05:29` | [`STRONG_VS_WEAK_SUMMARY.md`](../remote_agent_bench/STRONG_VS_WEAK_SUMMARY.md)<br>[`strong_signal_3cam_shadow`](../artifacts/runs/remote_agent_bench/strong_signal_3cam_shadow/) | V11 + V12 + 3 视角 Shadow 强信号对照组 (`-54 dBm`, 0 运动) | V11 `30B-A3B` **`1888.7 ms`**; V14 3 视角 `30B-A3B` **`1859.9 ms`**, `8B` `2239.8 ms`, `32B` `5897.2 ms` | 补齐“强/弱信号 × 多远端 Agent × `B1/Ours` × 3 视角”完整 matrix：`8B-Thinking` 在强信号仍超时 FAIL；`B1` 在强信号仍 `max_inflight=3` + 陈旧/乱序/100% OOD；强信号令 `30B-A3B` 3 视角较弱信号提速 **`40.4%`** |
 
 ---
 

@@ -32,6 +32,7 @@
 
 | 路径 | 面向读者 | 目标与职责说明 |
 | :--- | :--- | :--- |
+| [`docs/COMPLETE_EXPERIMENTS_SUMMARY.md`](docs/COMPLETE_EXPERIMENTS_SUMMARY.md) | **全员必读** | **全部实验一站式总报告（V0 → V14）：实验内容、全量实测数值与系统/无线/安全性深度分析** |
 | [`README.md`](README.md) | **给人看** | 仓库总览、文件导航、环境部署与快速复现命令手册 |
 | [`AGENTS.md`](AGENTS.md) | **给 Agent 看** | 硬件/网络拓扑、安全红线、关键代码入口与“每次实验必更新文档+代码”强制规范 |
 | [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md) | 人 / Agent | 从 V0 到 V14 的完整时间线：每次具体改了什么、真实数据对比及每版暴露的问题 |
@@ -116,5 +117,5 @@ python mobility_jitter/analyze_mobility_jitter.py --run-dir "$OUT_DIR"
 ---
 
 ## 五、推荐阅读顺序
-1. **人类协作者**：先看本 [`README.md`](README.md) → 再看 [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md)（了解每轮改动与踩坑）→ 深入双臂切换看 [`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md)，深入移动 Wi-Fi 抖动看 [`mobility_jitter/MOBILITY_JITTER_SUMMARY.md`](mobility_jitter/MOBILITY_JITTER_SUMMARY.md)。
+1. **人类协作者**：建议优先通读全量总结 [`docs/COMPLETE_EXPERIMENTS_SUMMARY.md`](docs/COMPLETE_EXPERIMENTS_SUMMARY.md)（包含 V0–V14 所有内容、结果与分析）→ 按需查阅 [`docs/EXPERIMENT_TIMELINE.md`](docs/EXPERIMENT_TIMELINE.md)（演进细节）、[`remote_agent_bench/STRONG_VS_WEAK_SUMMARY.md`](remote_agent_bench/STRONG_VS_WEAK_SUMMARY.md)（强弱信号无线对照）、[`qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md`](qwen_rua_sdk/MULTI_SKILL_SWITCH_SUMMARY.md)（双臂切换与 TTS）及 [`mobility_jitter/MOBILITY_JITTER_SUMMARY.md`](mobility_jitter/MOBILITY_JITTER_SUMMARY.md)（底盘 Wi-Fi 抖动）。
 2. **AI Agent 协作者**：务必优先读取 [`AGENTS.md`](AGENTS.md)，严格遵守安全红线与每次实验后的文档/代码同步更新协议。
