@@ -2,12 +2,13 @@
 set -euo pipefail
 
 # ==============================================================================
-# Astribot S1 Unified Launcher (x86 WebUI + Orin ROS1 Camera Driver)
+# Astribot S1 Unified Launcher (x86 WebUI + Orin ROS1 Camera + Video Diagnostics)
 # ==============================================================================
 ROBOT_HOST="192.168.0.10"
 ROBOT_USER="astribot"
 ROBOT_PASS="Astribot@123456"
 WEB_PORT="5141"
+VIDEO_PORT="8080"
 NM_CONN="astribot_s1"
 LOCAL_IP="192.168.0.75/24"
 WEB_URL="http://${ROBOT_HOST}:${WEB_PORT}/"
@@ -22,6 +23,7 @@ MODE="start"
 OPEN_BROWSER=0
 RESTART_CAMERA=0
 WITH_CAMERA=1
+OPEN_VIEW=0
 
 for arg in "$@"; do
   case "$arg" in
@@ -31,6 +33,9 @@ for arg in "$@"; do
     --status)
       MODE="status"
       ;;
+    --diagnose-video)
+      MODE="diagnose-video"
+      ;;
     --restart-camera)
       RESTART_CAMERA=1
       WITH_CAMERA=1
@@ -38,19 +43,24 @@ for arg in "$@"; do
     --no-camera)
       WITH_CAMERA=0
       ;;
+    --view)
+      OPEN_VIEW=1
+      ;;
     -h|--help)
       cat <<EOF
-Usage: $(basename "$0") [--open] [--status] [--restart-camera] [--no-camera]
+Usage: $(basename "$0") [--open] [--status] [--diagnose-video] [--restart-camera] [--no-camera] [--view]
 
 Unified launcher for Astribot S1 WebUI (${ROBOT_HOST}:${WEB_PORT}) and onboard
-Orin (${ORIN_HOST}) ROS1 camera driver. Useful because the WebUI (:5141) does not
-start the Orin camera driver automatically.
+Orin (${ORIN_HOST}) ROS1 camera driver, with proxy guard, ROS web_video_server
+auto-check, and video-stream troubleshooting.
 
 Options:
   --open            Open ${WEB_URL} in default browser after services are ready
-  --status          Read-only check of x86 WebUI, ROS processes, Orin camera, and topics
+  --status          Read-only check of WebUI, web_video_server (:${VIDEO_PORT}), Orin camera, and topics
+  --diagnose-video  Inspect x86 & Orin listening ports, video/webrtc/stream processes, frontend URLs & logs
   --restart-camera  Stop & restart Orin ROS1 camera driver (recover frozen camera without rebooting)
   --no-camera       Only check/start x86 WebUI and skip Orin camera driver
+  --view            Launch local rqt_image_view as a fallback live camera viewer
   -h, --help        Show this help message
 EOF
       exit 0
@@ -119,6 +129,18 @@ sys.exit(os.waitstatus_to_exitcode(status) if hasattr(os, "waitstatus_to_exitcod
 PY
 }
 
+warn_proxy_if_needed() {
+  local proxy_val="${http_proxy:-${https_proxy:-${all_proxy:-${HTTP_PROXY:-${HTTPS_PROXY:-${ALL_PROXY:-}}}}}}"
+  local no_proxy_val="${no_proxy:-${NO_PROXY:-}}"
+  if [ -n "$proxy_val" ]; then
+    if [[ "$no_proxy_val" != *"${ROBOT_HOST}"* ]] || [[ "$no_proxy_val" != *"${ORIN_HOST}"* ]]; then
+      echo "[WARN] Proxy environment detected (${proxy_val}) and NO_PROXY does not include ${ROBOT_HOST}/${ORIN_HOST}."
+      echo "       If the WebUI shows 'TypeError: Failed to fetch' when opening video streams,"
+      echo "       bypass proxy for 192.168.0.0/24 in your browser/system proxy settings."
+    fi
+  fi
+}
+
 check_x86_connectivity() {
   if ping -c 1 -W 2 "$ROBOT_HOST" >/dev/null 2>&1; then
     return 0
@@ -142,7 +164,7 @@ check_x86_connectivity() {
 }
 
 check_web() {
-  curl -fsS --max-time 2 -I "$WEB_URL" >/dev/null 2>&1
+  curl --noproxy '*' -fsS --max-time 2 -I "$WEB_URL" >/dev/null 2>&1
 }
 
 open_browser_if_requested() {
@@ -156,39 +178,94 @@ open_browser_if_requested() {
   fi
 }
 
-echo "[1/5] Checking connectivity to x86 (${ROBOT_HOST})..."
+open_local_rqt_viewer() {
+  if [ ! -f /opt/ros/noetic/setup.bash ]; then
+    echo "[WARN] /opt/ros/noetic/setup.bash not found locally; cannot start rqt_image_view."
+    return 0
+  fi
+  local local_robot_ip
+  local_robot_ip="$(ip -4 -o addr show scope global 2>/dev/null | awk '$4 ~ /^192\.168\.0\./ {sub(/\/.*/, "", $4); print $4; exit}')"
+  echo "[INFO] Launching local rqt_image_view (ROS_MASTER_URI=http://${ROBOT_HOST}:11311, ROS_IP=${local_robot_ip:-192.168.0.67})..."
+  nohup bash -lc "
+    source /opt/ros/noetic/setup.bash
+    export ROS_MASTER_URI='http://${ROBOT_HOST}:11311'
+    export ROS_IP='${local_robot_ip:-192.168.0.67}'
+    unset ROS_HOSTNAME
+    exec rqt_image_view
+  " >/tmp/astribot_rqt_image_view.log 2>&1 </dev/null &
+}
+
+warn_proxy_if_needed
+
+echo "[1/6] Checking connectivity to x86 (${ROBOT_HOST})..."
 check_x86_connectivity
 echo "[OK] ${ROBOT_HOST} is reachable."
 
 if [ "$MODE" = "status" ]; then
-  echo "[2/5] Checking web service ${WEB_URL}..."
+  echo "[2/6] Checking web service ${WEB_URL}..."
   if check_web; then
     echo "[OK] Web service is UP (${WEB_URL})."
   else
     echo "[DOWN] Web service is NOT responding on ${WEB_URL}."
   fi
 
-  echo "[3/5] Checking x86 processes and port ${WEB_PORT}..."
+  echo "[3/6] Checking x86 processes, WebUI port ${WEB_PORT}, and web_video_server (:${VIDEO_PORT})..."
   run_ssh "$ROBOT_HOST" "$ROBOT_USER" "$ROBOT_PASS" "
-    echo '--- Listening port ${WEB_PORT} ---'
-    ss -tlnp 2>/dev/null | grep ':${WEB_PORT} ' || echo 'Not listening on :${WEB_PORT}'
+    echo '--- Listening ports (${WEB_PORT}, ${VIDEO_PORT}) ---'
+    ss -tlnp 2>/dev/null | grep -E ':${WEB_PORT} |:${VIDEO_PORT} ' || echo 'No matching listening ports'
     echo '--- Key x86 processes ---'
-    ps aux | grep -E 'system_monitor\.py|roscore|web_server_main\.py|web_control_client\.py' | grep -v 'bash -c' | grep -v grep || echo 'No matching processes'
+    ps aux | grep -E 'system_monitor\.py|roscore|web_server_main\.py|web_control_client\.py|web_video_server' | grep -v 'bash -c' | grep -v grep || echo 'No matching processes'
   "
 
-  echo "[4/5] Checking Orin (${ORIN_HOST}) reachability & camera processes..."
+  echo "[4/6] Checking Orin (${ORIN_HOST}) reachability & camera processes..."
   if ping -c 1 -W 2 "$ORIN_HOST" >/dev/null 2>&1; then
-    run_ssh "$ORIN_HOST" "$ORIN_USER" "$ORIN_PASS" "ps aux | grep -E 'astribot_camera_main|astribot_camera_sub' | grep -v 'bash -c' | grep -v grep || echo 'No camera processes running'"
+    run_ssh "$ORIN_HOST" "$ORIN_USER" "$ORIN_PASS" "ps aux | grep -E 'astribot_camera_main|astribot_camera_sub|web_video_server|webrtc|stream' | grep -v 'bash -c' | grep -v grep || echo 'No camera/video processes running'"
   else
     echo "[DOWN] Cannot reach Orin (${ORIN_HOST})."
   fi
 
-  echo "[5/5] Checking compressed camera ROS topics on ${ROBOT_HOST}..."
+  echo "[5/6] Checking compressed camera ROS topics on ${ROBOT_HOST}..."
   run_ssh "$ROBOT_HOST" "$ROBOT_USER" "$ROBOT_PASS" "source /opt/ros/noetic/setup.bash 2>/dev/null && rostopic list 2>/dev/null | grep -E '^/astribot_camera/.*/color_compress/compressed$' || echo 'No compressed color topics'"
   exit 0
 fi
 
-echo "[2/5] Checking / starting x86 system_monitor & WebUI (${WEB_URL})..."
+if [ "$MODE" = "diagnose-video" ]; then
+  echo "[2/4] Inspecting x86 (${ROBOT_HOST}) TCP ports, video processes, and web frontend references..."
+  run_ssh "$ROBOT_HOST" "$ROBOT_USER" "$ROBOT_PASS" "
+    echo '--- x86 Listening TCP Ports ---'
+    ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null || true
+    echo '--- x86 Web / Video / Stream Processes ---'
+    ps aux | grep -E 'web_server|web_control|web_video_server|webrtc|stream|rtsp|ffmpeg|gstreamer|nginx|uvicorn|fastapi|flask' | grep -v 'bash -c' | grep -v grep || echo '(none)'
+    echo '--- Frontend / Backend Video URL/Port Hints ---'
+    grep -rnE 'web_video|webrtc|8080|8888|8000|video|stream|192\.168\.0\.11' /home/astribot/astribot_workspace/astribot_deployment 2>/dev/null | head -n 40 || echo '(none found under astribot_deployment)'
+    echo '--- Tail of /home/astribot/log/web_*.log ---'
+    for f in /home/astribot/log/web_*.log; do
+      [ -f \"\$f\" ] || continue
+      echo \"==> \$f <==\"
+      tail -n 20 \"\$f\" 2>/dev/null || true
+    done
+  "
+
+  echo "[3/4] Checking Orin (${ORIN_HOST}) TCP ports, processes, and camera log..."
+  if ping -c 1 -W 2 "$ORIN_HOST" >/dev/null 2>&1; then
+    run_ssh "$ORIN_HOST" "$ORIN_USER" "$ORIN_PASS" "
+      echo '--- Orin Listening TCP Ports ---'
+      ss -tlnp 2>/dev/null || netstat -tlnp 2>/dev/null || true
+      echo '--- Orin Camera / Video / Stream Processes ---'
+      ps aux | grep -E 'astribot_camera|web_video_server|webrtc|stream|rtsp|ffmpeg|gstreamer|uvicorn|fastapi|flask' | grep -v 'bash -c' | grep -v grep || echo '(none)'
+      echo '--- Tail of /tmp/astribot_camera_ros1.log ---'
+      tail -n 25 /tmp/astribot_camera_ros1.log 2>/dev/null || echo '(missing)'
+    "
+  else
+    echo "[DOWN] Cannot reach Orin (${ORIN_HOST})."
+  fi
+
+  echo "[4/4] Checking compressed camera ROS topics on ${ROBOT_HOST}..."
+  run_ssh "$ROBOT_HOST" "$ROBOT_USER" "$ROBOT_PASS" "source /opt/ros/noetic/setup.bash 2>/dev/null && rostopic list 2>/dev/null | grep -E '^/astribot_camera/.*/color_compress/compressed$' || echo 'No compressed color topics'"
+  exit 0
+fi
+
+echo "[2/6] Checking / starting x86 system_monitor & WebUI (${WEB_URL})..."
 if check_web; then
   echo "[OK] Web service is already UP at ${WEB_URL}"
 else
@@ -238,21 +315,21 @@ else
 fi
 
 if [ "$WITH_CAMERA" -eq 0 ]; then
-  echo "[3/5] Skipping Orin camera driver (--no-camera)."
+  echo "[3/6] Skipping Orin camera driver (--no-camera)."
   echo "[SUCCESS] S1 WebUI is ready: ${WEB_URL}"
   echo "  安全提示：上电/解抱闸之前，请务必确认本地没有开启仿真！"
   open_browser_if_requested
   exit 0
 fi
 
-echo "[3/5] Checking Orin (${ORIN_HOST}) reachability..."
+echo "[3/6] Checking Orin (${ORIN_HOST}) reachability..."
 if ! ping -c 1 -W 2 "$ORIN_HOST" >/dev/null 2>&1; then
   echo "[ERROR] Cannot reach Orin (${ORIN_HOST}). Check Ethernet / robot power." >&2
   exit 1
 fi
 echo "[OK] ${ORIN_HOST} is reachable."
 
-echo "[4/5] Ensuring Orin ROS1 camera driver is running..."
+echo "[4/6] Ensuring Orin ROS1 camera driver is running..."
 if [ "$RESTART_CAMERA" -eq 1 ]; then
   run_ssh "$ORIN_HOST" "$ORIN_USER" "$ORIN_PASS" "
     bash -lc 'source /etc/profile.d/astribot_camera_env.sh && source /opt/ros/noetic/setup.bash && bash ${CAMERA_SCRIPT} stop || true'
@@ -271,7 +348,7 @@ else
   "
 fi
 
-echo "[5/5] Verifying compressed camera ROS topics on ${ROBOT_HOST} (up to 20s)..."
+echo "[5/6] Verifying compressed camera ROS topics on ${ROBOT_HOST} (up to 20s)..."
 TOPICS=""
 for i in $(seq 1 10); do
   TOPICS=$(run_ssh "$ROBOT_HOST" "$ROBOT_USER" "$ROBOT_PASS" "source /opt/ros/noetic/setup.bash 2>/dev/null && rostopic list 2>/dev/null | grep -E '^/astribot_camera/.*/color_compress/compressed$' || true")
@@ -288,10 +365,33 @@ if [ -z "$TOPICS" ]; then
   exit 1
 fi
 
+echo "[6/6] Checking optional ROS1 web_video_server on x86 (${ROBOT_HOST}:${VIDEO_PORT})..."
+run_ssh "$ROBOT_HOST" "$ROBOT_USER" "$ROBOT_PASS" "
+  if pgrep -f 'web_video_server' >/dev/null 2>&1; then
+    echo '[OK] web_video_server is already running on ${ROBOT_HOST}.'
+  else
+    bash -lc '
+      source /opt/ros/noetic/setup.bash 2>/dev/null || true
+      if rospack find web_video_server >/dev/null 2>&1; then
+        nohup rosrun web_video_server web_video_server >/tmp/astribot_web_video_server.log 2>&1 </dev/null &
+        echo \"[OK] Started web_video_server (port ${VIDEO_PORT}) in background.\"
+      else
+        echo \"[INFO] ROS package web_video_server is not installed on x86 (WebUI may use another video endpoint; run --diagnose-video if Needed).\"
+      fi
+    '
+  fi
+"
+
 echo ""
-echo "[SUCCESS] Astribot S1 WebUI + Orin Camera Driver are both UP!"
+echo "[SUCCESS] Astribot S1 WebUI + Orin Camera Driver are UP!"
 echo "  Web UI: ${WEB_URL}"
 echo "  Active Camera Topics:"
 echo "$TOPICS" | sed 's/^/    /'
+echo "  如网页打开视频流仍报 TypeError: Failed to fetch："
+echo "    1. 可先加 --diagnose-video 定位网页实际请求的视频端口/进程；"
+echo "    2. 或加 --view 直接在本地启动 rqt_image_view 看实时图。"
 echo "  安全提示：上电/解抱闸之前，请务必确认本地没有开启仿真！"
 open_browser_if_requested
+if [ "$OPEN_VIEW" -eq 1 ]; then
+  open_local_rqt_viewer
+fi
