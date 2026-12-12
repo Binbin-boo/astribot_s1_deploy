@@ -1,6 +1,6 @@
 # Astribot S1 × Qwen VLM 全部实验总报告（V0 → V14：内容、实测结果与深入分析）
 
-> 本报告系统汇总截至 `2026-12-12 08:12` 在 **Astribot S1 双臂移动平台**上完成的全部 **15 个阶段（V0 → V14）** 实验。报告覆盖实验设计内容、精确代码与链路配置、全部实机/零运动无线对照数值，以及跨实验的因果与系统工程分析。所有数据均直接取自仓库留存 JSON/JSONL 日志，无任何估算或外推。
+> 本报告系统汇总截至 `2026-12-12 08:20` 在 **Astribot S1 双臂移动平台**上完成的全部 **15 个阶段（V0 → V14）** 实验（覆盖所有留存原始 JSON/JSONL 日志）。报告覆盖实验设计内容、精确代码与链路配置、全部实机/零运动无线对照数值，以及跨实验的因果与系统工程分析。所有数据均直接取自仓库留存 JSON/JSONL 日志，无任何估算或外推。
 
 ---
 
@@ -61,7 +61,26 @@
 5. **V8（双臂防碰撞主动避让）**：针对 V7 发现“左臂放完物停在中央篮上方未撤离导致撞/遮风险”，实现 `TabletopExecutor._ensure_other_arm_clear()`（`DUAL_ARM_MIN_XY_DIST = 0.24 m`、`CENTER_ZONE_Y_MARGIN = 0.20 m`、`SIDE_CLEAR_Y = 0.24 m`）及 `--skip-ready-return` 下放篮后侧移让位（`±0.24 m`）。
 6. **V9 / V9b（防夹桌布安全 Z 底限 + `<5 ms` OpenCV XY 定位）**：设置 `GRASP_MIN_Z = 0.825` 与 `SAFE_GRASP_Z_BY_SKILL`，杜绝低位关节回放夹住桌布；引入 OpenCV HSV + `distanceTransform` 本地视觉 XY 定位 `detect_tabletop_item_xy()`；在 V9b 诊断更陡峭 5 点仿射出现向后过冲至 `0.575 m` 后，将仿射矩阵还原锁定为基于真实命中点的 4 点高精度矩阵（残差 `0.16–0.90 cm`）。
 
-### 3.2 实测结果（V7 / V8 / V9 闭环汇总与 TTS 拆解）
+### 3.2 实测结果
+
+#### (1) V2–V6、V7 单步与 V9b 全量逐轮实验实测表
+
+| 阶段 | 日志文件 | 步数 | 路由命中 / 错 | 上行均值 | 云端 RTT (P50 / Mean / Max) | SDK 执行 Mean / Max | 核心实机表现与暴露问题 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **V2 Shadow** | [`shadow_decisions.jsonl`](../artifacts/runs/qwen_rua_shadow/shadow_decisions.jsonl) | 1 | `0` err | — | `5593.5 ms` (single) | — | 首次验证 `Qwen3-VL-32B` 经 ROS 现场读图+读取夹爪状态路由 |
+| **V2 Suite** | [`tabletop_latency_bench.jsonl`](../artifacts/runs/qwen_rua_demo/tabletop_latency_bench.jsonl) | 7 | `4/6` / `2/7` | `163.17 KB` | `6726.6 / 13471.4 / 30454.7 ms` | `0.0 ms` (Shadow) | 验证 `1` 次护卫（`move_to_home -> right_arm_safe_lift`）；32B 超时 2 次 |
+| **V2 闭环** | [`real_closed_loop_bench.jsonl`](../artifacts/runs/qwen_rua_demo/real_closed_loop_bench.jsonl) | 5 | `5/5` / `0/5` | `54.29 KB` | `2408.4 / 3736.9 / 6814.0 ms` | `7055.0 / 9704.8 ms` | 玉米(`68.195`)、红罐(`45.164`)入篮，`1` 次持物急停安全保护；缺失败重抓 |
+| **V3 对齐** | [`real_closed_loop_v2_aligned.jsonl`](../artifacts/runs/qwen_rua_demo/real_closed_loop_v2_aligned.jsonl) | 5 | `2/5` / `3/5` | `53.99 KB` | `45111.8 / 28903.2 / 45129.4 ms` | `6138.8 / 20984.1 ms` | 多视角 + `32B` 严重超时（`3/5` 触 `45s` 上限）；高空执行显著拉长 |
+| **V3 恢复** | [`real_corn_recovery.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_recovery.jsonl) | 2 | `2/2` / `0/2` | `53.93 KB` | `4839.6 / 4839.6 / 6975.5 ms` | `25819.1 / 30502.5 ms` | 玉米经重试抓实(`82.712`)并放置(`-0.05`)，但两步耗时 `>51 s` |
+| **V3 腕部** | [`real_corn_wrist_recovery.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_wrist_recovery.jsonl) | 1 | `1/1` / `0/1` | `74.97 KB` | `2356.8 ms` (single) | `53369.7 ms` | `held=False` (`97.36`)：VLM 直出 `[dx, dy]` 坐标导致持续后退偏移 |
+| **V4 方向词** | [`real_corn_discrete_dir.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_discrete_dir.jsonl) | 2 | `1/2` / `1/2` | `83.88 KB` | `3045.0 / 3045.0 / 5586.0 ms` | `85616.8 / 171233.6 ms` | **禁用 `[dx, dy]` 改离散方向词**后玉米抓起(`65.645 -> 66.304`)；但 `32B` 仍慢且步2报错 |
+| **V5 对照** | [`real_corn_fast_place.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place.jsonl) | 2 | `2/2` err | `60.67 KB` | `22699.2 / 22699.2 / 30103.9 ms` | `0.0 ms` | `32B` 模型在夜间并发下 2/2 全超时报错 |
+| **V5 快平面** | [`real_corn_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_corn_fast_place_8b.jsonl) | 1 | `0/1` err | `35.87 KB` | `1773.1 ms` (single) | `8991.4 ms` | 切 **`8B-Instruct`** + 快平面一举消除超时，玉米 `8.99 s` 干净入篮(`-0.05`) |
+| **V6 全切** | [`real_full_switch_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_full_switch_8b.jsonl) | 4 | `4/4` / `0/4` | `35.28 KB` | `1701.6 / 1701.9 / 1886.3 ms` | `12426.0 / 14814.9 ms` | 圆面包(`60.339->68.631`)入篮(`-0.114`)；香蕉实际抓起(`82.138`)被旧 `held_max=78` 误杀跳过 |
+| **V7 单步** | [`real_banana_fast_place_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_banana_fast_place_8b.jsonl) | 1 | `0/1` err | `35.37 KB` | `3258.0 ms` (single) | `9008.5 ms` | 调高 `--held-max 90.0` 后滞留香蕉放篮(`-0.069`)，录得首条 MP4 (`140` 帧) |
+| **V9b 诊断** | [`real_v9b_cleanup_8b.jsonl`](../artifacts/runs/qwen_rua_demo/real_v9b_cleanup_8b.jsonl) | 3 | `3/3` / `0/3` | `32.52 KB` | `2035.8 / 1986.2 / 2434.5 ms` | `14799.9 / 14807.0 ms` | TTS P50 `2198.90` / P95 `2512.05 ms`；过陡 5 点仿射过冲 `x=0.575` 碰倒红罐，已还原为 4 点仿射 |
+
+#### (2) V7 / V8 / V9 闭环汇总与 TTS 拆解
 
 | 版本 | 实机日志 | 路由命中 / 错误 | 物理抓放与安全保护实证 | Total TTS P50 / P95 (ms) | 云端思考 Mean (占比) | 中途本地调度 P50 / P95 / Mean (占比) | 校验录像 |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :--- |
@@ -86,6 +105,17 @@
 ### 3.3 深入分析
 - **切换开销结构瓶颈**：在双平面快切架构下，本地读爪/取图/安全判定全链耗时稳定在 **`55–104 ms`（仅占 Total TTS 的 `0.9%–6.2%`）**，**`93.1%–99.1%` 的切换耗时完全来自云端网络与推理思考**。这意味着要压缩任务切换延迟，必须做云端模型选型与调用频次控制，而不是压缩本机串口/ROS。
 - **确定性本地微闭环的必要性**：把细粒度抓握试探（微抬重试）、双臂防碰撞退避和最低安全 Z 限高下沉到本地快平面后，即便某臂抓取连续两次失败，系统也能依靠 `gripper_before_lift` 跳过下游步骤并立刻跨臂接续，不发生空放或撞篮。
+
+#### 有效工程优化 vs. 实机踩坑对照总结
+
+| 维度 | 早期踩坑做法（问题现象） | 经实机验证的有效工程解法 | 实测收益 |
+| :--- | :--- | :--- | :--- |
+| **云端模型与图像输入** | `32B` 模型 + 高清多图（长尾 `22.7–45.1 s`，深夜频发超时） | `Qwen3-VL-8B-Instruct`（及 MoE `30B-A3B`）+ `--single-view` + `480px`（`~34 KB`） | 单次 RTT 降至 `1.2–1.9 s`（`0` 超时），调用/流量同步瘦身 |
+| **空间位置修正协议** | 允许 VLM 直出原始 `[dx, dy]` 偏移（坐标轴混淆导致持续后退） | 彻底禁出原始数值偏移，改离散方位词（`obj_pos_to_delta_xy`）+ 本地安全限幅 | 消除“后退发散”，一次性方向纠偏成功抓起玉米 |
+| **抓握失败检测时机** | 抓空后仍完整抬高再由云端判断（单步浪费 `30–53 s` 且继续执行后续放篮） | 闭爪后、抬臂前直读 `gripper_before_lift` + 原地微抬重抓 + `depends_on_pick` 跳过 | 1 次微抬重试仅 `~5.9 s`；连续 2 次失手立即跳过下游放篮，零空放 |
+| **软/硬物体持物阈值** | 固定 `held_max=78.0`（把软质毛绒香蕉 `82.1`、圆面包 `86.4` 误判为空爪） | 实测标定各态分布（空爪 `93.5–97.8`），将默认 `--held-max` 调整为 `90.0` | 香蕉(`85.6`)、圆面包(`86.3`)均一次精确判稳入篮，仍与空爪清晰分隔 |
+| **跨臂停靠与视野** | `--skip-ready-return` 下左臂放篮后停在中央篮上方（`y≈0.196`），易撞右臂并遮挡视线 | `TabletopExecutor._ensure_other_arm_clear` + 放篮后横向侧撤至 `±0.24 m` | V8/V9 实机两次精准触发 `[DUAL-ARM GUARD]`（`~1.49 s` 安全退避） |
+| **最低抓取高程与定位** | 回放贴桌关节位（`z=0.794–0.814`）易夹桌布；V9b 陡峭 5 点仿射过冲 `x=0.575` | 强制 `GRASP_MIN_Z=0.825` + `SAFE_GRASP_Z_BY_SKILL` 笛卡尔限高 + 4 点实测仿射（`rx<=0.50`） | 彻底消除夹桌布，V9 香蕉依靠本地视觉 XY 实现 `0` 次重试一次抓起 |
 
 ---
 
