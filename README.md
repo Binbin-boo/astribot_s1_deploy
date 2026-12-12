@@ -49,8 +49,9 @@
 | [`qwen_rua_sdk/arm_teach_mode.py`](qwen_rua_sdk/arm_teach_mode.py) | 工具脚本 | 双臂零力示教工具（250 Hz `torque=0` + 安全限位） |
 | [`qwen_rua_sdk/tabletop_waypoints.json`](qwen_rua_sdk/tabletop_waypoints.json) | 标定数据 | 实机示教录制的桌面抓取/放置/ready 关节与笛卡尔路点 |
 | [`qwen_rua_sdk/env_qwen_sdk.sh`](qwen_rua_sdk/env_qwen_sdk.sh) | 环境脚本 | 一键激活 ROS1 Noetic、`.venv`、`ROS_MASTER_URI` 与 `.env` 中的 VLM 凭据 |
-| [`start_s1_web.sh`](start_s1_web.sh) | 运维脚本 | 一键配置直连网卡并拉起 `192.168.0.10:5141` S1 Web 服务 |
-| [`start_s1_camera.sh`](start_s1_camera.sh) | 运维脚本 | 一键启动并守护 Orin (`192.168.0.11`) 头部/腕部压缩相机推流 |
+| [`start_s1_all.sh`](start_s1_all.sh) | **联合运维脚本** | **一键合并拉起 `192.168.0.10:5141` Web 服务 + Orin (`192.168.0.11`) 相机驱动，支持 `--open` / `--restart-camera` / `--status`** |
+| [`start_s1_web.sh`](start_s1_web.sh) | 运维脚本 | 单独配置直连网卡并拉起 `192.168.0.10:5141` S1 Web 服务 |
+| [`start_s1_camera.sh`](start_s1_camera.sh) | 运维脚本 | 单独启动并守护 Orin (`192.168.0.11`) 头部/腕部压缩相机推流 |
 | [`test_cloud_vlm_api.py`](test_cloud_vlm_api.py) | 基准脚本 | 直连云端 OpenAI 兼容 VLM 接口做实机相机图 10 次 RTT 基准测试 |
 | [`audit_gate2_jsonl.py`](audit_gate2_jsonl.py) | 审计工具 | 只读校验 Gate-2 JSONL 日志完整性与 SHA-256 摘要 |
 | [`artifacts/runs/`](artifacts/runs/) | 实验产物 | 全部实验 JSONL 日志（`qwen_rua_demo/`、`qwen_rua_shadow/`、`mobility_jitter/`）、现场拍照（`scene_snap/`）与 MP4 录像（`videos/`） |
@@ -62,9 +63,10 @@
 
 ### 1. 环境准备（仅需首次或重启后执行）
 ```bash
-# 1) 如需重启机器人 Web 服务 / 相机驱动
-bash start_s1_web.sh
-bash start_s1_camera.sh
+# 1) 一键联合启动机器人 Web 服务 + Orin 相机驱动（推荐）
+bash start_s1_all.sh --open
+# 常用辅助参数：bash start_s1_all.sh --status | --restart-camera | --no-camera
+# 或分别执行：bash start_s1_web.sh && bash start_s1_camera.sh
 
 # 2) 配置 API 密钥（切勿提交 .env）
 cp .env.example .env
